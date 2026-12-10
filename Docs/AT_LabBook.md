@@ -9388,3 +9388,44 @@ with survives 104 -> 105 and MinimalTimeSector 104 -> 105. AT.App gained a Theor
 a suite-table row; AT.Book gained the registry object. The field front's remaining open items are the mask (5.977 bits),
 the 49 free level values, the coefficient b and the scales h, tau, the equality rule, the d = 3 vs 1-D mismatch, the
 coordinate's identity, the topology, the source, the action, the count 96 and the clock law's form.
+
+---
+
+### ResearchY-G_119 - Shell Bit Information Audit (COMPLETE, GAUGE INFORMATION)
+
+**Question.** G_118 priced the shell mask at 5.977 bits, found no primitive excluding any of the 63 masks, and found the
+mask altering the spectral bookkeeping while leaving observables, locality and dynamics alone. Do those bits carry
+PHYSICAL information? No new primitive and no new observable; every count on the 96-cell ring; the cubic substrate
+forbidden. Prefer refutation.
+
+**1. The empty intersection.** Of the 13 surviving claims, 9 are mask-sensitive and 2 are observable-typed (the clock
+rate, ClockRateAT, and the redshift, RedshiftAT) - and no claim is BOTH. Both observable-typed claims are mask-free to
+the last digit; every claim that moves (level count 14 values, coefficient 51 values, trace, free room, maximum, fold,
+kernel split, amplitude/phase) is a bookkeeping object. The inventory names 0 spectral objects, so no observable CAN be
+moved by a datum only the spectrum carries.
+
+**2. The counterfactual.** The operator as the theory uses it is the three-point stencil (G_113) and takes no mask: 0 of
+63 masks change the tick, and the singleton mask {1} reproduces it exactly (residual <= 1e-12). A hypothetical update
+built from the mask's own symbol changes the one-tick state for 62 of 63 masks - the mask is CAPABLE of changing the
+dynamics and does not. The probe is STATED because the count is probe-dependent: a single unit peak gives 62; the
+alternating state gives 39 (at the Nyquist mode every even shell contributes nothing); a near-uniform state gives 0.
+
+**3. The quotients.** by the observables 1 class / 0.000 bits; by the dynamics 1 / 0.000; by the adjacency 1 / 0.000; by
+the level count 14 / 3.807; by (coefficient, fold) 63 / 5.977 (the pair is INJECTIVE); by the mode-table multiset 62 /
+5.954 (the {1}/{5} collision of G_118); by the labelled mode table 63 / 5.977. Surviving information under the
+observable quotient: 0.000 bits.
+
+**4. The ladder.** PHYSICAL: no observable moves. EFFECTIVE: a prediction no observable reads does move. So the
+classification is EFFECTIVE - a real, non-redundant, unobservable effective parameter - and the binary verdict the
+question asks is GAUGE, because gauge there means unmeasurable, and all 5.977 bits are.
+
+**Classification.** **FINAL VERDICT: GAUGE INFORMATION.** Any future claim that the fingerprint is required for a
+physical prediction must name the observable it moves, and this audit measures the set of such observables to be empty.
+
+**Status.** COMPLETE. Tests `Y_G_119_Tests` 9/9. Core `AT.Core/ResearchXH/ShellBitAudit.cs`; doc
+`Docs/ResearchY/G_GravitySource/ResearchY-G_119.md`. Registry: added as Boundary (`shell-bit-information-audit`).
+Group-G count guards bumped and verified: `Y_G_033` without 87 -> 88; `Y_G_035` 119 -> 120 with survives 105 -> 106 and
+MinimalTimeSector 105 -> 106. AT.App gained a Theory Book chapter, a Research News entry and a suite-table row; AT.Book
+gained the registry object. The field front's remaining open items are the mask (5.977 bits, effective), the 49 free
+level values, the coefficient b and the scales h, tau, the equality rule, the d = 3 vs 1-D mismatch, the coordinate's
+identity, the topology, the source, the action, the count 96 and the clock law's form.

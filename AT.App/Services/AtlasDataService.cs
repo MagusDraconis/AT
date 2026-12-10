@@ -239,6 +239,7 @@ public static class AtlasDataService
         new("Y_G_116_Tests", 9, "PASS", "Gravity Source"),
         new("Y_G_117_Tests", 9, "PASS", "Gravity Source"),
         new("Y_G_118_Tests", 9, "PASS", "Gravity Source"),
+        new("Y_G_119_Tests", 9, "PASS", "Gravity Source"),
         new("Y_QM_001_Tests", 8, "PASS", "Many-Body Correspondence"),
         new("Y_QM_002_Tests", 8, "PASS", "Many-Body Correspondence"),
         new("Y_QM_003_Tests", 8, "PASS", "Many-Body Correspondence"),
@@ -627,6 +628,32 @@ public static class AtlasDataService
                 new("ResearchY-G_097", "MOTION IS EMERGENT; ITS KINEMATICS IS ASSUMED",
                     "The unsupplied hop length, which the field reading identifies as the lattice spacing.",
                     "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_097.md"),
+            ]),
+        new(
+            "researchy-g119-shell-bit-information-audit",
+            "Do the Shell-Mask Bits Carry Physical Information?",
+            "ResearchY Milestone \u00b7 G_119 (Shell Bit Information Audit; GAUGE INFORMATION)",
+            "G_118 priced the shell mask at 5.977 bits and found it altering the spectral bookkeeping while leaving observables, locality and dynamics alone. This entry asks the direct question: do those bits carry physical information? The answer is measured as an empty intersection. Of the thirteen surviving claims, nine are mask-sensitive and two are observable-typed - the clock rate and the redshift - and no claim is both; the two observable-typed claims are mask-free to the last digit, and every claim that moves across the sixty-three masks is a bookkeeping object. The dynamics is mask-free at the operator, and a counterfactual makes the distinction sharp: a hypothetical one-tick update built from the mask's own symbol changes the state for sixty-two of the sixty-three masks, so the mask is capable of changing the dynamics and does not - the operator is the three-point stencil, which the singleton mask reproduces exactly. The probe is stated, because the count is probe-dependent: a single unit peak gives sixty-two, the alternating state gives thirty-nine because at the Nyquist mode every even shell contributes nothing, and a near-uniform state gives zero. The quotients say where the bits live. By the observables, by the dynamics and by the adjacency the family collapses to one class and zero bits; by the level count it splits into fourteen; by the coefficient and the fold into sixty-three, which is to say the pair is injective; by the mode-table multiset into sixty-two, the collision G_118 found; by the labelled mode table into all sixty-three. So the bits are real and non-redundant and entirely unobservable. The four-way ladder therefore resolves them to EFFECTIVE - a prediction no observable reads does move - and the binary the question asks resolves that to GAUGE, because gauge there means unmeasurable, and all 5.977 bits are.",
+            "SHELL BIT INFORMATION AUDIT. Status: G_118 measured the shell mask at 5.977 bits, found no primitive excluding any of the 63 masks, and found the mask altering the spectral bookkeeping while leaving observables, locality and dynamics alone. Question: DO SHELL-MASK BITS CARRY PHYSICAL INFORMATION? No new primitive and no new observable is introduced; every count is on the 96-cell ring; the cubic substrate is FORBIDDEN. PREFER REFUTATION. ANSWER: GAUGE INFORMATION - NO SHELL-MASK BIT MOVES A SINGLE OBSERVABLE. "
+              + "THE 2x2: of the 13 surviving claims 9 are mask-sensitive and 2 are observable-typed (the clock rate and the redshift) and the intersection is EMPTY. "
+              + "THE COUNTERFACTUAL: a hypothetical one-tick update built from the mask's own symbol changes the state for 62 of 63 masks - the mask is CAPABLE of changing the dynamics and does not; the operator is the three-point stencil (G_113). "
+              + "THE PROBE: a single unit peak (62); alternating 39; near-uniform 0 - stated, because the count is probe-dependent. "
+              + "THE QUOTIENTS: observables 1 / dynamics 1 / adjacency 1 (0.000 bits); level count 14 (3.807); (coefficient, fold) 63 (5.977); multiset 62 (5.954); labelled table 63 (5.977). "
+              + "THE LADDER: PHYSICAL no, EFFECTIVE yes, so the classification is EFFECTIVE and the binary verdict GAUGE. Classified Boundary in this registry.",
+            "That of the 13 surviving claims 9 are mask-sensitive and 2 observable-typed with an empty intersection; that the counterfactual update would move 62 of 63 masks and does not; that the probe must be stated because a near-uniform state gives 0 and the alternating state 39; that the observable, dynamical and adjacency quotients are one class and zero bits while (coefficient, fold) and the labelled table are injective; and that the bits are therefore a real, non-redundant, unobservable effective parameter.",
+            "Measured: the 13 claims at 9 mask-sensitive / 2 observable-typed / 0 both; the counterfactual 62 of 63 (peak probe), 39 (alternating), 0 (near-uniform); the quotients 1 / 1 / 1 / 14 / 63 / 62 / 63 at 0 / 0 / 0 / 3.807 / 5.977 / 5.954 / 5.977 bits; the observable quotient 0.000 bits; the inventory 11 observables with 0 naming a spectral object.",
+            "No shell-mask bit moves a single observable: nine claims are mask-sensitive, two are observable-typed, and the intersection is empty. The mask could move the tick (62/63) and does not. The observable, dynamical and adjacency quotients are one class and zero bits, while the labelled table separates all 63 masks. The verdict is GAUGE INFORMATION, with the four-way ladder resolving the bits to EFFECTIVE.",
+            false,
+            [
+                new("ResearchY-G_118", "SHELL BOUNDARY",
+                    "The audit that priced the mask and measured its null reach.",
+                    "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_118.md"),
+                new("ResearchY-G_113", "UNIQUE MICRODYNAMICS",
+                    "The nearest-neighbour rule the singleton mask reproduces exactly.",
+                    "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_113.md"),
+                new("ResearchY-QM_011", "NO PHYSICAL CONSEQUENCE",
+                    "The observable-inventory result the 2x2 is built on.",
+                    "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/QM_ManyBody/ResearchY-QM_011.md"),
             ]),
         new(
             "researchy-g118-shell-mask-audit",

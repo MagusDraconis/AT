@@ -954,6 +954,15 @@ public static class TemporalIndependenceAudit
             + "locality and family",
             ScanDetectsIt: false),
 
+        new SectorClaim("Y_G_119", "Shell Bit Information", MetricRequirement.ClockOnly,
+            "the audit asks whether the shell-mask bits are physical: its vocabulary is the 13 surviving claims "
+            + "crossed with observability and mask-sensitivity, the counterfactual one-tick update, the quotient of the "
+            + "63-mask family by the observables, the dynamics, the adjacency, the level count, (coefficient, fold), "
+            + "the multiset and the labelled table, so the metric content is the clock alone. NOT symbol-detectable: "
+            + "the suite names no B, g_rr or GammaOf — its words are mask, observable, quotient, class and "
+            + "counterfactual",
+            ScanDetectsIt: false),
+
         new SectorClaim("Y_G_118", "Shell Mask", MetricRequirement.ClockOnly,
             "the audit asks whether the shell mask can be derived from the primitives: its vocabulary is the mask "
             + "family and its 63 members, the primitive constraints and their exclusion counts, the trace, the level "

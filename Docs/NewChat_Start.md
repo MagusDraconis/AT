@@ -144,9 +144,14 @@ gauge structure and cosmology are **downstream realizations**, not primitives.
    operator is the three-point stencil, and the record cuts the family only by data (**63 → 9 → 1 → 1**). It also
    corrected G_116: **{1}** and **{5}** share one eigenvalue **multiset** to **1.07E-014**, and the ring's
    **φ(96) = 32** units give **16** isospectral connection sets — so the isospectral count is **16** from the
-   multiset's side and **1** only for the **mode-indexed** spectrum. Detail:
-   [Archive Part 2](Archive/NewChat_Part2_Gravity.md) ·
-   [G_072](ResearchY/G_GravitySource/ResearchY-G_072.md) … [G_118](ResearchY/G_GravitySource/ResearchY-G_118.md).
+   multiset's side and **1** only for the **mode-indexed** spectrum. G_119 then asked whether those bits are physical:
+   **GAUGE INFORMATION** — of **13** surviving claims **9** are mask-sensitive and **2** observable-typed (clock rate,
+   redshift), and the intersection is **empty**; the mask *could* move the tick (**62/63** under a counterfactual
+   update, probe stated) and does not; the observable, dynamical and adjacency quotients are each **1 class / 0.000
+   bits**, while `(coefficient, fold)` and the labelled table separate all **63** (**5.977** bits). The ladder
+   resolves the bits to **EFFECTIVE**; the binary verdict reads **GAUGE** because gauge there means unmeasurable.
+   Detail: [Archive Part 2](Archive/NewChat_Part2_Gravity.md) ·
+   [G_072](ResearchY/G_GravitySource/ResearchY-G_072.md) … [G_119](ResearchY/G_GravitySource/ResearchY-G_119.md).
 
 **The boundary is the theory's real content.** Five canonical inputs (R_001) plus three structural boundaries
 (QG_008/009/011); the deepest single boundary is the **discreteness of the actualization tick**. The weakest of the

@@ -555,6 +555,16 @@ Audit catalogue: `Docs/AuditIndex.md`.
   (what its code used). **Reach:** the recorded mode table changes **62** times; adjacency, locality, dynamics and
   observables change **zero** times — the 5.977 bits are a kinematic bookkeeping device.
 
+- **"Do the shell-mask bits carry physical information?" — ANSWERED: GAUGE INFORMATION (G_119).** Of the **13** surviving
+  claims **9** are mask-sensitive and **2** are observable-typed (the clock rate and the redshift) and **no claim is
+  both** — the intersection is empty. A counterfactual one-tick update built from the mask's own symbol changes the
+  state for **62 of 63** masks, so the mask *could* move the dynamics and does not (the operator is the three-point
+  stencil, which the singleton reproduces exactly); the probe is stated, because the count is probe-dependent (peak
+  **62**, alternating **39**, near-uniform **0**). The quotients: by the observables, the dynamics and the adjacency
+  each **1 class / 0.000 bits**; by the level count **14** (**3.807**); by `(coefficient, fold)` **63** (**5.977**,
+  injective); by the multiset **62** (**5.954**); by the labelled table **63** (**5.977**). The ladder resolves the bits
+  to **EFFECTIVE** — real, non-redundant, unobservable — and the binary verdict to **GAUGE**.
+
 - **"Why three generations?" — REMOVED from open problems.**
 
 Reason:
