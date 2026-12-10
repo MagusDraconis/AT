@@ -953,6 +953,15 @@ public static class TemporalIndependenceAudit
             + "NOT symbol-detectable: the suite names no B, g_rr or GammaOf — its words are separation, near, far, "
             + "locality and family",
             ScanDetectsIt: false),
+
+        new SectorClaim("Y_G_116", "Adjacency Recovery", MetricRequirement.ClockOnly,
+            "the audit asks whether the adjacency can be reconstructed from the spectrum alone: its vocabulary is "
+            + "the spectral data (eigenvalues, multiplicities, mode structure), the isospectral counts of the cycle "
+            + "and of general graphs, the inverse-DFT reconstruction of the Laplacian row, the recovered bits against "
+            + "the ~491 required and the full-spectrum / eigenvalues-only / multiplicities-only comparison, so the "
+            + "metric content is the clock alone. NOT symbol-detectable: the suite names no B, g_rr or GammaOf — its "
+            + "words are adjacency, spectrum, isospectral, reconstruction and recovered",
+            ScanDetectsIt: false),
     };
 
     // ── The computed classification summaries ───────────────────────────────

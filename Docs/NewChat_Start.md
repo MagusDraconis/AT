@@ -128,8 +128,13 @@ gauge structure and cosmology are **downstream realizations**, not primitives.
    BOUNDARY** — **6** separation notions, **0** derived; **0** primitives distinguish near from far; the family is
    **4560** (symmetric doubly stochastic) → **48** (translation invariance) → **1** (nearest neighbour) → **0**;
    the link set costs **490.7 bits**; conservation, positivity, symmetry and the spectrum all fail to imply locality;
-   derivable fraction **0**. Detail: [Archive Part 2](Archive/NewChat_Part2_Gravity.md) ·
-   [G_072](ResearchY/G_GravitySource/ResearchY-G_072.md) … [G_115](ResearchY/G_GravitySource/ResearchY-G_115.md).
+   derivable fraction **0**. G_116 then asked whether the adjacency is recoverable from the spectrum alone:
+   **ADJACENCY DERIVED** — the full spectrum (**96** eigenvalues with multiplicities) reconstructs the Laplacian row
+   with residual **1.124E-14** and connection set **{+1,−1}**; the cycle's isospectral count is **1** (T_003/T_004:
+   R **1.0000**, 0 degenerate), while general graphs have **4** pairs at n = 6; **483.1 of 490.7** bits are recovered
+   (**0.9845** labelled, **1.0** unlabelled), the rest being the **192**-element dihedral gauge. Detail:
+   [Archive Part 2](Archive/NewChat_Part2_Gravity.md) ·
+   [G_072](ResearchY/G_GravitySource/ResearchY-G_072.md) … [G_116](ResearchY/G_GravitySource/ResearchY-G_116.md).
 
 **The boundary is the theory's real content.** Five canonical inputs (R_001) plus three structural boundaries
 (QG_008/009/011); the deepest single boundary is the **discreteness of the actualization tick**. The weakest of the

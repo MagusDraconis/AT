@@ -9260,3 +9260,45 @@ survives 101 -> 102 and MinimalTimeSector 101 -> 102. AT.App gained a Theory Boo
 suite-table row; AT.Book gained the registry object. The field front's remaining open items are the locality
 assumption, the coefficient b and the scales h, tau (boundaries), the d = 3 vs 1-D mismatch, the coordinate's identity,
 the topology, the source, the action, the count 96 and the clock law's form.
+
+---
+
+### ResearchY-G_116 - Adjacency Recovery Audit (COMPLETE, ADJACENCY DERIVED)
+
+**Question.** G_115 measured that no primitive distinguishes near from far and that locality is an independent
+~491-bit input. Can the adjacency be reconstructed from the spectrum alone - no coordinates, no labels, no
+graph-distance input and no locality assumption? Only Difference, Actualization, Spectrum and the measured operator
+spectrum are used; every count is on the 96-cell ring; the cubic substrate is forbidden. Prefer refutation.
+
+**1. The spectral data.** Eigenvalues only (49 distinct values without multiplicities) do not determine the
+adjacency. Multiplicities only (the pattern 1 + 2x47 + 1) do not either: the pattern is not injective. The full
+spectrum (96 eigenvalues with multiplicities) and the mode structure (the Fourier basis) do.
+
+**2. The isospectral count.** The cycle is spectrally rigid: T_004 gives R = 1.0000 (60 graphs at n = 6, 0
+degenerate), and T_003 proves the circulant D96 spectrum bijective with the connection set via the IDFT. General
+graphs are not rigid: 4 isospectral non-isomorphic pairs at n = 6 among 32768 graphs (720 degenerate). The named
+families are each unique. ISOSPECTRAL COUNT FOR THE CYCLE: 1.
+
+**3. The reconstruction.** The inverse DFT of the Laplacian eigenvalues 2cos(2 pi k / N) - 2 reconstructs the first
+row of the Laplacian: -2 on the diagonal, +1 at the two neighbours, 0 elsewhere. Residual 1.124E-014; recovered
+connection set {+1, -1}. The eigenvalues alone give a residual of 4.082E-002 (close, because the missing mirror modes
+carry the same values, but not exact and not enough to resolve the connection set); the multiplicities alone carry no
+values (residual 1.0); the mode structure reconstructs exactly.
+
+**4. The recovered information.** G_115 requires 490.7 bits to specify the labelled cycle. The dihedral labelling
+gauge costs log2(192) = 7.585 bits, so the full spectrum recovers 483.1 bits: 0.9845 of the labelled information and
+1.0 of the unlabelled adjacency.
+
+**Classification.** **FINAL VERDICT: ADJACENCY DERIVED.** The cycle's full spectrum uniquely determines its adjacency
+up to the 192 dihedral relabellings: the inverse DFT reconstructs the connection set with residual 1.1E-14, the
+isospectral count is one, and 483.1 of 490.7 bits are recovered. The rigidity is special to circulant structure, not
+generic (T_003/T_004: general graphs have isospectral pairs; ALL R = 0.9780, bipartite R = 0.9652), so the verdict
+applies to the surviving ring.
+
+**Status.** COMPLETE. Tests `Y_G_116_Tests` 9/9. Core `AT.Core/ResearchXH/AdjacencyRecoveryAudit.cs`; doc
+`Docs/ResearchY/G_GravitySource/ResearchY-G_116.md`. Registry: added as Derived (`adjacency-recovery-audit`). Group-G
+count guards bumped and verified: `Y_G_033` without 84 -> 85, with-substrate 24, comment-only 6; `Y_G_035` 116 -> 117
+with survives 102 -> 103 and MinimalTimeSector 102 -> 103. AT.App gained a Theory Book chapter, a Research News entry
+and a suite-table row; AT.Book gained the registry object. The field front's remaining open items are the coefficient
+b and the scales h, tau (boundaries), the d = 3 vs 1-D mismatch, the coordinate's identity, the topology, the source,
+the action, the count 96 and the clock law's form.

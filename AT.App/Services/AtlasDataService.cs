@@ -236,6 +236,7 @@ public static class AtlasDataService
         new("Y_G_113_Tests", 9, "PASS", "Gravity Source"),
         new("Y_G_114_Tests", 9, "PASS", "Gravity Source"),
         new("Y_G_115_Tests", 9, "PASS", "Gravity Source"),
+        new("Y_G_116_Tests", 9, "PASS", "Gravity Source"),
         new("Y_QM_001_Tests", 8, "PASS", "Many-Body Correspondence"),
         new("Y_QM_002_Tests", 8, "PASS", "Many-Body Correspondence"),
         new("Y_QM_003_Tests", 8, "PASS", "Many-Body Correspondence"),
@@ -624,6 +625,32 @@ public static class AtlasDataService
                 new("ResearchY-G_097", "MOTION IS EMERGENT; ITS KINEMATICS IS ASSUMED",
                     "The unsupplied hop length, which the field reading identifies as the lattice spacing.",
                     "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_097.md"),
+            ]),
+        new(
+            "researchy-g116-adjacency-recovery-audit",
+            "Can Adjacency Be Reconstructed from the Spectrum Alone?",
+            "ResearchY Milestone \u00b7 G_116 (Adjacency Recovery Audit; ADJACENCY DERIVED)",
+            "The previous entry found that locality is an independent input worth about four hundred ninety-one bits, and asked whether the spectrum alone could replace it. This entry removes every adjacency input and retains only the spectral data. Four data sets are compared. The eigenvalues alone are forty-nine distinct values without multiplicities; the multiplicities alone are the pattern one plus two times forty-seven plus one; the full spectrum has ninety-six eigenvalues with multiplicities; the mode structure is the Fourier basis. Only the full spectrum and the mode structure determine the adjacency. The reconstruction is the inverse discrete Fourier transform of the Laplacian eigenvalues, which returns the first row of the Laplacian exactly: minus two on the diagonal, plus one at the two neighbours, and zero everywhere else, with residual 1.1E-14 and connection set plus one and minus one. The eigenvalues alone give a residual of 4.1E-2, close because the missing mirror modes carry the same values, but not exact and not enough to resolve the connection set; the multiplicities alone carry no values. The isospectral count is the key. The cycle is spectrally rigid: the earlier inverse-spectral audit found zero degenerate cycles among sixty graphs at six vertices and proved the circulant D96 spectrum bijective with the connection set via the IDFT. General graphs are not rigid: four isospectral non-isomorphic pairs exist at six vertices. Against the four hundred ninety-one bits the previous entry required, the full spectrum recovers all but the seven and a half bits of dihedral labelling gauge, about four hundred eighty-three bits, or 98.5 percent of the labelled information and the whole unlabelled adjacency. The caveat is that the rigidity is special to circulant structure, not generic.",
+            "ADJACENCY RECOVERY AUDIT. Status: G_115 measured that no primitive distinguishes near from far and that locality is an independent ~491-bit input. Question: CAN ADJACENCY BE RECONSTRUCTED FROM SPECTRUM ALONE? No new primitive, coordinate, label, graph-distance input or locality assumption is introduced; only Difference, Actualization, Spectrum and the measured operator spectrum are used; every count is on the 96-cell ring; the cubic substrate is FORBIDDEN. PREFER REFUTATION. ANSWER: ADJACENCY DERIVED. "
+              + "THE SPECTRAL DATA: eigenvalues only (49 values) NO; multiplicities only (49, pattern 1 + 2x47 + 1) NO; the full spectrum (96 eigenvalues with multiplicities) YES; the mode structure (Fourier basis) YES. "
+              + "THE ISOSPECTRAL COUNT: 1 for the cycle C_96 (T_003/T_004: 60 graphs at n = 6, 0 degenerate, R = 1.0000; the circulant D96 spectrum is bijective with the connection set via the IDFT); 4 isospectral pairs for general graphs at n = 6 (32768 graphs, 720 degenerate); the named families are each unique. "
+              + "THE RECONSTRUCTION: the inverse DFT of the Laplacian eigenvalues (2cos(2 pi k / N) - 2) reconstructs the row with residual 1.124E-014 and the connection set {+1, -1}; the eigenvalues alone give 4.082E-002 (close, not exact) and the multiplicities alone give 1.0. "
+              + "THE RECOVERED INFORMATION: 490.7 bits required, 7.585 bits of dihedral gauge, 483.1 bits recovered (0.9845 labelled; 1.0 unlabelled). "
+              + "THE CAVEAT: the rigidity is special to circulant structure, not generic (ALL R = 0.9780, bipartite R = 0.9652). Classified Derived in this registry.",
+            "That the full spectrum and the mode structure determine the cycle's adjacency while the eigenvalues alone and the multiplicities alone do not; that the cycle's isospectral count is one (T_003/T_004, 0 degenerate) while general graphs have four pairs at n = 6; that the inverse DFT reconstructs the connection set with residual 1.1E-14; that the reconstruction recovers about 483 of the 491 required bits, the rest being the dihedral labelling gauge; and that the rigidity is special to circulant structure, not generic.",
+            "Measured: the 4 spectral data rows 49/NO, 49/NO, 96/YES, 96/YES; the isospectral counts 1 (cycle, 60 graphs, 0 degenerate) and 4 (general n = 6, 32768 graphs, 720 degenerate); the reconstruction residual 1.124E-014 with connection set {+1, -1}; the eigenvalues-only residual 4.082E-002 and the multiplicities-only residual 1.0; the recovered bits 483.1 of 490.7 with gauge 7.585 and fraction 0.9845.",
+            "The cycle's full spectrum uniquely determines its adjacency up to the 192 dihedral relabellings: the inverse DFT reconstructs the connection set with residual 1.1E-14, the isospectral count is one, and the recovered information is about 483 of 491 bits. The rigidity is special to circulant structure and not generic. The verdict is ADJACENCY DERIVED.",
+            false,
+            [
+                new("ResearchY-G_115", "LOCALITY BOUNDARY",
+                    "The locality result whose 491-bit input this audit replaces with spectral data.",
+                    "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_115.md"),
+                new("ResearchY-T_003", "SPECTRUM NOT LOSSY FOR CIRCULANTS",
+                    "The inverse-spectral result establishing circulant rigidity and general-graph isospectral pairs.",
+                    "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/T_SpectralBlueprint/ResearchY-T_003.md"),
+                new("ResearchY-T_004", "RIGIDITY RANKING",
+                    "The rigidity ranking: cycle R = 1.0000, D96 in the maximally rigid class.",
+                    "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/T_SpectralBlueprint/ResearchY-T_004.md"),
             ]),
         new(
             "researchy-g115-locality-audit",

@@ -515,6 +515,18 @@ Audit catalogue: `Docs/AuditIndex.md`.
   locality, **1/48 = 0.0208** without it and **1/4560 = 0.0002** without translation invariance. The derivable fraction
   of the locality information is **0**: locality is independent information.
 
+- **"Can adjacency be reconstructed from spectrum alone?" — ANSWERED: ADJACENCY DERIVED (G_116).** The cycle's full
+  spectrum (96 eigenvalues with multiplicities) reconstructs the Laplacian row by inverse DFT with residual
+  **1.124E-014** and connection set **{+1, −1}**. The **isospectral count for the cycle is 1**: T_003/T_004 give
+  cycle R = **1.0000** (60 graphs at n = 6, **0 degenerate**) and prove the circulant D96 spectrum bijective with the
+  connection set via the IDFT; general graphs are not rigid (**4** isospectral pairs at n = 6 among 32 768 graphs,
+  720 degenerate). **Eigenvalues only** (49 values) give a residual of **4.082E-002** — close because the mirror
+  modes carry the same values, but not exact — and **multiplicities only** carry no values (residual **1.0**); the
+  **mode structure** reconstructs exactly. Against G_115's **490.7** required bits, the spectrum recovers **483.1**
+  bits (**0.9845** of the labelled information; **1.0** of the unlabelled adjacency), the remaining **7.585** bits
+  being the **192**-element dihedral labelling gauge. **Caveat:** the rigidity is special to circulant structure, not
+  generic (T_004: ALL R = **0.9780**, bipartite R = **0.9652**); the verdict applies to the surviving ring.
+
 - **"Why three generations?" — REMOVED from open problems.**
 
 Reason:
