@@ -132,9 +132,15 @@ gauge structure and cosmology are **downstream realizations**, not primitives.
    **ADJACENCY DERIVED** — the full spectrum (**96** eigenvalues with multiplicities) reconstructs the Laplacian row
    with residual **1.124E-14** and connection set **{+1,−1}**; the cycle's isospectral count is **1** (T_003/T_004:
    R **1.0000**, 0 degenerate), while general graphs have **4** pairs at n = 6; **483.1 of 490.7** bits are recovered
-   (**0.9845** labelled, **1.0** unlabelled), the rest being the **192**-element dihedral gauge. Detail:
+   (**0.9845** labelled, **1.0** unlabelled), the rest being the **192**-element dihedral gauge. G_117 then asked
+   whether the fingerprints themselves follow from the primitives: **FINGERPRINTS BOUNDARY** — **5** of **14** are
+   DERIVED (the zero mode, the reflection pairing, the positivity, the trace identity, the k² law) and **all five hold
+   for all 63 masks**, so the primitive reduction of the family is **zero**; the fingerprint's independent content is
+   **5.977** bits of shell weights, the record's level count leaves **9** masks and its trace leaves **1**; the
+   derivable fraction is **0.357** of the properties and **0.000** of the bits, so G_116's derivation is
+   **conditional** on this boundary. Detail:
    [Archive Part 2](Archive/NewChat_Part2_Gravity.md) ·
-   [G_072](ResearchY/G_GravitySource/ResearchY-G_072.md) … [G_116](ResearchY/G_GravitySource/ResearchY-G_116.md).
+   [G_072](ResearchY/G_GravitySource/ResearchY-G_072.md) … [G_117](ResearchY/G_GravitySource/ResearchY-G_117.md).
 
 **The boundary is the theory's real content.** Five canonical inputs (R_001) plus three structural boundaries
 (QG_008/009/011); the deepest single boundary is the **discreteness of the actualization tick**. The weakest of the

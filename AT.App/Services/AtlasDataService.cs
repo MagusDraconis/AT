@@ -237,6 +237,7 @@ public static class AtlasDataService
         new("Y_G_114_Tests", 9, "PASS", "Gravity Source"),
         new("Y_G_115_Tests", 9, "PASS", "Gravity Source"),
         new("Y_G_116_Tests", 9, "PASS", "Gravity Source"),
+        new("Y_G_117_Tests", 9, "PASS", "Gravity Source"),
         new("Y_QM_001_Tests", 8, "PASS", "Many-Body Correspondence"),
         new("Y_QM_002_Tests", 8, "PASS", "Many-Body Correspondence"),
         new("Y_QM_003_Tests", 8, "PASS", "Many-Body Correspondence"),
@@ -625,6 +626,35 @@ public static class AtlasDataService
                 new("ResearchY-G_097", "MOTION IS EMERGENT; ITS KINEMATICS IS ASSUMED",
                     "The unsupplied hop length, which the field reading identifies as the lattice spacing.",
                     "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_097.md"),
+            ]),
+        new(
+            "researchy-g117-fingerprint-derivation-audit",
+            "Can the Surviving Spectral Fingerprints Be Derived from the Primitives?",
+            "ResearchY Milestone \u00b7 G_117 (Fingerprint Derivation Audit; FINGERPRINTS BOUNDARY)",
+            "G_112 classified the spectral fingerprints as boundary and G_116 showed the full spectrum determines the adjacency, so this entry asks the obvious next question: are the fingerprints themselves derivable from Difference, Actualization and Spectrum? Fourteen fingerprints are enumerated and classified. Five are derived: the zero mode from Difference's conservation, the reflection pairing from its exchange symmetry, the positivity of the symbol from Actualization being a non-negative combination of exchanges, the trace identity tr L = 2|S|N, and the long-wavelength k squared law from the operator's differential order. Five are emergent, functions of the mask rather than inputs: the level count 45, the free room 51, the multiplicity signature one, two times forty-two, five and six, the maximum level 15.837372 and the fold at channel 11. Three are boundary: the shell set itself, the trace value 1152 with its shell count of six, and the coefficient D = 91. One is an assumed equality rule, the level tolerance. The decisive measurement is that every primitive-derived property holds for all sixty-three non-empty shell sets, so the primitives cut the family by zero: a property that is derived is universal, and a universal property is not a fingerprint. The fingerprint's independent content is the choice of shell weights, 5.977 bits under the stated all-or-nothing assumption, and the forty-nine free real levels are functions of that choice. The record's numbers then pin the mask only jointly: the level count leaves nine masks, the trace leaves one, the full spectrum leaves one. The removal test places the load precisely. Adjacency comes back from the full eigenvalue multiset alone with residual 1.1E-14, does not come back from the eigenvalues without multiplicities or the multiplicities without values, and does come back with the shell mask removed. So the mask is redundant for adjacency and boundary for everything else, which is the exact sense in which G_116's adjacency derivation is conditional on this boundary. The one removal that breaks the nearest-neighbour rule is not a fingerprint at all: it is the zero mode, the single fingerprint that carries a law rather than a number.",
+            "FINGERPRINT DERIVATION AUDIT. Status: G_112 classified the spectral fingerprints as BOUNDARY; G_116 showed that the full spectrum determines the adjacency. Question: CAN THE SURVIVING SPECTRAL FINGERPRINTS BE DERIVED FROM THE AT PRIMITIVES? No new primitive, adjacency input, locality assumption or graph input is introduced; only Difference, Actualization and Spectrum are used; every count is on the 96-cell ring; the cubic substrate is FORBIDDEN. PREFER REFUTATION. ANSWER: FINGERPRINTS BOUNDARY - THE PRIMITIVES DERIVE THE FORM OF EVERY FINGERPRINT AND NONE OF ITS VALUES. "
+              + "THE CLASSES: 5 DERIVED (the zero mode, the reflection pairing, the positivity of the symbol, the trace identity, the k^2 law), 5 EMERGENT (the level count 45, the free room 51, the multiplicity signature 1, 2x42, 5, 6, the maximum level 15.837372, the fold at channel 11), 3 BOUNDARY (the shell set, the trace value 1152 / shell count 6, the coefficient D = 91), 1 ASSUMED (the level tolerance 1e-9). "
+              + "THE FAMILY: the primitives admit ALL 63 masks (zero reduction); the level count 45 leaves 9 (3.170 bits); the trace 1152 leaves 1; the full spectrum leaves 1. "
+              + "THE INFORMATION: 5.977 bits of 0/1 shell weights; 49 free real levels, all functions of the mask; derivable fraction 5/14 = 0.357 of the properties and 0.000 of the bits. "
+              + "THE REMOVAL TEST: adjacency 1.124E-014 from the full spectrum, 4.082E-002 from the eigenvalues only, 1.0 from the multiplicities only, and 1.124E-014 with the mask removed; the only removal that breaks the rule is the zero mode. "
+              + "THE SCOPE: G_116's ADJACENCY DERIVED is CONDITIONAL - given the spectrum the adjacency is derived, and the spectrum is not. Classified Boundary in this registry.",
+            "That five of the fourteen fingerprints follow from the primitives and that all five hold for every one of the 63 masks, so the primitive reduction of the family is zero; that the fingerprint's independent content is 5.977 bits of shell weights and that the 49 free level values are functions of them; that the record's level count leaves nine masks and its trace leaves one; that adjacency recovery rides on the full eigenvalue multiset alone and survives the removal of the mask, the trace, the fold and the tolerance; and that G_116's derivation is conditional on this boundary.",
+            "Measured: the 14 fingerprint rows 5/5/3/1 DERIVED/EMERGENT/BOUNDARY/ASSUMED; the family 63 -> 9 -> 1 -> 1 masks at 5.977 / 3.170 / 0 / 0 bits; the 49 free real levels; the derivable fractions 0.357 (properties) and 0.000 (bits); the removal residuals 1.124E-014, 4.082E-002 and 1.0; the tolerance sweep 45 levels across 1e-12 to 1e-2 with movement 0.",
+            "The primitives derive the form of every fingerprint and none of its values: five of the fourteen follow from Difference, Actualization and Spectrum, and all five hold for all 63 shell sets, so the family the primitives admit is the whole 63-mask family. The fingerprint's independent content is 5.977 bits of shell weights, and the removal test shows adjacency rides on the full eigenvalue multiset alone. The verdict is FINGERPRINTS BOUNDARY, and G_116's adjacency derivation is conditional on it.",
+            false,
+            [
+                new("ResearchY-G_116", "ADJACENCY DERIVED",
+                    "The derivation whose scope this audit bounds: given the spectrum the adjacency is derived, and the spectrum is not.",
+                    "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_116.md"),
+                new("ResearchY-G_112", "EFFECTIVE",
+                    "The audit that first classified the spectral fingerprints as an input.",
+                    "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_112.md"),
+                new("ResearchY-G_114", "BOUNDARY",
+                    "The rule-derivation result whose property/coefficient split this audit applies to the spectrum.",
+                    "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_114.md"),
+                new("ResearchY-QM_007", "BOUNDARY",
+                    "The generator-selection audit establishing that the mask is an input and only one of 63 subsets matches the record.",
+                    "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/QM_ManyBody/ResearchY-QM_007.md"),
             ]),
         new(
             "researchy-g116-adjacency-recovery-audit",

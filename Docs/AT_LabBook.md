@@ -9302,3 +9302,47 @@ with survives 102 -> 103 and MinimalTimeSector 102 -> 103. AT.App gained a Theor
 and a suite-table row; AT.Book gained the registry object. The field front's remaining open items are the coefficient
 b and the scales h, tau (boundaries), the d = 3 vs 1-D mismatch, the coordinate's identity, the topology, the source,
 the action, the count 96 and the clock law's form.
+
+---
+
+### ResearchY-G_117 - Fingerprint Derivation Audit (COMPLETE, FINGERPRINTS BOUNDARY)
+
+**Question.** G_112 classified the spectral fingerprints as BOUNDARY and G_116 showed the full spectrum determines the
+adjacency. Can the fingerprints themselves be derived from Difference, Actualization and Spectrum - with no adjacency
+input, no locality assumption and no graph input? Every count on the 96-cell ring; the cubic substrate forbidden.
+Prefer refutation.
+
+**1. The fourteen fingerprints.** 5 DERIVED: the zero mode (Difference's conservation), the reflection pairing
+lambda_k = lambda_{N-k} (Difference's exchange symmetry, residual 2.7E-14), the positivity of the symbol (Actualization
+is a non-negative combination of exchanges), the trace identity tr L = 2|S|N, and the long-wavelength k^2 law (the
+operator's differential order, QM_005). 5 EMERGENT (functions of the mask): the level count 45, the free room 51, the
+multiplicity signature 1, 2x42, 5, 6, the maximum level 15.837372, and the fold at channel 11. 3 BOUNDARY: the shell
+set, the trace value 1152 with shell count 6, and the coefficient D = 91. 1 ASSUMED: the level tolerance 1e-9.
+
+**2. The decisive measurement.** All five derived properties hold for 63/63 masks. A derived property is UNIVERSAL and a
+universal property is not a fingerprint: the primitive reduction of the family is ZERO. The k^2 law is the sharpest
+case - universal, while its coefficient is not (native 91, {1} gives 1).
+
+**3. The information.** The family the primitives admit is 63 masks = 5.977 bits under the stated 0/1 assumption. The
+level count 45 leaves 9 masks (3.170 bits); the trace 1152 leaves 1; the full spectrum leaves 1. The 49 free real levels
+(k = 0..48) are functions of the mask, so they add no information. Derivable fraction: 5/14 = 0.357 of the properties
+and 0.000 of the bits.
+
+**4. The removal test.** Adjacency returns from the full eigenvalue multiset alone (residual 1.124E-014) and NOT from
+the eigenvalues without multiplicities (4.082E-002) or the multiplicities without values (1.0); it returns with the
+shell mask REMOVED, so the mask is redundant for adjacency and boundary for everything else. The trace, the fold and the
+equality rule are likewise inert. The ONLY removal that breaks the rule is the zero mode - conservation - which is the
+one fingerprint that carries a law rather than a number. The equality rule is invariant here (45 levels from 1e-12 to
+1e-2, movement 0), a property of this spectrum and not of counts (G_034).
+
+**Classification.** **FINAL VERDICT: FINGERPRINTS BOUNDARY.** The primitives derive the form of every fingerprint and
+none of its values. The scope consequence: G_116's ADJACENCY DERIVED is CONDITIONAL - given the spectrum the adjacency
+is derived, and the spectrum is not.
+
+**Status.** COMPLETE. Tests `Y_G_117_Tests` 9/9. Core `AT.Core/ResearchXH/FingerprintDerivationAudit.cs`; doc
+`Docs/ResearchY/G_GravitySource/ResearchY-G_117.md`. Registry: added as Boundary (`fingerprint-derivation-audit`).
+Group-G count guards bumped and verified: `Y_G_033` without 85 -> 86; `Y_G_035` 117 -> 118 with survives 103 -> 104 and
+MinimalTimeSector 103 -> 104. AT.App gained a Theory Book chapter, a Research News entry and a suite-table row; AT.Book
+gained the registry object. The field front's remaining open items are the shell weights (5.977 bits), the coefficient b
+and the scales h, tau, the d = 3 vs 1-D mismatch, the coordinate's identity, the topology, the source, the action, the
+count 96 and the clock law's form.

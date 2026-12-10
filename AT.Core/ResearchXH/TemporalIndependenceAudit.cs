@@ -954,6 +954,15 @@ public static class TemporalIndependenceAudit
             + "locality and family",
             ScanDetectsIt: false),
 
+        new SectorClaim("Y_G_117", "Fingerprint Derivation", MetricRequirement.ClockOnly,
+            "the audit asks whether the surviving spectral fingerprints follow from Difference, Actualization and "
+            + "Spectrum: its vocabulary is the shell mask and its 63-member family, the eigenvalue multiset and its "
+            + "multiplicity signature, the level count, the free room, the trace, the fold, the level tolerance and "
+            + "the removal test against G_116's adjacency residuals, so the metric content is the clock alone. NOT "
+            + "symbol-detectable: the suite names no B, g_rr or GammaOf — its words are fingerprint, shell, mask, "
+            + "level, multiplicity and removal",
+            ScanDetectsIt: false),
+
         new SectorClaim("Y_G_116", "Adjacency Recovery", MetricRequirement.ClockOnly,
             "the audit asks whether the adjacency can be reconstructed from the spectrum alone: its vocabulary is "
             + "the spectral data (eigenvalues, multiplicities, mode structure), the isospectral counts of the cycle "

@@ -527,6 +527,21 @@ Audit catalogue: `Docs/AuditIndex.md`.
   being the **192**-element dihedral labelling gauge. **Caveat:** the rigidity is special to circulant structure, not
   generic (T_004: ALL R = **0.9780**, bipartite R = **0.9652**); the verdict applies to the surviving ring.
 
+- **"Can the fingerprints be derived from the primitives?" — ANSWERED: FINGERPRINTS BOUNDARY (G_117).** Of the **14**
+  surviving fingerprints **5** are DERIVED (the zero mode from Difference's conservation, the reflection pairing from
+  its exchange symmetry, the positivity of the symbol from Actualization, `tr L = 2|S|N`, the k² law from the
+  operator's order), **5** EMERGENT (the level count **45**, the free room **51**, the signature **1, 2×42, 5, 6**, the
+  maximum level **15.837372**, the fold at channel **11**), **3** BOUNDARY (the shell set, the trace **1152**/shell count
+  **6**, the coefficient **D = 91**) and **1** ASSUMED (the level tolerance **1e-9**). **All five derived properties
+  hold for 63/63 masks**, so the primitive reduction of the family is **zero** — a derived property is universal, and a
+  universal property is not a fingerprint. The independent content is the shell weights: `log₂ 63 = 5.977` bits under
+  the stated 0/1 assumption, with the **49** free real levels as functions of it. The record pins the mask only
+  jointly: the level count leaves **9** masks (**3.170** bits), the trace leaves **1**, the full spectrum leaves **1**.
+  The removal test places the load: adjacency returns from the full eigenvalue multiset (**1.124E-014**), not from the
+  eigenvalues without multiplicities (**4.082E-002**) or the multiplicities without values (**1.0**), and returns with
+  the shell mask **removed** — so **G_116's ADJACENCY DERIVED is conditional on this boundary**. The only removal that
+  breaks the nearest-neighbour rule is the **zero mode**, the one fingerprint that carries a law rather than a number.
+
 - **"Why three generations?" — REMOVED from open problems.**
 
 Reason:
