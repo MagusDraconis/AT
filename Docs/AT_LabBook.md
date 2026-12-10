@@ -8517,3 +8517,508 @@ and it is an **input**, and the four closed-form reconstructions return the stat
 obstruction is measured and **classified by kind**. The three closures G_093 named — the memory channel, the vector
 sector and the unified action — are **ABSENT** rather than generated, which is what keeps the verdict about the
 **surviving sector** and not about completeness.
+---
+
+### ResearchY-G_103 - Network versus Field Audit (COMPLETE, FIELD)
+
+**Question.** AT has been read as a **network** - nodes, links, paths, adjacency, transport over connections - and six
+audits then measured, one after another, that the surviving structure lacks what a network is supposed to have:
+transport (G_097, G_098), a direction (G_098), an actuated orientation field (G_099, G_100), more than one degree of
+freedom (G_101) and any internal generation of a second one (G_102). **Are those six negatives measurements about AT,
+or artefacts of reading AT as a network?** Neither ontology is assumed. Every count is on the **96-cell ring alone**;
+the **cubic substrate is forbidden**; no new primitive, field, source term, topology axiom, action, Lagrangian, carrier
+or coordinate is introduced. A negative result is acceptable. Prefer refutation.
+
+**1. The inventory is measured, not declared (task 1).** Each structure is measured against two numbers: does it
+**consume the wiring** (`max |structure(ring) - structure(no links)|`) and at what **range** (a perturbation of one cell
+at a **1e-6 relative** step, detected above **1e-9**). **18** structures: **0 NETWORK-LIKE, 6 FIELD-LIKE, 7 BOTH, 5
+NEITHER**. The **BOTH** rows are the pointwise maps (`rho`, `A`, `K`, `g00`, the clock rate) and the set functionals
+(the excess at wiring **0.000E+000**, the total count), which consume **no wiring** and are therefore available to
+**either** reading - so the classification is not rigged for the field. The **FIELD-LIKE** rows are exactly the six that
+consume it - the acceleration field (**1.069E-003**), the orientation field (**1.635E-002**), the flux
+(**1.635E-002**), the flux's divergence (**2.569E-003**), the update law (**2.569E-003**) and the readouts
+(**1.069E-003**) - and **every one consumes it at radius 1**. The **NEITHER** rows are the link set, the coordinate and
+the three absent closures. **The two most network-flavoured objects, the flux and the update law, classify as
+FIELD-LIKE.**
+
+**2. The substrate is informationally identical for both readings (task 2).** The cyclic **order** determines the link
+set with **0 links different** and **0.000 bits**; the link set determines the order only up to its **192**
+automorphisms (**7.585 bits**) - and those 192 are exactly the dihedral relabellings a choice of coordinate absorbs
+(origin and sense). Confirmed by **EXHAUSTION** on the 8-cell ring: `8! = 40 320` permutations give **16 = 2N**, and
+4, 6 and 8 all give **2N**. **No node is distinguished**: the orbit of cell 0 is **96 of 96** cells, one vertex orbit.
+**No path is read**: adding a link between cells 36 and 60 takes their separation from **24 hops to 1** and moves **0
+of 8 readouts** by **0.000E+000**; the deepest read of any readout is **1 hop** (measured against its own named sites,
+and for the two-site readout against the **nearest** one); only **2 of 8** readouts consume the wiring at all; the
+substrate's diameter of **48** hops is read by nothing.
+
+**3. The assumption count decides it (task 6).** Each assumption is **removed** and its residual measured: the stencil
+cut **1.200E+000**, the relabelling **7.218E-001**, one tick of the rate **6.423E-004**. **NETWORK supplies 6** and uses
+**3**, leaving **3 UNUSED** - a **path** (residual **0.000E+000**), an **orientation per link** (**0 of 96** stored links
+carry a bit, so the reading supplies it itself) and a **transport rule** (numerator **0.000E+000** over 8 ticks, and
+G_101 measured removing the operator as costing **0** readouts and **0** update). **FIELD supplies 3** and uses **3**,
+leaving **0**, and there is **no field-only assumption** - a measured zero, because the field chain
+`state -> local gradients -> evolution` is carried entirely by the three shared rows.
+
+**4. The predictions (tasks 3, 4 and 5).** The two readings make **opposite** predictions about the same numbers, so the
+six negatives become **discriminating evidence**. Each prediction is computed from a **property of the law**, and each
+measured value comes from a **different** construction: the centroid shift **0.000E+000** from the vanishing first
+moment; the width law **2.500E-001** from `width^2 = 2*eps*t`; the transport/diffusion ratio **0.000E+000** from the
+operator's **zero asymmetry**; the orientation bits **0.000E+000** from the storage convention; the **192** preserved
+automorphisms from isotropy; the **1** conserved direction from the divergence form (zero modes **1**, smallest
+non-zero symbol **4.282E-003**); the **0** rank increase from the single field. **7 of 7.** The network reading's
+prediction for each row is the **complement** - non-zero drift, a stored orientation, an asymmetric operator, more than
+one degree of freedom - and every complement is refuted by the same measurement. **The seam** makes the point sharper:
+`sum i (L rho)_i = N (rho_0 - rho_{N-1})` on a linear index, so the drift is **0.000E+000** on the localised pattern and
+**1.233E-001** on the global cosine - G_098's coordinate limitation appearing as arithmetic.
+
+**5. The ring's status (task 7).** The same continuum profile `1 + 0.6 cos 2 pi x` sampled at **N = 24, 48, 96, 192**
+and read at the same continuum point leaves **6 of 8** readouts invariant to **1e-9** and **2** scaling as `h^p` with
+the exponent **measured**: **0.999** for the source acceleration (a first difference, `-grad A`) and **2.000** for the
+gradient along a link. So the ring is a **DISCRETISATION** of a periodic 1-D coordinate and its hop is the **lattice
+spacing** - the unit G_097 recorded as unsupplied. The count **96** remains load-bearing for the spectral and matter
+fingerprints, which this audit does **not** re-derive and does **not** quote.
+
+**6. The closure impact.** Rank **96** under either reading, difference **0** - the closure is **ontology-neutral**,
+because a 96-cell network and a 96-point field have the same state space. What moves is the **meaning**: one independent
+coordinate is **one field**. And **2 of the 3** absences G_093 named are **entailed by the state's arity** - one scalar
+per cell means no vector index, **0** history arguments means no memory - leaving **1** genuinely open (the unified
+action).
+
+**Seven defects are recorded.** (1) **A cell-indexed radius applied to a scalar readout** measured the ring's diameter
+for any aggregate, so it read the **maximum over the field** as a **path** and flipped the **final verdict** from FIELD
+to HYBRID until it was fixed; the instrument now measures the **support set** and the radius against the readout's own
+named sites. (2) **A two-site readout measured against one of its sites** reports their separation (**12** for cells 12
+and 24); fixed by using the **nearest** named site. (3) **The orientation field was copied from the averaged object**,
+which is the Laplacian; restored to the signed first difference G_099 defines. (4) **"The drift is zero for every rho"
+was refuted by the audit's own instrument** - the seam term above; the audit now reports it. (5) **The "gradient along a
+link" is a second difference**: `-mean_j (A_j - A_i)` is the degree-normalised graph Laplacian, off by one differential
+order and one factor of the lattice spacing from a gradient - the one place the field vocabulary exposes a defect the
+network vocabulary hides. (6) **A peak sampled rather than stationary**: the source acceleration's exponent is 0.999,
+not 1.000, with residual **4.295E-004** attributed to the sampling of the peak. (7) **The network ontology is asserted,
+not computed**: a live scan of `AT.Core` finds **100** literal-returning boolean methods in files whose **code** names a
+network, including `NetworkPrimitiveAudit.OneNetworkPrimitive() => true` - and G_027 keys on **record construction
+sites**, so a verdict typed into a **method body** is outside its reach.
+
+**Classification.** **FINAL VERDICT: FIELD.** **0 of 18** structures network-like; **6** field-like, all at radius 1;
+**6** assumptions supplied for the network reading against **3** for the field reading, with **3** unused; **7 of 7**
+predictions; rank **96** either way.
+
+**Status.** COMPLETE. Tests `Y_G_103_Tests` **9/9**. Core `AT.Core/ResearchXH/NetworkVersusFieldAudit.cs`; doc
+`Docs/ResearchY/G_GravitySource/ResearchY-G_103.md`. Registry: added as **Derived** (`network-versus-field-audit`).
+**Group-G count guards bumped:** `Y_G_033` without 71 -> **72** (this suite names no substrate token anywhere),
+with-substrate 24, comment-only 6; `Y_G_035` 103 -> **104** with survives 89 -> **90** and MinimalTimeSector 89 ->
+**90**. AT.App gained a Theory Book chapter, a Research News entry and a suite-table row; AT.Book gained the registry
+object. **The six negatives G_097-G_102 are now classified as artefacts of the NETWORK FRAMING, not of measurement:**
+the same seven numbers are **predictions met** under the field reading, the assumption count falls from **6 to 3** with
+the three unused rows being exactly the network chain, and the substrate is shown to be **informationally identical**
+for both readings - which is why the verdict had to rest on assumption cost and prediction rather than on structure.
+The front's remaining open item is the **lattice spacing**.
+
+---
+
+### ResearchY-G_104 - Field Reconstruction Audit (COMPLETE, SCALAR DIFFUSION FIELD)
+
+**Question.** G_103 established that the surviving sector is a **FIELD** on a sampled coordinate (0 of 18 structures
+network-like) and licensed one task: **reconstruct AT from the field viewpoint alone.** What is the minimal field
+object? Which surviving structures are variables, derivatives and observables? What class does the update law belong
+to? Does a continuum limit exist? What is the 96-cell ring? Which previous negatives are what a scalar field predicts?
+No new primitive, field, source, action, topology or coordinate is introduced; the cubic substrate is forbidden; every
+count is on the 96-cell ring. Prefer refutation.
+
+**1. The minimal object.** One real scalar, **96** components, rank **96**, kernel **0**, total **96**, **1**
+conserved direction, **0** vector indices, **0** history arguments. The state is `1 + 0.6 cos(2*pi*i/96)`, minimum
+**0.4**, maximum **1.6**. Rank 96 at G_101's rule **1e-8**; the update's symbol has exactly one zero mode at **1e-12**.
+The normalisation (total 96, mean 1) is a convention, because the law is linear.
+
+**2. The role census.** **1** VARIABLE (rho), **5** DERIVATIVES, **7** OBSERVABLES, **1** EQUATION, **2** SAMPLING
+structures and **3** ABSENT closures - **19** rows, of which **18** are independent. The derivatives are the
+orientation (forward first difference of A), the physical acceleration (-grad A, centred), the link-averaged
+difference G_103 called the acceleration field, G_103's "flux", and the conserved density flux. The observables are
+A, K, g00, the clock rate, the excess, the total and the eight readouts.
+
+**3. The reclassification is arithmetic.** A = (1/d) ln rho and the state: residual **0.000E+000** (closed-form
+inverse rho = exp(dA)). K vs the clock rate: **2.220E-016**. g00 vs -K^2: **2.220E-016**. The orientation field vs the
+forward difference: **0.000E+000**. G_103's "acceleration field" vs 0.5 L A: **0.000E+000** - it is a SECOND
+difference, not an acceleration. G_103's "flux" vs the orientation field: **0.000E+000** - a bit-for-bit duplicate.
+The density flux's continuity increment (-div J) vs the update: **1.110E-016**. The potential flux vs the density
+current (best proportional fit): **3.331E-001**, so the row called "the flux" is not the conserved current.
+
+**4. The governing equation class.** The law is **DIFFUSION**. Symmetry residual **0.000E+000**; maximum imaginary
+symbol **1.417E-013**; maximum real symbol **0.000E+000**; zero modes **1**; mean residual **1.110E-016**; semigroup
+residual **1.719E-007**; linearity residual **1.554E-015**; Dirichlet-energy change **-7.917E-005**; min at eps = 1/2
+**0.000E+000** and at eps = 0.51 **-4.000E-002** (the derived range 0 <= eps <= 1/2); the step bound is **0.500**. The
+centred-advection **control** has antisymmetry **0.500** and imaginary symbol **1.000**, so the zeros are measured and
+the diagnostic can see a transport. The law is a continuity equation with Fick's law, the gradient flow of the
+Dirichlet energy, and a smoothing semigroup; it is not transport, not a wave equation and not a restoring relaxation.
+
+**5. The continuum limit.** The same profile `1 + 0.6 cos x` on [0, 2*pi) at N = 24, 48, 96, 192, advanced to the
+same physical time t = 1 of d_t rho = d_x^2 rho with tau = eps h^2 (so D = 1). Errors against the exact heat kernel:
+**6.323E-004**, **1.577E-004**, **3.940E-005**, **9.850E-006**; measured orders **2.003**, **2.001**, **2.000**;
+dispersion errors **5.699E-003**, **1.427E-003**, **3.569E-004**, **8.924E-005** (each falling by 4.00x per doubling).
+The continuum equation `d_t rho = D d_x^2 rho`, `D = eps h^2 / tau`, exists and is second order; **h** and **D** are
+not supplied.
+
+**6. The ring's status.** **DISCRETISATION** within this sector: **6 of 8** readouts are invariant under a four-fold
+change of sampling density and **2** scale as h^p with the measured exponents **0.999** and **2.000**; the equation is
+defined at 48 and 192 samples; 96 appears only as N. The count 96 remains load-bearing for the spectral and matter
+fingerprints, which this audit does not re-derive and does not quote.
+
+**7. The previous negatives.** **15 of 15** are what a single scalar diffusion field predicts: the seven G_097-G_102
+findings (centroid shift **0.000E+000**, width law **2.500E-001**, transport/diffusion ratio **0.000E+000**, orientation
+bits **0.000E+000**, **192** automorphisms, **1** conserved direction, **0** rank increase), the absent memory and
+vector sectors, the one free coefficient, the source-free uniform state (**0.000E+000**), the unsupplied hop, the two
+G_103 name defects, and the non-local observables.
+
+**8. Defects and refutations.** (1) The row called "the acceleration field" is exactly **0.5 L A**, a second
+difference; the physical acceleration is the orientation field negated. (2) The row called "the flux" is a
+bit-for-bit duplicate of the orientation field, so the inventory counts one structure twice. (3) Neither is the
+conserved current; that is the density flux J = -D grad rho, whose divergence is minus the update. (4) The geometric
+maps use **d = 3** while the sampled coordinate is **1-D**: a dimension mismatch. (5) The equation is local but the
+observables are not all local (the total, the maximum and the two-site ratio are set functionals). None of these
+changes a G_103 verdict: both objects remain local, so **0 NETWORK-LIKE** stands.
+
+**Classification.** **FINAL VERDICT: SCALAR DIFFUSION FIELD.** One real scalar per site; one variable, five
+derivatives, seven observables and one linear diffusion equation; a second-order continuum limit; a discretisation
+for the sampling; fifteen of fifteen previous negatives predicted; two naming defects and two refutations
+(physical-space and relativistic).
+
+**Status.** COMPLETE. Tests `Y_G_104_Tests` **9/9**. Core `AT.Core/ResearchXH/FieldReconstructionAudit.cs`; doc
+`Docs/ResearchY/G_GravitySource/ResearchY-G_104.md`. Registry: added as **Derived** (`field-reconstruction-audit`).
+Group-G count guards bumped and verified: `Y_G_033` without **72 -> 73**, with-substrate 24, comment-only 6; `Y_G_035`
+**104 -> 105** with survives **90 -> 91** and MinimalTimeSector **90 -> 91**. AT.App gained a Theory Book chapter, a
+Research News entry and a suite-table row; AT.Book gained the registry object. G_103's doc carries a refinement note
+pointing here. The front's remaining open items are **h**, **D**, the **d = 3 vs 1-D** mismatch, the coordinate's
+identity, the topology, the source, the action, the count 96 and the clock law's form.
+
+---
+
+### ResearchY-G_105 - Backreaction Audit (COMPLETE, NO BACKREACTION)
+
+**Question.** G_104 reconstructed the surviving sector as a scalar diffusion field, with the gravity and clock
+quantities as readings of rho. Can that structure act BACK on the evolution and oppose diffusion - anti-diffusion,
+confinement, a sharpening peak, a bounded width, a non-constant stationary profile? No new field, primitive, source,
+memory channel, vector sector or transport rule is introduced; every count is on the 96-cell ring; the cubic substrate
+is forbidden. Prefer refutation.
+
+**1. The six quantities.** A, K, g00 and the clock rate are pointwise maps (rank 96, kernel 0 at G_101's 1e-8 rule);
+the orientation field is a forward first derivative (95/1); the PHYSICAL acceleration -grad A is a CENTRED first
+derivative (94/2). The direct Jacobian measurement exposes a defect in G_104's inherited label: the centred stencil
+also annihilates the Nyquist mode on an even ring, so the acceleration loses two directions, not one. G_104's
+structure table is corrected; no verdict changes.
+
+**2. The feedback table.** The first arrow rho -> Q is live for all six; the second arrow Q -> evolution is DEAD for
+all six, gain 0.000E+000. The only live functional channel is rho -> J -> evolution, where J = -D grad rho is the
+field's OWN kinetic current, not a gravity/clock quantity. Coupling census: 0 direct, 0 indirect, 6 observational, 1
+kinetic channel.
+
+**3. Fixed-rho variation.** Each Q is changed through its own free convention while rho is held fixed: A dQ
+1.527E-001 (d = 2 against 3), K dQ 1.739E-002 (lambda = 0.5), g00 dQ 1.368E-001 (scale 1.1), clock dQ 1.170E-001
+(scale 1.1), orientation dQ 2.138E-003 (backward against forward), acceleration dQ 3.268E-002 (sign flipped). The
+evolution changes by 0.000E+000 in every case. The variation is real; the coupling is not.
+
+**4. Anti-diffusion and the peak.** The update's largest real symbol is 0.000E+000, so the anti-diffusion coefficient
+is 0.000E+000 and no Q variant moves it. The localized peak 1 + 0.5 exp(-((i-48)/3)^2) has width^2 4.500000,
+8.500000, 20.500000 and 68.499755 at ticks 0, 8, 32 and 128 - a slope of 0.499998 against the diffusive 2 eps =
+0.500000 - while the height falls 0.500000 -> 0.128044 and the total is conserved at 98.658681. CONFINES, SHARPENS
+and BOUNDED WIDTH are all FALSE.
+
+**5. Stationary profiles.** U(rho) = 0 is L rho = 0: the kernel is 1-dimensional (the constants) at 1e-12, the
+smallest non-zero symbol is 4.282E-003, a localized peak has max |U| = 1.052E-001, and the non-constant stationary
+count is 0. No Q variant changes the operator.
+
+**6. The reduction test.** Removing each Q individually changes evolution, energy decay, peak spreading and
+conservation by 0.000E+000. The detector control at gain 0.1 would have moved the update by 1.352E-002 (A), 1.145E-001
+(K), 1.310E-001 (g00), 1.145E-001 (clock), 3.641E-003 (orientation) and 3.349E-003 (acceleration), so the zero is
+measured rather than blind. The controls - removing the link set or the step - move the evolution by 1.052E-001, the
+energy decay by 4.855E-002 and the peak spreading by 3.200E+001.
+
+**7. Why the hypothesis fails.** A backreaction needs a second arrow Q -> evolution. The surviving law has none: U is
+L rho, a function of rho alone, and the six Q are downstream of the state. The only feedback that exists is the
+field's own diffusive current, and it produces the spreading rather than opposing it. Every route a backreaction could
+take is separately absent: a state-dependent coefficient (the step is constant, G_095), a source (G_011), transport
+(asymmetry 0, G_098), memory (0 history arguments, G_093), a vector sector (0 vector indices, G_093) and a second
+field (G_101/G_102).
+
+**Classification.** **FINAL VERDICT: NO BACKREACTION.** Six quantities, 0 direct, 0 indirect, 6 paths broken at the
+second arrow, 0 anti-diffusion, 0 non-constant stationary profiles, 0 confinement/sharpening/bounded width, 0 change
+under every removal.
+
+**Status.** COMPLETE. Tests `Y_G_105_Tests` 9/9. Core `AT.Core/ResearchXH/BackreactionAudit.cs`; doc
+`Docs/ResearchY/G_GravitySource/ResearchY-G_105.md`. Registry: added as Derived (`backreaction-audit`). Group-G count
+guards bumped and verified: `Y_G_033` without 73 -> 74, with-substrate 24, comment-only 6; `Y_G_035` 105 -> 106 with
+survives 91 -> 92 and MinimalTimeSector 91 -> 92. AT.App gained a Theory Book chapter, a Research News entry and a
+suite-table row; AT.Book gained the registry object. G_104's structure table was corrected for the centred
+acceleration's Nyquist kernel. The field front's remaining open items are unchanged: h, D, the d = 3 vs 1-D mismatch,
+the coordinate's identity, the topology, the source, the action, the count 96 and the clock law's form.
+
+---
+
+### ResearchY-G_106 - Information Retention Audit (COMPLETE, UNSTABLE)
+
+**Question.** G_104 reconstructed the surviving sector as a scalar diffusion field and G_105 measured that nothing acts
+back on it. Can the surviving field carry stable, non-constant information indefinitely? No new field, source, memory
+channel, vector sector, nonlinearity or external constraint is introduced; every count is on the 96-cell ring; the
+cubic substrate is forbidden. Prefer refutation.
+
+**1. The configurations.** The non-constant subspace is 95-dimensional; its real spectral basis is 48 modes: k = 1..47
+(each a cos/sin pair) and k = 48 (Nyquist). Every admissible state is a constant plus these modes.
+
+**2. The spectral decay.** The update factor is mu_k = 1 + eps lambda_k = cos^2(pi k / 96) at eps = 0.25, so every
+k >= 1 decays. Representative rows: k = 1 factor 9.989E-001, rate 1.071E-003, tau 933.609, amplitude at 1000 ticks
+3.426E-001; k = 2 9.957E-001, 4.287E-003, 233.277, 1.375E-002; k = 4 9.830E-001, 1.718E-002, 58.194, 3.445E-008;
+k = 8 9.330E-001, 6.934E-002, 14.422, 7.719E-031; k = 16 7.500E-001, 2.877E-001, 3.476, 1.151E-125; k = 24
+5.000E-001, 6.931E-001, 1.443, 9.333E-302; k = 32 2.500E-001, 1.386E+000, 0.721, 0; k = 47 1.071E-003,
+6.840E+000, 0.146, 0; k = 48 factor 0.000E+000, rate infinity, annihilated in one step. The only zero rate is k = 0.
+
+**3. Information loss.** The canonical state 1 + 0.6 cos(2 pi i / N) has L2 4.157, variance 1.800E-001, amplitude
+6.000E-001 and information 9.464E-002 at t = 0; by 1000 ticks these are 1.424, 2.113E-002, 2.056E-001 and
+1.062E-002; by 10 000 ticks 9.268E-005, 8.948E-011, 1.338E-005 and 4.474E-011. Shannon entropy rises from 4.469709
+to the uniform maximum ln 96 = 4.564348. All four metrics agree.
+
+**4. Persistence.** Zero-decay non-constant modes 0; asymptotically persistent 0; bounded-decay plateaus 0. Only the
+constant mode has rate exactly 0.
+
+**5. The attractor set.** U(rho) = 0 is L rho = 0; the kernel is 1 (the constants), the smallest non-zero symbol is
+4.282E-003, there is ONE attractor per conserved total (the uniform state at that mean) and ZERO non-constant fixed
+points. A localized peak reaches residual L2 8.854E-013 after 30 000 ticks.
+
+**6. Memory retention.** At 1, 10, 100 and 1000 characteristic times (934, 9336, 93361 and 933609 ticks) the retained
+signal is 3.677E-001, 4.540E-005, 3.720E-044 and 0: exponential erasure at the single slowest rate, with no second
+channel.
+
+**7. The reduction test.** Eight deterministic admissible states with total 96 and different shapes (cosine phases, two
+localized peaks, alternating, second harmonic, half-flat, sign-flipped) are evolved 30 000 ticks: max pairwise
+distance 1.246E-012 (after mean removal 1.246E-012), 1 distinguishable state per conserved total, 0 non-constant
+states. A 1-unit difference in total remains separated by 1.021E-001: the surviving information is one real number,
+the mean.
+
+**Defect recorded.** At 100 000 ticks the measured residual is 6.273E-013 while the analytic mu_1^100000 = exp(-107.1)
+is about 1E-47. This is the catastrophic-cancellation floor of differencing values near 1 in double precision: 12
+orders below the initial signal, absent at 10 000 ticks (which matches the analytic 2.230E-005), and non-growing. It
+is recorded as a precision defect, not a persistent mode; the conclusion follows from the exact factor
+cos^2(pi k / N) < 1 for every k >= 1.
+
+**Classification.** **FINAL VERDICT: UNSTABLE** in the information sense. Every non-constant mode decays geometrically,
+the only zero-decay mode is the constant, there are 0 non-constant fixed points, the attractor is the uniform state
+(one per conserved total), memory falls as exp(-m), and the asymptotic distinguishable-state count is 1 per total
+with 0 non-constant states. The conserved mode is stable but carries one number, not a configuration.
+
+**Status.** COMPLETE. Tests `Y_G_106_Tests` 9/9. Core `AT.Core/ResearchXH/InformationRetentionAudit.cs`; doc
+`Docs/ResearchY/G_GravitySource/ResearchY-G_106.md`. Registry: added as Derived (`information-retention-audit`).
+Group-G count guards bumped and verified: `Y_G_033` without 74 -> 75, with-substrate 24, comment-only 6; `Y_G_035`
+106 -> 107 with survives 92 -> 93 and MinimalTimeSector 92 -> 93. AT.App gained a Theory Book chapter, a Research
+News entry and a suite-table row; AT.Book gained the registry object. The field front's remaining open items are
+unchanged: h, D, the d = 3 vs 1-D mismatch, the coordinate's identity, the topology, the source, the action, the
+count 96 and the clock law's form.
+
+---
+
+### ResearchY-G_107 - Stability Source Audit (COMPLETE, NO STABILITY SOURCE FOUND)
+
+**Question.** G_104 reconstructed the surviving sector as a scalar diffusion field, G_105 measured that nothing acts
+back and G_106 measured that every non-constant mode decays. Does any surviving OPEN structure contain the first
+mathematically valid source of stability? The six candidates: memory channel, mode locking, theta sector, vector
+sector, unified action, empty-cell regime. No new primitive, field or dynamics is introduced; every count is on the
+96-cell ring; the cubic substrate is forbidden. Prefer refutation.
+
+**1. The statuses.** Memory channel, vector sector and unified action are ABSENT (G_093); mode locking is CLOSED
+because a locked mode IS the occupancy (G_093); the theta sector is a SEPARATE sector that moves no value (G_094) and
+is rho-inert (G_011); the empty-cell regime is a REGIME no datum probes (G_078). Every candidate has 0 SURVIVING
+DEGREES OF FREEDOM.
+
+**2. The DOF table.** Surviving 0; hypothetical arity 480 components (memory 96 + theta 96 + vector 288), all new
+structure; 3 candidates could carry an INDEPENDENT datum of their own (memory, theta, vector), none can preserve the
+field's configuration.
+
+**3. The stability table.** Against the actual update: 0 non-decaying non-constant modes, 0 stationary non-constant
+states, 0 bounded non-constant attractors and a retention gain of 0.000E+000 for all six. The DETECTOR CONTROL
+(eigenvalues -1 and 0) yields 1/1/1 with gain 1.000E+000, proving the instrument can see persistence. The
+COUNTERFACTUAL conserved datum yields 1/1/1 but a FIELD gain of 0.000E+000: an independent number is not the field.
+
+**4. The stationary test.** The update kernel is 1 (the constants), the smallest non-zero symbol is 4.282E-003, a
+localized peak has max |U| = 1.052E-001, and one empty cell in a uniform background fills in ONE step (minimum 0.5
+after the step). No regime pins a non-constant state.
+
+**5. The retention table.** The baseline is 4.540E-005 after 10 characteristic times; every candidate leaves it
+unchanged (gain 0.000E+000). The counterfactual's independent datum retains 1 while the field remains at 4.540E-005.
+
+**6. The attractor table.** 1 uniform attractor per conserved total, 0 non-constant bounded attractors, kernel 1; no
+candidate changes the table.
+
+**7. The reduction test.** Removing any candidate changes the stability capacity and the evolution by 0.000E+000 (it
+is already absent); the link-set and step controls move the evolution by 1.052E-001. Stopping the dynamics is not a
+stability source.
+
+**8. The earliest source.** Surviving sources: 0. The earliest OPEN candidate with any capacity is the memory channel,
+and it is ABSENT; its coefficient is free (G_095) and it cannot stop the diffusion without exactly the backreaction
+G_105 refuted. The earliest SURVIVING stability source is NONE.
+
+**Classification.** **FINAL VERDICT: NO STABILITY SOURCE FOUND.** Six open structures, 0 surviving DOF, 0 non-decaying
+modes, 0 stationary non-constant states, 0 bounded non-constant attractors and 0 retention gain. No surviving open
+structure prevents asymptotic diffusion.
+
+**Status.** COMPLETE. Tests `Y_G_107_Tests` 9/9. Core `AT.Core/ResearchXH/StabilitySourceAudit.cs`; doc
+`Docs/ResearchY/G_GravitySource/ResearchY-G_107.md`. Registry: added as Derived (`stability-source-audit`). Group-G
+count guards bumped and verified: `Y_G_033` without 75 -> 76, with-substrate 24, comment-only 6; `Y_G_035` 107 -> 108
+with survives 93 -> 94 and MinimalTimeSector 93 -> 94. AT.App gained a Theory Book chapter, a Research News entry and
+a suite-table row; AT.Book gained the registry object. The field front's remaining open items are unchanged: h, D,
+the d = 3 vs 1-D mismatch, the coordinate's identity, the topology, the source, the action, the count 96 and the clock
+law's form - and the six open structures are now classified as non-sources for the stability question.
+
+---
+
+### ResearchY-G_108 - Observer Audit (COMPLETE, OBSERVER IMPOSSIBLE)
+
+**Question.** G_104 reconstructed the surviving sector as a scalar diffusion field, G_105 measured that nothing acts
+back, G_106 measured that every non-constant mode decays and G_107 found no surviving stability source. Can the
+surviving G-sector support a persistent observer? The minimal observer is a distinguishable non-uniform state; no new
+primitive, field or dynamics is introduced; every count is on the 96-cell ring; the cubic substrate is forbidden.
+Prefer refutation.
+
+**1. The minimal observer.** One bit in the fundamental mode: A = 1 + 0.6 cos and B = 1 - 0.6 cos, both positive, same
+total 96, separated by L2 8.314, at a 1e-9 RELATIVE resolution. The slowest non-constant rate is 1.071E-003 per tick,
+characteristic time 933.609 ticks.
+
+**2. The observer lifetime.** Four properties, one lifetime. The bit measures 8.318E-009 against a threshold of
+8.314E-009; memory measures 1.000E-009; the clock contrast 4.002E-010 against 4.427E-010; the family spread
+8.318E-009 against 8.510E-009. All reach the line at 19 347 ticks (20.7 characteristic times), the value
+ln(1e9)/r1.
+
+**3. The memory table.** At 0, 1, 10, 21 and 100 characteristic times the retained excess is 1.000E+000, 3.677E-001,
+4.540E-005, 7.581E-010 and 1.509E-013. The 1/e lifetime is 933.6 ticks; the resolution lifetime is 19 347 ticks. The
+100 tau value is the cancellation floor (analytic 3.72E-044).
+
+**4. The clock.** The clock contrast starts at 4.427E-001 and reaches the 1e-9 relative threshold at 19 347 ticks
+(4.002E-010 measured). The update's maximum imaginary symbol is 1.417E-013, so the field does not oscillate: there is
+NO periodic clock, only a monotone transient whose rate is a constant after convergence. A constant cannot count time.
+
+**5. Distinguishability.** The eight-state admissible family has an initial spread of 8.510 and 8.318E-009 at the
+lifetime; after 30 000 ticks every pairwise distance is below 1e-9. The configurations become indistinguishable.
+
+**6. The asymptotic state.** After 30 000 ticks the excess L2 is 6.273E-013 (the arithmetic floor), total 96.000000,
+range [1.000000, 1.000000], Shannon 4.564348 = ln 96, information 0.000E+000. The state is uniform.
+
+**7. The survivors.** One independent survivor (the mean), five uniform images of it (A 4.545E-014, K 1.000E+000,
+g00 -1.000E+000, clock 1.000E+000, excess 6.273E-013) and ZERO non-uniform survivors. The observer's information is
+not among them; a number is not an observer.
+
+**Defect recorded.** The rounded lifetime is one tick short of ln(1e9)/r1, so the measured bit is 8.318E-009 against
+the 8.314E-009 threshold - 0.05 percent above the line. The audit reports the measured value and allows a 1 percent
+band. The 100 tau retention is the double-precision cancellation floor, not the analytic 3.72E-044; this is the same
+precision artifact G_106 recorded and does not affect the verdict.
+
+**Classification.** **FINAL VERDICT: OBSERVER IMPOSSIBLE.** A transient observer exists for about 19 300 ticks (20.7
+characteristic times); a persistent one does not. Every observer property decays at the single slowest rate, the
+asymptotic state is uniform, and only the conserved mean survives. There is no periodic clock.
+
+**Status.** COMPLETE. Tests `Y_G_108_Tests` 9/9. Core `AT.Core/ResearchXH/ObserverAudit.cs`; doc
+`Docs/ResearchY/G_GravitySource/ResearchY-G_108.md`. Registry: added as Derived (`observer-audit`). Group-G count
+guards bumped and verified: `Y_G_033` without 76 -> 77, with-substrate 24, comment-only 6; `Y_G_035` 108 -> 109 with
+survives 94 -> 95 and MinimalTimeSector 94 -> 95. AT.App gained a Theory Book chapter, a Research News entry and a
+suite-table row; AT.Book gained the registry object. The field front's remaining open items are unchanged: h, D, the
+d = 3 vs 1-D mismatch, the coordinate's identity, the topology, the source, the action, the count 96 and the clock
+law's form.
+
+---
+
+### ResearchY-G_109 - Primitive Survival Audit (COMPLETE, CONSISTENT)
+
+**Question.** G_104 reconstructed the surviving sector as a scalar diffusion field; G_105 measured no backreaction;
+G_106 measured that every non-constant mode decays; G_107 found no stability source; G_108 found the observer
+impossible. Is persistent Difference required by the AT primitives themselves? Only the surviving primitives
+(Difference, Actualization, Spectrum) are used; every count is on the 96-cell ring; the cubic substrate is forbidden.
+Prefer refutation.
+
+**1. Difference formalised.** D_039 defines Difference as DISTINGUISHABILITY - the act of distinguishing one state from
+another - and QG_007 records that its QUALITY survives removal of the count normalization because "the 95 states remain
+distinct - distinguishability is a property of the state space, separate from the count normalization". The audit
+separates the CAPACITY (95 non-constant directions, kernel 1), which is invariant, from the CONTENT (excess L2),
+which falls from 4.157E+000 to 6.273E-013. The content is the derived information, not the primitive.
+
+**2. May Difference decay to zero?** The content does; the capacity does not. The 95 directions and the 49 eigenvalues
+are properties of the state space, and the uniform state is one point in the same structure.
+
+**3. Actualization.** The total update map T(rho) = rho + eps L rho is defined on 5 sampled states (all outputs finite)
+and is the IDENTITY on the uniform state to 0.000E+000. A fixed point is a valid transition, so the primitive is
+defined with zero content; the update magnitude falls from 2.569E-003 to 0.
+
+**4. Spectrum.** The update has 96 modes in 49 distinct real eigenvalues at 1e-12 (multiplicities 1 + 2x47 + 1). The
+canonical state occupies 3 complex modes (k = 0, 1, 95) and the uniform state 1 (k = 0). The spectrum is a property of
+the ring, not of the occupation, so it remains fully meaningful when only the uniform mode is occupied. The recorded
+45-level fingerprint is a separate input and is not quoted.
+
+**5. Asymptotic state.** After 30 000 ticks: total 96.000000, excess 6.273E-013, Shannon 4.564348 = ln 96,
+information 0.000E+000. The state is uniform.
+
+**6. Primitive status.** Difference capacity 95 / content 0; Actualization the identity; Spectrum 96 modes / 1
+occupied - all DEFINED. Primitive survival: 3 of 3.
+
+**7. Consistency.** Five tests pass: capacity invariant; actualization total; spectrum state-independent; derived
+quantities (g00 = -1, clock = 1, Shannon = ln 96, information = 0, 96 outcomes) defined at uniform; and no primitive
+requires non-zero content. The alternative reading - Difference as the occupation contrast - is REFUTED by
+D_039/QG_007. What is lost is information, not primitives.
+
+**Classification.** **FINAL VERDICT: CONSISTENT.** Difference is the capacity and survives; Actualization is the
+operation and is defined on the fixed point; Spectrum is the operator's structure and is state-independent. 3 of 3
+primitives survive and 5 of 5 consistency tests pass.
+
+**Status.** COMPLETE. Tests `Y_G_109_Tests` 9/9. Core `AT.Core/ResearchXH/PrimitiveSurvivalAudit.cs`; doc
+`Docs/ResearchY/G_GravitySource/ResearchY-G_109.md`. Registry: added as Derived (`primitive-survival-audit`). Group-G
+count guards bumped and verified: `Y_G_033` without 77 -> 78, with-substrate 24, comment-only 6; `Y_G_035` 109 -> 110
+with survives 95 -> 96 and MinimalTimeSector 95 -> 96. AT.App gained a Theory Book chapter, a Research News entry and
+a suite-table row; AT.Book gained the registry object. The field front's remaining open items are unchanged: h, D,
+the d = 3 vs 1-D mismatch, the coordinate's identity, the topology, the source, the action, the count 96 and the clock
+law's form.
+
+---
+
+### ResearchY-G_110 - Equilibrium Origin Audit (COMPLETE, INITIAL CONDITION ONLY)
+
+**Question.** G_104 reconstructed the surviving sector as a scalar diffusion field; G_105 measured no backreaction;
+G_106 measured that every non-constant mode decays; G_107 found no stability source; G_108 found the observer
+impossible; G_109 found the primitive set consistent. The uniform state is the unique attractor. Does the surviving
+theory contain a reason the field is not already at equilibrium? No new primitive, field, source term or external
+forcing is introduced; every count is on the 96-cell ring; the cubic substrate is forbidden. Prefer refutation.
+
+**1. The non-equilibrium quantities.** Eight, all decaying: excess 4.157E+000 -> 6.273E-013; variance 1.800E-001 ->
+4.098E-027; Dirichlet energy 3.700E-002 -> 8.994E-028; information 9.464E-002 -> 0.000E+000; non-constant occupied
+modes 2 -> 0; clock contrast 4.427E-001 -> 5.818E-014; acceleration 1.634E-002 -> 2.665E-015; density flux
+3.924E-002 -> 7.994E-015. No quantity prevents convergence.
+
+**2. The injection mechanisms.** Nine candidates: an internal source (ABSENT, G_011), a memory channel (ABSENT,
+G_093), a vector sector (ABSENT, G_093/E_004), mode locking (CLOSED, G_093), external forcing (FORBIDDEN), the free
+coefficient (a RATE, G_095), the link set (an OPERATOR), the clock/metric maps (READINGS, G_105) and the initial state
+(an INPUT, G_080). PRESENT: 0; total injection 0.000E+000. No surviving structure injects energy, information or mode
+excitation.
+
+**3. Equilibrium stability.** The uniform state is the unique fixed point (kernel 1); the slowest non-constant factor
+is 0.998929 < 1; the largest real symbol is 0.000E+000 and the smallest non-zero magnitude is 4.282E-003. A
+perturbation decays to 1.132E-014 after 1000 ticks. The equilibrium is globally asymptotically stable on the simplex;
+stability explains the convergence, not the departure.
+
+**4. The classification.** The uniform initial condition is DERIVED (QG227); the current non-uniform state is ASSUMED
+(G_080: the count is an initial datum); the departure's decay and the uniform attractor are DERIVED; the free
+coefficient and the lattice are BOUNDARY; the clock/metric maps are INPUT; the source is ABSENT. DERIVED departures:
+0; ASSUMED: 1; EMERGENT: 0; BOUNDARY/INPUT/ABSENT: 4.
+
+**5. The reduction test.** Removing the initial non-uniformity removes the departure (0 at t = 0). Removing the link
+set or the step freezes the state (4.157 stays). The lattice N = 48 still converges (1.067E-013); the maps and the
+absent source change nothing (6.273E-013). The initial condition is the only item whose removal removes the departure.
+
+**6. The internal explanation count.** Internal explanations: 0; supplied cause: the initial state. The success
+criterion (a surviving structure explains a persistent departure) is not met; the failure criterion (all departures
+are assumed initial conditions) is met.
+
+**Classification.** **FINAL VERDICT: INITIAL CONDITION ONLY.** Eight non-equilibrium quantities, all decaying; zero
+present injection mechanisms; a unique globally asymptotically stable uniform attractor; zero derived departures and
+one assumed departure; only the initial non-uniformity removes the departure. The surviving theory contains no reason
+the field is not already at equilibrium: the reason is the assumed initial condition, and the theory's own derived
+initial condition is uniform.
+
+**Status.** COMPLETE. Tests `Y_G_110_Tests` 9/9. Core `AT.Core/ResearchXH/EquilibriumOriginAudit.cs`; doc
+`Docs/ResearchY/G_GravitySource/ResearchY-G_110.md`. Registry: added as Derived (`equilibrium-origin-audit`). Group-G
+count guards bumped and verified: `Y_G_033` without 78 -> 79, with-substrate 24, comment-only 6; `Y_G_035` 110 -> 111
+with survives 96 -> 97 and MinimalTimeSector 96 -> 97. AT.App gained a Theory Book chapter, a Research News entry and
+a suite-table row; AT.Book gained the registry object. The field front's remaining open items are unchanged: h, D,
+the d = 3 vs 1-D mismatch, the coordinate's identity, the topology, the source, the action, the count 96 and the clock
+law's form.

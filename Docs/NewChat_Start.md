@@ -29,46 +29,92 @@ gauge structure and cosmology are **downstream realizations**, not primitives.
    reversal (23 channels against 0), and no observable reads the dispersion at high wavenumber.
    Detail: [Archive Part 3](Archive/NewChat_Part3_QM.md) · [QM_007](ResearchY/QM_ManyBody/ResearchY-QM_007.md) …
    [QM_011](ResearchY/QM_ManyBody/ResearchY-QM_011.md).
-2. **The time sector (group G, G_068-G_102).** The theory's unique time prediction is the surface redshift
+2. **The time sector (group G, G_068-G_103).** The theory's unique time prediction is the surface redshift
    **1 + z = exp(−x)** against GR's **(1 + 2x)^(−1/2)**, differing at **second order**, and it is **decidable by one
    measurement on one object** (J0740+6620). The sector's own audits then showed that the *law* is not forced by
    anything that survives: the clock's form, its source and the substrate's connectivity are **inputs**, and
    redistribution is the only elementary channel — G_081 measured what connectivity costs (**6 of 29** claims, the
-   transport layer), G_082 classified the component count it acts through as **gauge-like** (**0** local observables
-   read it), and G_083 closed that chain by classifying the **continuity law itself** as a **coordinate choice**:
-   **exact**, **falsifiable** (its ledger is a live source-detector) and required by **no observable**
-   (**0 of 29** claims need a flux value). G_084 then stripped every layer at once and **measured the size of what is
-   left**: the **minimal core is one state variable and three equations**, reproducing **8 of 8** readouts with
-   **0** observable loss at **CoreCompressionRatio 2.667** — and the cost is **6 dissolved claims and 0 refutations**.
-   Five further audits took the reduction to its floor and asked what the floor **means**: the observable kernel
-   collapsed to **one function** (G_086) with its restoration (G_087) and every alternative observable (G_088) left
-   **undecidable**; the manipulation thread closed (G_089–G_091) — one actuatable channel whose candidates all
-   collapse to ordinary mass redistribution, with **kernel curvature** the single survivor at **exactly 0.0**; the
-   removals were reweighed (G_092–G_094) with **no invisible actuator**, closure being **purely internal** except for
-   the **memory coefficient**, left **free** (G_095);
+   transport layer), G_082 classified the component count as **gauge-like** (**0** local observables read it), and
+   G_083 classified the **continuity law itself** as a **coordinate choice**: **exact**, **falsifiable** (its ledger
+   is a live source-detector) and required by **no observable** (**0 of 29** claims need a flux value). G_084 then
+   stripped every layer at once and **measured the size of what is left**: the **minimal core is one state variable
+   and three equations**, reproducing **8 of 8** readouts with **0** observable loss at **CoreCompressionRatio
+   2.667** — the cost being **6 dissolved claims and 0 refutations**.
+   Five further audits took the reduction to its floor: the observable kernel collapsed to **one function** (G_086),
+   every alternative observable (G_088) being left **undecidable** and G_087 restoring it; the manipulation thread
+   closed (G_089–G_091) with **kernel curvature** the single survivor at **exactly 0.0**; the removals were reweighed
+   (G_092–G_094) with **no invisible actuator**, closure being **purely internal** except the **free memory
+   coefficient** (G_095);
    **multiplicativity** is **ASSUMED, not derived** (G_096: a **47-dimensional** family, six surviving constraints
    removing **0**); motion is **EMERGENT**, its kinematics **ASSUMED** (G_097: **diffusion**, centroid shift
    **exactly zero**, **48! = 10^61.094** histories identical); the structure does not even **represent** a direction
    (G_098); orientation is **derived as a FIELD**, not as a **HANDEDNESS** (G_099: the state **parity-even to the
    rounding**, the chirality account **0 bit**).
    G_100 then asked whether that field **acts**: **DECOUPLED** — **0** independent degrees of freedom (its partition
-   having dimension **1**, the count's **scale**), **max |dT/dO| = 5.334E-013** over a **seven-member** sweep, and the
-   two orientations **bit-identical in all 8 readouts** at their **own mirrored sites**. G_101 then counted the state
+   of dimension **1**, the count's **scale**), **max |dT/dO| = 5.334E-013** over a **seven-member** sweep, the two
+   orientations **bit-identical in all 8 readouts** at their **own mirrored sites**. G_101 then counted the state
    space: **ONE DEGREE OF FREEDOM** — **96** components, **95** moved and **1** conserved, **4** of **11** state-like
    quantities **invertible reparametrisations** and **6** functionals, one structure family entering the evolution
-   (the **link set**, an input), and a reduction to the state alone costing **0** observables, **0** evolution and
-   **0** control. G_102 then asked whether anything **generates** a second direction: **CLOSED — rank 1** — **13**
+   (the **link set**, an input), a reduction to the state alone costing **0** observables, evolution and control.
+   G_102 then asked whether anything **generates** a second direction: **CLOSED — rank 1** — **13**
    stacked measurements all leave the rank at **96**, **one** candidate is an **argument** of the evolution (the
-   **link set**, supplied), and the closures G_093 named remain **ABSENT**.
-   Detail: [Archive Part 2](Archive/NewChat_Part2_Gravity.md) · [G_072](ResearchY/G_GravitySource/ResearchY-G_072.md) …
-   [G_102](ResearchY/G_GravitySource/ResearchY-G_102.md).
+   **link set**, supplied), and the closures G_093 named remain **ABSENT**. G_103 asked the question underneath all six:
+   **measurements, or artefacts of reading AT as a NETWORK?** **FIELD** — **0 of 18** structures is network-like, the
+   network reading supplies **6** assumptions and leaves **3 unused** against the field's **3 / 3 / 0**, and the field
+   reading predicts **7 of 7** of the six findings; the substrate is **informationally identical** either way and the
+   ring is a **DISCRETISATION** whose hop is the unsupplied lattice spacing. G_104 then reconstructed the sector in
+   field language: **SCALAR DIFFUSION FIELD** — one real scalar (**96** components, rank **96**, **1** conserved
+   direction, **0** vector indices, **0** history arguments), **1** variable / **5** derivatives / **7** observables /
+   **1** equation, the law a linear, symmetric, mass-conserving **diffusion** (imaginary symbol **1.417E-013**,
+   energy change **−7.917E-005**) with a **second-order** continuum limit (**∂ₜρ = D∂ₓ²ρ**, errors **6.323E-004 →
+   1.577E-004 → 3.940E-005 → 9.850E-006** at N = 24 → 192), the ring a **DISCRETISATION** (**6 of 8** readouts
+   sampling-invariant), and **15 of 15** previous negatives field predictions; the field vocabulary corrects two
+   names (the object called the **acceleration field** is **0.5 L A**, a second difference; the **flux** is a
+   bit-for-bit duplicate of the **orientation field** and not the conserved current) and **refutes** the
+   **physical-space** reading (**d = 3** against a **1-D** coordinate) and the **relativistic** reading (the law is
+   parabolic). G_105 then asked whether the gravity/clock quantities act **back** on the evolution: **NO
+   BACKREACTION** — all **6** are readings of ρ; the first arrow `ρ → Q` is live, the second `Q → evolution` has gain
+   **0** for every path (varying each at fixed ρ changes Q by **1.5E-1 … 2.1E-3** and the evolution by **0**); the only
+   live channel is the field's **own density flux**; the update's anti-diffusion coefficient is **0**, a peak's width²
+   grows as **4.5 + 0.499998 t** (height **0.5 → 0.128**), the stationary kernel is **1** (the constants; **0**
+   non-constant), and removing any Q changes nothing while the controls move by **1.05E-1**. A defect is recorded: the
+   **centred acceleration's** direct rank is **94/2** (it also annihilates the Nyquist mode), not the **95/1** G_104
+   inherited. G_106 then asked whether the field can carry information: **UNSTABLE** — **48** non-constant modes, all
+   with factors **cos²(πk/96) < 1** (slowest factor **0.998929**, characteristic time **933.6** ticks), **0**
+   persistent modes, information falling **9.46E-2 → 4.47E-11** by **10⁴** ticks while Shannon rises to **ln 96**,
+   **1** attractor per conserved total (**0** non-constant fixed points), memory **0.368 / 4.54E-5 / 3.72E-44 / 0**
+   at **1 / 10 / 100 / 1000** characteristic times, and **1** distinguishable state per total with **0** non-constant;
+   only the conserved **mean** survives. A **1e-13** floor at **10⁵** ticks is the double-precision cancellation
+   artifact, not a persistent mode. G_107 then asked whether any surviving **open** structure is a stability source:
+   **NO STABILITY SOURCE FOUND** — the six candidates (memory channel, mode locking, theta, vector, unified action,
+   empty-cell regime) are **absent / closed / separate / absent / absent / regime**, all with **0 surviving
+   degrees of freedom**; **0** non-decaying non-constant modes, **0** stationary non-constant states, **0** bounded
+   non-constant attractors and **0** retention gain (baseline **4.54E-5** after 10τ); a detector control sees
+   **1 / 1 / 1**, and a counterfactual conserved datum retains **1** while the field gain stays **0** — an independent
+   number is not the field. The earliest **surviving** source is **none**; the earliest **open** candidate is the
+   **memory channel**, and it is absent. G_108 then asked whether the sector can support an **observer**: **OBSERVER
+   IMPOSSIBLE** — the minimal observer (a distinguishable non-uniform state, L2 **8.314** between the two sign choices,
+   **1e-9 relative** resolution) lives **19 347** ticks (**20.7 τ**); memory, the clock contrast and distinguishability
+   have the **same** lifetime; the clock is **not periodic** (imaginary symbol **1.417E-13**); after **30 000** ticks
+   the state is uniform and only the **mean** survives (**1** independent, **5** uniform images, **0** non-uniform).
+   G_109 then asked whether the primitives themselves require persistent Difference: **CONSISTENT** — Difference is
+   **distinguishability** (D_039/QG_007), so its **capacity** (**95** directions, kernel **1**) is invariant while its
+   **content** falls **4.157 → 6.273E-13**; **Actualization** is a total map and the **identity** on the uniform state
+   (residual **0**), so a fixed point is a valid transition; the **Spectrum** is **96** modes in **49** distinct
+   eigenvalues at **1e-12**, independent of the occupation (**3 → 1** occupied); **3 of 3** primitives survive and
+   **5 of 5** consistency tests pass. G_110 then asked why the field is not already at equilibrium: **INITIAL
+   CONDITION ONLY** — **8** non-equilibrium quantities all decay (excess **4.157 → 6.273E-13**, information
+   **9.46E-2 → 0**), **0 of 9** candidate injection mechanisms is present, the equilibrium is globally asymptotically
+   stable (slowest factor **0.998929**, perturbation **1.13E-14** after 1000 ticks), and the departure is **ASSUMED**
+   (the theory's own derived initial condition is **uniform**, QG227; the count is an initial datum, G_080); the
+   reduction shows only the initial non-uniformity removes the departure. Detail:
+   [Archive Part 2](Archive/NewChat_Part2_Gravity.md) ·
+   [G_072](ResearchY/G_GravitySource/ResearchY-G_072.md) … [G_110](ResearchY/G_GravitySource/ResearchY-G_110.md).
 
 **The boundary is the theory's real content.** Five canonical inputs (R_001) plus three structural boundaries
 (QG_008/009/011); the deepest single boundary is the **discreteness of the actualization tick**. The weakest of the
-assumptions attached to the surviving claims are enumerated in §3.
-
-More detail: derived structure [Archive Part 5](Archive/NewChat_Part5_TheoryEvolution.md) · catalogue
-[AuditIndex.md](AuditIndex.md) · experiment log [AT_LabBook.md](AT_LabBook.md).
+assumptions attached to the surviving claims are enumerated in §3. Derived structure: [Archive Part 5](Archive/NewChat_Part5_TheoryEvolution.md);
+catalogue and experiment log: §7.
 
 ## 2. Strongest Surviving Claims
 

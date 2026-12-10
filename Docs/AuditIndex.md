@@ -32,7 +32,7 @@ token — the result is in the document's prose.
 | C | Source Geometry | 2 | 2 |
 | D | Resonance Structure | 58 | 58 |
 | E | Electromagnetism | 16 | 16 |
-| G | Gravity Source | 104 | 104 |
+| G | Gravity Source | 111 | 111 |
 | M | Measurement | 16 | 16 |
 | NP | New Physics | 172 | 167 |
 | QG | Geometry Bridge | 18 | 18 |
@@ -233,6 +233,14 @@ token — the result is in the document's prose.
 | G_100 | ResearchY-G_100 — Orientation Coupling Audit | ORIENTATION-FIELD COUPLING IS DECOUPLED — THE ORIENTATION FIELD IS CARRIED, NOT ACTUATED | [ResearchY-G_100.md](ResearchY/G_GravitySource/ResearchY-G_100.md) · [Y_G_100_Tests.cs](../AT.Tests/ResearchY/G_GravitySource/Y_G_100_Tests.cs) |
 | G_101 | ResearchY-G_101 — State Degrees-of-Freedom Audit | ONE DEGREE OF FREEDOM | [ResearchY-G_101.md](ResearchY/G_GravitySource/ResearchY-G_101.md) · [Y_G_101_Tests.cs](../AT.Tests/ResearchY/G_GravitySource/Y_G_101_Tests.cs) |
 | G_102 | ResearchY-G_102 — Freedom Closure Audit | CLOSED (rank 1) | [ResearchY-G_102.md](ResearchY/G_GravitySource/ResearchY-G_102.md) · [Y_G_102_Tests.cs](../AT.Tests/ResearchY/G_GravitySource/Y_G_102_Tests.cs) |
+| G_103 | ResearchY-G_103 — Network versus Field Audit | FIELD | [ResearchY-G_103.md](ResearchY/G_GravitySource/ResearchY-G_103.md) · [Y_G_103_Tests.cs](../AT.Tests/ResearchY/G_GravitySource/Y_G_103_Tests.cs) |
+| G_104 | ResearchY-G_104 — Field Reconstruction Audit | SCALAR DIFFUSION FIELD | [ResearchY-G_104.md](ResearchY/G_GravitySource/ResearchY-G_104.md) · [Y_G_104_Tests.cs](../AT.Tests/ResearchY/G_GravitySource/Y_G_104_Tests.cs) |
+| G_105 | ResearchY-G_105 — Backreaction Audit | NO BACKREACTION | [ResearchY-G_105.md](ResearchY/G_GravitySource/ResearchY-G_105.md) · [Y_G_105_Tests.cs](../AT.Tests/ResearchY/G_GravitySource/Y_G_105_Tests.cs) |
+| G_106 | ResearchY-G_106 — Information Retention Audit | UNSTABLE | [ResearchY-G_106.md](ResearchY/G_GravitySource/ResearchY-G_106.md) · [Y_G_106_Tests.cs](../AT.Tests/ResearchY/G_GravitySource/Y_G_106_Tests.cs) |
+| G_107 | ResearchY-G_107 — Stability Source Audit | NO STABILITY SOURCE FOUND | [ResearchY-G_107.md](ResearchY/G_GravitySource/ResearchY-G_107.md) · [Y_G_107_Tests.cs](../AT.Tests/ResearchY/G_GravitySource/Y_G_107_Tests.cs) |
+| G_108 | ResearchY-G_108 — Observer Audit | OBSERVER IMPOSSIBLE | [ResearchY-G_108.md](ResearchY/G_GravitySource/ResearchY-G_108.md) · [Y_G_108_Tests.cs](../AT.Tests/ResearchY/G_GravitySource/Y_G_108_Tests.cs) |
+| G_109 | ResearchY-G_109 — Primitive Survival Audit | CONSISTENT | [ResearchY-G_109.md](ResearchY/G_GravitySource/ResearchY-G_109.md) · [Y_G_109_Tests.cs](../AT.Tests/ResearchY/G_GravitySource/Y_G_109_Tests.cs) |
+| G_110 | ResearchY-G_110 — Equilibrium Origin Audit | INITIAL CONDITION ONLY | [ResearchY-G_110.md](ResearchY/G_GravitySource/ResearchY-G_110.md) · [Y_G_110_Tests.cs](../AT.Tests/ResearchY/G_GravitySource/Y_G_110_Tests.cs) |
 | M_001 | ResearchY-M_001 — Measurement Origin Audit | COMPLETE | [ResearchY-M_001.md](ResearchY/M_Measurement/ResearchY-M_001.md) · [Y_M_001_Tests.cs](../AT.Tests/ResearchY/M_Measurement/Y_M_001_Tests.cs) |
 | M_002 | ResearchY-M_002 — Measurement Disturbance Audit | COMPLETE | [ResearchY-M_002.md](ResearchY/M_Measurement/ResearchY-M_002.md) · [Y_M_002_Tests.cs](../AT.Tests/ResearchY/M_Measurement/Y_M_002_Tests.cs) |
 | M_003 | ResearchY-M_003 — Measurement Feedback Audit | COMPLETE | [ResearchY-M_003.md](ResearchY/M_Measurement/ResearchY-M_003.md) · [Y_M_003_Tests.cs](../AT.Tests/ResearchY/M_Measurement/Y_M_003_Tests.cs) |

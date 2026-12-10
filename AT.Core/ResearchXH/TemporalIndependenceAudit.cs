@@ -838,6 +838,75 @@ public static class TemporalIndependenceAudit
             + "symbol-detectable: the suite names no B, g_rr or GammaOf — its words are stack, rank, obstruction, "
             + "supplied and closure",
             ScanDetectsIt: false),
+
+        new SectorClaim("Y_G_103", "Network versus Field", MetricRequirement.ClockOnly,
+            "the audit asks which ontology the surviving sector is — network, field or hybrid — without assuming either: "
+            + "its vocabulary is the support radius and wiring sensitivity of each surviving structure, the substrate's "
+            + "automorphism count and information content, the assumption table's removal residuals, the sampling-density "
+            + "exponents of the readouts and the literal-network source scan, so the metric content is the clock alone. "
+            + "NOT symbol-detectable: the suite names no B, g_rr or GammaOf — its words are ontology, path, stencil, "
+            + "assumption, discretisation and verdict",
+            ScanDetectsIt: false),
+
+        new SectorClaim("Y_G_104", "Field Reconstruction", MetricRequirement.ClockOnly,
+            "the audit reconstructs the surviving sector from the field viewpoint alone: its vocabulary is the one "
+            + "scalar per site, the pointwise readings A, K and g00, the first differences of the potential, the "
+            + "density flux, the Laplacian's symmetry and symbol, the explicit step's stability range and the "
+            + "heat-kernel refinement error, so the metric content is the clock alone. NOT symbol-detectable: the "
+            + "suite names no B, g_rr or GammaOf — its words are field, derivative, diffusion, continuum and sampling",
+            ScanDetectsIt: false),
+
+        new SectorClaim("Y_G_105", "Backreaction", MetricRequirement.ClockOnly,
+            "the audit asks whether the gravity/clock quantities derived from rho act back on the evolution: its "
+            + "vocabulary is the fixed-rho variation of A, K, g00, the clock rate, the orientation and the physical "
+            + "acceleration, the feedback gain of each path into the update, the update's real symbol, the peak's "
+            + "width law and the stationary kernel, so the metric content is the clock alone. NOT symbol-detectable: "
+            + "the suite names no B, g_rr or GammaOf — its words are backreaction, feedback, anti-diffusion, peak "
+            + "and stationary",
+            ScanDetectsIt: false),
+
+        new SectorClaim("Y_G_106", "Information Retention", MetricRequirement.ClockOnly,
+            "the audit asks whether the surviving field can carry non-constant information indefinitely: its "
+            + "vocabulary is the update's spectral factors, their decay rates and characteristic times, the L2, "
+            + "variance, mode-amplitude and Shannon information of the state, the attractor kernel, the memory "
+            + "retained at characteristic times and the asymptotic distinguishable-state count, so the metric "
+            + "content is the clock alone. NOT symbol-detectable: the suite names no B, g_rr or GammaOf — its words "
+            + "are mode, decay, information, attractor, memory and convergence",
+            ScanDetectsIt: false),
+
+        new SectorClaim("Y_G_107", "Stability Source", MetricRequirement.ClockOnly,
+            "the audit asks whether any surviving open structure is a stability source: its vocabulary is the status "
+            + "of the six candidates in the surviving documents, their surviving degrees of freedom, the update's "
+            + "non-decaying modes, stationary non-constant states, bounded attractors and retention gain, so the "
+            + "metric content is the clock alone. NOT symbol-detectable: the suite names no B, g_rr or GammaOf — its "
+            + "words are stability, source, memory, locking, theta, vector, action and empty cell",
+            ScanDetectsIt: false),
+
+        new SectorClaim("Y_G_108", "Observer", MetricRequirement.ClockOnly,
+            "the audit asks whether the surviving G-sector can support a persistent observer: its vocabulary is the "
+            + "minimal distinguishable non-uniform state, the 1e-9 resolution lifetime, the decay of the bit, the "
+            + "memory excess, the clock contrast and the pairwise distinguishability, and the asymptotic survivor "
+            + "list, so the metric content is the clock alone. NOT symbol-detectable: the suite names no B, g_rr or "
+            + "GammaOf — its words are observer, bit, lifetime, clock, distinguishability and survivor",
+            ScanDetectsIt: false),
+
+        new SectorClaim("Y_G_109", "Primitive Survival", MetricRequirement.ClockOnly,
+            "the audit asks whether persistent Difference is required by the AT primitives themselves: its "
+            + "vocabulary is D_039's distinguishability as the 95 non-constant directions, QG_007's surviving "
+            + "quality, the total update map, the operator's 96 modes and 49 distinct eigenvalues, the occupied-mode "
+            + "count and the consistency of the asymptotic uniform state, so the metric content is the clock alone. "
+            + "NOT symbol-detectable: the suite names no B, g_rr or GammaOf — its words are Difference, "
+            + "Actualization, Spectrum, distinguishability and consistency",
+            ScanDetectsIt: false),
+
+        new SectorClaim("Y_G_110", "Equilibrium Origin", MetricRequirement.ClockOnly,
+            "the audit asks whether the surviving theory contains a reason the field is not already at equilibrium: "
+            + "its vocabulary is the non-equilibrium quantities, the candidate injection mechanisms, the equilibrium "
+            + "stability and kernel, the DERIVED / EMERGENT / ASSUMED / BOUNDARY classification of the initial datum, "
+            + "and the per-item removal test, so the metric content is the clock alone. NOT symbol-detectable: the "
+            + "suite names no B, g_rr or GammaOf — its words are equilibrium, injection, initial condition, "
+            + "departure and classification",
+            ScanDetectsIt: false),
     };
 
     // ── The computed classification summaries ───────────────────────────────
