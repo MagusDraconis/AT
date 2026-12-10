@@ -107,9 +107,21 @@ gauge structure and cosmology are **downstream realizations**, not primitives.
    **9.46E-2 → 0**), **0 of 9** candidate injection mechanisms is present, the equilibrium is globally asymptotically
    stable (slowest factor **0.998929**, perturbation **1.13E-14** after 1000 ticks), and the departure is **ASSUMED**
    (the theory's own derived initial condition is **uniform**, QG227; the count is an initial datum, G_080); the
-   reduction shows only the initial non-uniformity removes the departure. Detail:
+   reduction shows only the initial non-uniformity removes the departure. G_111 then asked whether any structure
+   preserves information beyond the field: **INFORMATION ABSENT** — every measure is a function of ρ and decays with
+   it; the maps are invertible (rank **96**, kernel **0**), the orientation loses **1** direction, the readouts **92**
+   (rank **4**), the spectrum is static with **0** state information; **0** non-constant survivors after **30 000**
+   ticks; only the conserved **mean** survives. G_112 then asked whether the diffusion law itself is fundamental:
+   **EFFECTIVE** — **11** inputs are required and **0** are derivable from diffusion (ε, h, N=96, the initial state,
+   the clock law, the spectral fingerprints, the link set, d=3, the topology, the source, the action); **6 of 12**
+   structures are explained; the reverse test finds **4** missing items for the law (tick, step, link set, h) and
+   **9** for the sector; the microscopic dynamics is the **actualization tick**. G_113 then asked for the minimal
+   microscopic rule: **UNIQUE MICRODYNAMICS** — the three-point symmetric conservative average
+   `ρ'ᵢ = bρᵢ₋₁ + (1−2b)ρᵢ + bρᵢ₊₁`, one tick, **0 < b ≤ 1/2**, with **D = bh²/τ**; the inputs split **2 rule /
+   2 coarse / 4 boundary**; **0** hidden state; deterministic **sufficient**, stochastic **not required**; **1**
+   admissible form, **1** same family, **3** refuted alternatives and **0 inequivalent**. Detail:
    [Archive Part 2](Archive/NewChat_Part2_Gravity.md) ·
-   [G_072](ResearchY/G_GravitySource/ResearchY-G_072.md) … [G_110](ResearchY/G_GravitySource/ResearchY-G_110.md).
+   [G_072](ResearchY/G_GravitySource/ResearchY-G_072.md) … [G_113](ResearchY/G_GravitySource/ResearchY-G_113.md).
 
 **The boundary is the theory's real content.** Five canonical inputs (R_001) plus three structural boundaries
 (QG_008/009/011); the deepest single boundary is the **discreteness of the actualization tick**. The weakest of the

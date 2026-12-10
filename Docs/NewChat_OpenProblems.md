@@ -449,6 +449,47 @@ Audit catalogue: `Docs/AuditIndex.md`.
   freeze it; the lattice, maps and absent source change nothing). **Internal explanation count: 0.** The success
   criterion is not met; all departures from equilibrium are assumed initial conditions.
 
+- **"Does any surviving structure preserve information beyond the field itself?" — REFUTED: INFORMATION ABSENT
+  (G_111).** Eight quantities are inventoried. The pointwise maps are **invertible** — ρ, A, K and g00 all rank
+  **96** with kernel **0** — so they carry the state's information and no more; the orientation field is rank **95**
+  (kernel **1**); the readouts are rank **4** (kernel **92**); the mode occupancy is an invertible DFT. The **operator
+  spectrum** is static but carries **0 state information** at every time: it is a property of the ring, not a function
+  of the state. **Retention:** every state-derived content is at the arithmetic floor after **30 000** ticks at the
+  same slowest rate **1.071E-003** — ρ **4.157 → 6.273E-13**, A **1.562 → 2.091E-13**, K **1.477 → 2.093E-13**,
+  g00 **2.839 → 4.180E-13**, orientation **1.069E-1 → 1.414E-14**, readouts **4.807E-1 → 1.259E-13**. **Compression:**
+  the invertible maps lose **0** directions, the orientation **1**, the readouts **92**. **Operations:** selection is
+  present but lossy; the only filtering is the evolution itself; **error correction and memory are absent**. **The
+  information rank never exceeds the state's own 96**; the reduction test changes the state information by **0** for
+  every removal. **The only surviving information is the conserved mean** — one real number, part of the field, not a
+  store. The success criterion is not met; every information measure is a function of ρ and decays with it.
+
+- **"Is the diffusion law fundamental or effective?" — ANSWERED: EFFECTIVE (G_112).** The surviving G readouts are
+  explained by `∂ₜρ = D∂ₓ²ρ`, but the law supplies **none** of its own inputs. **11** inputs are required and **0**
+  are derivable from diffusion: ε (**BOUNDARY**, G_095), h (**BOUNDARY**, G_097), N = 96 (**BOUNDARY**, G_103), the
+  initial state (**ASSUMED**, G_080/G_110), the clock law (**BOUNDARY**, G_073–G_079), the spectral fingerprints
+  (**BOUNDARY**, QM_007–QM_011), the link set (**BOUNDARY**, G_101/G_102), d = 3 (**BOUNDARY**, M_013), the topology
+  (**BOUNDARY**), the source (**ABSENT**, G_011) and the unified action (**ABSENT**, G_093) — **8 BOUNDARY, 1 ASSUMED,
+  2 ABSENT**. The six named inputs all fail: two valid coefficients give μ₁ **9.991E-001** and **9.989E-001**; the
+  continuum equation has no h; the equation converges at N = 48 (residual **1.067E-013**) and N = 192
+  (**3.698E-012**); the derived initial state is **uniform**; the clock map is not in the operator (G_105); the
+  fingerprints are an input. **11 inputs against 6 outputs** (ratio **1.83**). Assuming diffusion is fundamental gives
+  an explanatory coverage of **6 of 12** structures (**0.500**); the unexplained rows are exactly the inputs. The
+  reverse test finds a minimum missing structure of **4** items for the law (tick, step, link set, h) and **9** for
+  the full sector. The microscopic dynamics is the **actualization tick**, which the theory does not derive. The law
+  is exact within the sector and not self-contained: **EFFECTIVE**.
+
+- **"What is the minimal microscopic rule behind the diffusion field?" — ANSWERED: UNIQUE MICRODYNAMICS
+  (G_113).** The minimal rule is the **three-point symmetric conservative average**
+  `ρ'ᵢ = bρᵢ₋₁ + (1−2b)ρᵢ + bρᵢ₊₁`, applied once per tick, with **0 < b ≤ 1/2** and the continuum limit
+  **D = bh²/τ**. The eight inputs split **2 MICROSCOPIC RULE** (ε, the link set), **2 COARSE GRAINING** (h, N) and
+  **4 BOUNDARY CONDITIONS** (topology, initial state, clock law, fingerprints). **Hidden state: 0**; free coefficient
+  **1**; coarse scales **2**; substrate **1**; state **96**. A **deterministic** rule is **sufficient**; a
+  **stochastic** rule is **not required** (the surviving update has no noise; the 1/√⟨N⟩ scale is not dynamical). The
+  form is **unique**: **1** admissible form, **1** same family (the nearest-neighbour average is b = 1/2), **3**
+  refuted alternatives (spectral cutoff non-local and non-positive, biharmonic non-positive and unstable, identity
+  D = 0) and **0 inequivalent forms**. Different parameter triples with the same D — (0.20,1,1) and (0.05,2,1), both
+  **0.2** — are a **coarse-graining degeneracy**, not a different rule. The coefficient and the scales are boundaries.
+
 - **"Why three generations?" — REMOVED from open problems.**
 
 Reason:

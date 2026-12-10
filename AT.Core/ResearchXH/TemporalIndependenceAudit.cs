@@ -907,6 +907,34 @@ public static class TemporalIndependenceAudit
             + "suite names no B, g_rr or GammaOf — its words are equilibrium, injection, initial condition, "
             + "departure and classification",
             ScanDetectsIt: false),
+
+        new SectorClaim("Y_G_111", "Information Inventory", MetricRequirement.ClockOnly,
+            "the audit asks whether any surviving structure retains, selects, compresses or preserves information "
+            + "independently of the field amplitude: its vocabulary is the rank and kernel of rho, A, K, g00, the "
+            + "operator spectrum, the mode occupancy, the orientation field and the observables, their content and "
+            + "retention, the selection/compression/filtering/error-correction/memory operations and the "
+            + "information-rank table, so the metric content is the clock alone. NOT symbol-detectable: the suite "
+            + "names no B, g_rr or GammaOf — its words are inventory, retention, compression, rank, selection and "
+            + "memory",
+            ScanDetectsIt: false),
+
+        new SectorClaim("Y_G_112", "Diffusion Status", MetricRequirement.ClockOnly,
+            "the audit asks whether the diffusion law is fundamental or effective: its vocabulary is the inputs the "
+            + "equation takes (coefficient, spacing, count, initial state, clock law, fingerprints, link set, "
+            + "dimension, topology), the derivability test, the input/output count, the explanatory coverage and the "
+            + "reverse minimum-missing-structure test, so the metric content is the clock alone. NOT "
+            + "symbol-detectable: the suite names no B, g_rr or GammaOf — its words are fundamental, effective, "
+            + "input, coverage and missing structure",
+            ScanDetectsIt: false),
+
+        new SectorClaim("Y_G_113", "Microscopic Rule", MetricRequirement.ClockOnly,
+            "the audit asks for the minimal microscopic actualization rule whose coarse-grained limit reproduces the "
+            + "diffusion field: its vocabulary is the micro/macro classification of the inputs, the three-point "
+            + "conservative family W(b), the one free coefficient, the hidden-information count, the "
+            + "deterministic/stochastic table, the diffusion coefficient D = b h^2 / tau and the reduction test, so "
+            + "the metric content is the clock alone. NOT symbol-detectable: the suite names no B, g_rr or GammaOf — "
+            + "its words are microscopic, rule, coefficient, deterministic, hidden and unique",
+            ScanDetectsIt: false),
     };
 
     // ── The computed classification summaries ───────────────────────────────

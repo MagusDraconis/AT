@@ -9022,3 +9022,153 @@ with survives 96 -> 97 and MinimalTimeSector 96 -> 97. AT.App gained a Theory Bo
 a suite-table row; AT.Book gained the registry object. The field front's remaining open items are unchanged: h, D,
 the d = 3 vs 1-D mismatch, the coordinate's identity, the topology, the source, the action, the count 96 and the clock
 law's form.
+
+---
+
+### ResearchY-G_111 - Information Inventory Audit (COMPLETE, INFORMATION ABSENT)
+
+**Question.** G_104 reconstructed the surviving sector as a scalar diffusion field; G_105 measured no backreaction;
+G_106 measured that every non-constant mode decays; G_107 found no stability source; G_108 found the observer
+impossible; G_109 found the primitive set consistent; G_110 found the departure to be an initial condition. Does any
+surviving AT structure retain, select, compress or preserve information independently of the field amplitude? No new
+field, primitive, observer, memory channel, source term or external forcing is introduced; every count is on the
+96-cell ring; the cubic substrate is forbidden. Prefer refutation.
+
+**1. The inventory.** rho rank 96 kernel 0, content 4.157E+000 -> 6.273E-013; A rank 96, 1.562E+000 -> 2.091E-013;
+K rank 96, 1.477E+000 -> 2.093E-013; g00 rank 96, 2.839E+000 -> 4.180E-013; the orientation field rank 95 kernel 1,
+1.069E-001 -> 1.414E-014; the readouts rank 4 kernel 92, 4.807E-001 -> 1.259E-013; the operator spectrum carries 0
+STATE information at every time; the mode occupancy is an invertible DFT (rank 96) with non-constant occupied modes
+2 -> 0.
+
+**2. Retention.** Every state-derived content is at the arithmetic floor after 30 000 ticks at the same slowest rate
+1.071E-003. No quantity preserves information longer than rho itself: a linear functional is a combination of modes
+whose rates are at least the slowest rate, and the only zero-rate mode is the constant. The only survivor is the
+conserved mean, one real number that is part of rho.
+
+**3. Compression.** The invertible maps (A, K, g00) lose 0 directions; the orientation loses 1 (the constant); the
+readouts lose 92 (rank 4); the spectrum is not a state compression; the occupancy loses 0 (invertible DFT).
+
+**4. Operations.** Selection is present but lossy (4 of 96); compression is bounded by the rank; the only filtering is
+the evolution itself (the state's own decay, G_006); error correction is ABSENT (no redundancy, no code); memory is
+ABSENT (0 history arguments, G_093; the free coefficient has no carrier, G_095).
+
+**5. The information rank.** The state-space dimension is 96; the maximum information rank is 96 (the state and its
+invertible images); the derivatives attain 95 or 94; the readouts 4; the spectrum 0 state directions. No quantity
+exceeds the state.
+
+**6. The reduction test.** Removing any quantity changes the state information by 0.000E+000; the orientation loses 1
+readout direction and the readouts 4. No quantity is a source of state information.
+
+**7. The surviving information.** After 30 000 ticks: mean 1, non-constant survivors 0, static structures with 0 state
+information 1. The only surviving information is the conserved mean.
+
+**Classification.** **FINAL VERDICT: INFORMATION ABSENT.** Eight quantities, 0 independent information sources, 0
+non-constant survivors. Every information measure is a function of rho and decays with it; the operator spectrum is
+static with 0 state information; no quantity performs error correction or memory.
+
+**Status.** COMPLETE. Tests `Y_G_111_Tests` 9/9. Core `AT.Core/ResearchXH/InformationInventoryAudit.cs`; doc
+`Docs/ResearchY/G_GravitySource/ResearchY-G_111.md`. Registry: added as Derived (`information-inventory-audit`). Group-G
+count guards bumped and verified: `Y_G_033` without 79 -> 80, with-substrate 24, comment-only 6; `Y_G_035` 111 -> 112
+with survives 97 -> 98 and MinimalTimeSector 97 -> 98. AT.App gained a Theory Book chapter, a Research News entry and
+a suite-table row; AT.Book gained the registry object. The field front's remaining open items are unchanged: h, D,
+the d = 3 vs 1-D mismatch, the coordinate's identity, the topology, the source, the action, the count 96 and the clock
+law's form.
+
+---
+
+### ResearchY-G_112 - Diffusion Status Audit (COMPLETE, EFFECTIVE)
+
+**Question.** G_104 reconstructed the surviving sector as a scalar diffusion field; G_105 measured no backreaction;
+G_106 measured that every non-constant mode decays; G_107 found no stability source; G_108 found the observer
+impossible; G_109 found the primitive set consistent; G_110 found the departure to be an initial condition; G_111
+found information absent. The surviving G readouts are explained by d_t rho = D d_x^2 rho. Is that law fundamental or
+effective? No new primitive, field, source term, consciousness or hidden particle is introduced; every count is on
+the 96-cell ring; the cubic substrate is forbidden. Prefer refutation.
+
+**1. The inputs.** Eleven: the coefficient eps (BOUNDARY, G_095), the lattice spacing h (BOUNDARY, G_097), the count
+N = 96 (BOUNDARY, G_103), the initial state (ASSUMED, G_080/G_110), the clock law (BOUNDARY, G_073-G_079), the spectral
+fingerprints (BOUNDARY, QM_007-QM_011), the link set (BOUNDARY, G_101/G_102), the dimension d = 3 (BOUNDARY, M_013),
+the periodic topology (BOUNDARY), an internal source of rho (ABSENT, G_011) and the unified action (ABSENT, G_093).
+DERIVED from diffusion: 0; BOUNDARY: 8; ASSUMED: 1; ABSENT: 2.
+
+**2. The six named inputs.** All NO. eps: two valid coefficients give mu_1(0.20) = 9.991E-001 and mu_1(0.25) =
+9.989E-001, so the law selects neither. h: the continuum equation has none. N = 96: the equation converges at N = 48
+(residual 1.067E-013) and N = 192 (residual 3.698E-012). The initial state: the derived one is uniform (QG227); a
+non-uniform one is added. The clock law: not in the operator; varying it at fixed rho changes the evolution by 0
+(G_105). The spectral fingerprints: an input (QM_007-QM_011).
+
+**3. Inputs against outputs.** 11 inputs against 6 outputs (ratio 1.83); every output is a function of the inputs and
+no input is a function of the outputs.
+
+**4. Unexplained inputs.** 11 of 11 are dynamically unexplained; the three dynamic ones are the tick (an INDEX), the
+step (a COEFFICIENT) and the link set (an ARGUMENT), G_102.
+
+**5. Explanatory coverage.** If diffusion is fundamental, 6 of 12 structures are explained (the evolution law, the
+decay spectrum, the uniform attractor, the conserved mean, the field maps and the readouts) and 6 are not (eps, h,
+N = 96, the initial state, the clock law, the fingerprints). Coverage 0.500; the unexplained rows are exactly the
+inputs.
+
+**6. The reverse test.** Treating diffusion as effective, the minimum missing structure is 4 items for the law (the
+tick, the step, the link set and the lattice spacing) and 9 for the full readout sector (adding the initial state, the
+clock law, the fingerprints, d = 3 and the topology). The microscopic dynamics is the actualization tick, which the
+theory does not derive.
+
+**Classification.** **FINAL VERDICT: EFFECTIVE.** The law is exact within the surviving sector and not self-contained:
+it explains the dynamics and the readouts once its inputs are supplied, it supplies none of them, and the microscopic
+structure that would derive it is the unresolved actualization tick. It is not FUNDAMENTAL (11 unexplained inputs)
+and not UNDECIDABLE (the missing structure is positively identified).
+
+**Status.** COMPLETE. Tests `Y_G_112_Tests` 9/9. Core `AT.Core/ResearchXH/DiffusionStatusAudit.cs`; doc
+`Docs/ResearchY/G_GravitySource/ResearchY-G_112.md`. Registry: added as Derived (`diffusion-status-audit`). Group-G
+count guards bumped and verified: `Y_G_033` without 80 -> 81, with-substrate 24, comment-only 6; `Y_G_035` 112 -> 113
+with survives 98 -> 99 and MinimalTimeSector 98 -> 99. AT.App gained a Theory Book chapter, a Research News entry and
+a suite-table row; AT.Book gained the registry object. The field front's remaining open items are unchanged: h, D,
+the d = 3 vs 1-D mismatch, the coordinate's identity, the topology, the source, the action, the count 96 and the clock
+law's form — and G_112 now classifies the diffusion law itself as effective rather than fundamental.
+
+---
+
+### ResearchY-G_113 - Microscopic Rule Audit (COMPLETE, UNIQUE MICRODYNAMICS)
+
+**Question.** G_104 reconstructed the surviving sector as a scalar diffusion field; G_105-G_111 measured no
+backreaction, decay, no stability source, no observer, a consistent primitive set, an assumed initial condition and
+absent information; G_112 classified the law as EFFECTIVE and listed its inputs. What is the minimal microscopic
+actualization rule whose coarse-grained limit reproduces the diffusion field? No new primitive is introduced; only
+Difference, Actualization, Spectrum and the G_104-G_112 results are used; every count is on the 96-cell ring; the
+cubic substrate is forbidden. Prefer refutation.
+
+**1. The micro/macro split.** Eight inputs: 2 MICROSCOPIC RULE (eps and the link set), 2 COARSE GRAINING (h and N) and
+4 BOUNDARY CONDITIONS (topology, initial state, clock law, fingerprints).
+
+**2. The minimal rule.** The three-point symmetric conservative average W(b) = b*left + (1-2b)*a + b*right, applied
+once per tick, with 0 < b <= 1/2; the continuum limit is D = b h^2 / tau. G_007 proves the form is unique in the
+local, constant-coefficient, symmetric, row-sum-conserving class; the one free scalar is b.
+
+**3. Hidden information.** Hidden state 0; free coefficient 1 (b); coarse scales 2 (h, tau); substrate 1 (the link
+set); state 96; boundary/readout 4. The rule is closed on the 96-component state; no hidden variable is required.
+
+**4. Deterministic versus stochastic.** Deterministic SUFFICIENT: the three-point update reproduces the field and its
+continuum limit. Stochastic NOT REQUIRED: the surviving update has no noise, and the 1/sqrt(<N>) scale of G_005 is
+not a dynamical ingredient. A stochastic alternative with the same D is consistent but not selected.
+
+**5. The reduction test.** b = 0 gives D = 0 (frozen); b = 1/2 gives D = 0.5 (the nearest-neighbour average, the same
+family); b = 0.2 gives D = 0.2; removing tau or the link set gives D = 0; removing the initial state starts at the
+uniform fixed point; removing the clock law or the fingerprints leaves D = 0.2 (the evolution is unchanged, G_105).
+
+**6. Uniqueness.** Admissible forms 1; same family 1 (the nearest-neighbour average is b = 1/2); refuted alternatives
+3 (spectral cutoff non-local and non-positive, biharmonic non-positive and unstable, identity D = 0); INEQUIVALENT
+ADMISSIBLE FORMS 0. The minimal microscopic FORM is unique; the coefficient b and the scales h, tau are boundaries.
+Different parameter triples can give the same D - D(0.20, 1, 1) = D(0.05, 2, 1) = 0.2 - but that is a coarse-graining
+degeneracy, not a different rule.
+
+**Classification.** **FINAL VERDICT: UNIQUE MICRODYNAMICS.** Eight inputs split 2 / 2 / 4; hidden state 0;
+deterministic sufficient; 1 admissible form and 0 inequivalent forms; the rule is the three-point symmetric
+conservative average with one coefficient and the continuum limit D = b h^2 / tau.
+
+**Status.** COMPLETE. Tests `Y_G_113_Tests` 9/9. Core `AT.Core/ResearchXH/MicroscopicRuleAudit.cs`; doc
+`Docs/ResearchY/G_GravitySource/ResearchY-G_113.md`. Registry: added as Derived (`microscopic-rule-audit`). Group-G
+count guards bumped and verified: `Y_G_033` without 81 -> 82, with-substrate 24, comment-only 6; `Y_G_035` 113 -> 114
+with survives 99 -> 100 and MinimalTimeSector 99 -> 100. AT.App gained a Theory Book chapter, a Research News entry
+and a suite-table row; AT.Book gained the registry object. The field front's remaining open items are the coefficient
+b and the coarse-graining scales h, tau (boundaries), the d = 3 vs 1-D mismatch, the coordinate's identity, the
+topology, the source, the action, the count 96 and the clock law's form.
