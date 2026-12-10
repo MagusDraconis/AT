@@ -944,6 +944,15 @@ public static class TemporalIndependenceAudit
             + "clock alone. NOT symbol-detectable: the suite names no B, g_rr or GammaOf — its words are property, "
             + "constraint, family, locality and derivable",
             ScanDetectsIt: false),
+
+        new SectorClaim("Y_G_115", "Locality", MetricRequirement.ClockOnly,
+            "the audit asks whether the surviving primitives can derive locality: its vocabulary is the surviving "
+            + "notions of separation (hop distance, graph distance, spectral index, correlation length, support "
+            + "radius, automorphism orbit), the near/far test, the family dimensions (4560 / 48 / 1 / 0), the bits "
+            + "needed to specify the link set and the reduction coverage, so the metric content is the clock alone. "
+            + "NOT symbol-detectable: the suite names no B, g_rr or GammaOf — its words are separation, near, far, "
+            + "locality and family",
+            ScanDetectsIt: false),
     };
 
     // ── The computed classification summaries ───────────────────────────────

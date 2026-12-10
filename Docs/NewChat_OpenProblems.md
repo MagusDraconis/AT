@@ -501,6 +501,20 @@ Audit catalogue: `Docs/AuditIndex.md`.
   **4 of 5 structural properties (0.800)** but **0 of 49 numeric parameters**. **Uniqueness survives only conditional
   on the locality assumption**; the unique rule contains information the primitives do not supply.
 
+- **"Can the primitives derive locality?" — ANSWERED: LOCALITY BOUNDARY (G_115).** Six surviving notions of
+  separation are enumerated — the cyclic hop distance (the labelling), the graph distance (the link set), the spectral
+  mode index (a global Fourier label, not a spatial separation), the correlation length of ρ (state-dependent), the
+  support radius (the coordinate, G_103) and the automorphism orbit (one orbit of 96, transitive) — and **0 are
+  derived**. **No primitive distinguishes near from far:** Difference distinguishes states, Actualization is an event,
+  Spectrum is global, and all three are permutation-invariant. The family dimensions make the cost explicit:
+  **4560** (symmetric doubly stochastic, N(N−1)/2) with the primitives alone; **48** with translation invariance;
+  **1** with nearest-neighbour locality; **0** with b fixed. The nearest neighbours cost **96 links**, and the labelled
+  cycle is one of **95!/2** labelled 2-regular graphs — **490.7 bits**. **None of conservation, positivity, symmetry or
+  the spectrum implies locality:** the all-to-all average and the next-nearest stencil are non-local rules that
+  satisfy all of them, and the spectrum does not determine the adjacency. The reduction coverage is **1.0000** with
+  locality, **1/48 = 0.0208** without it and **1/4560 = 0.0002** without translation invariance. The derivable fraction
+  of the locality information is **0**: locality is independent information.
+
 - **"Why three generations?" — REMOVED from open problems.**
 
 Reason:

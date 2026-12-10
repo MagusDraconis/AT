@@ -235,6 +235,7 @@ public static class AtlasDataService
         new("Y_G_112_Tests", 9, "PASS", "Gravity Source"),
         new("Y_G_113_Tests", 9, "PASS", "Gravity Source"),
         new("Y_G_114_Tests", 9, "PASS", "Gravity Source"),
+        new("Y_G_115_Tests", 9, "PASS", "Gravity Source"),
         new("Y_QM_001_Tests", 8, "PASS", "Many-Body Correspondence"),
         new("Y_QM_002_Tests", 8, "PASS", "Many-Body Correspondence"),
         new("Y_QM_003_Tests", 8, "PASS", "Many-Body Correspondence"),
@@ -623,6 +624,34 @@ public static class AtlasDataService
                 new("ResearchY-G_097", "MOTION IS EMERGENT; ITS KINEMATICS IS ASSUMED",
                     "The unsupplied hop length, which the field reading identifies as the lattice spacing.",
                     "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_097.md"),
+            ]),
+        new(
+            "researchy-g115-locality-audit",
+            "Can the Primitives Derive Locality?",
+            "ResearchY Milestone \u00b7 G_115 (Locality Audit; LOCALITY BOUNDARY)",
+            "The previous entry found that the unique microscopic rule is unique only after assuming locality. This one asks whether the primitives supply it. Six surviving notions of separation are enumerated: the cyclic hop distance, which belongs to the labelling; the graph distance, which belongs to the link set; the spectral mode index, which is a global Fourier label rather than a spatial separation; the correlation length, which is state-dependent and undefined at uniform; the support radius, which is measured from the coordinate; and the automorphism orbit, which is one orbit of ninety-six cells and therefore transitive. None is derived. The near/far test is equally direct. Difference distinguishes states, not cells; Actualization is an event with no distance; Spectrum is the global mode structure. All three are invariant under cell permutations, so no primitive can say that one pair is nearer than another. The family dimensions make the cost explicit. With the primitives alone the symmetric, conservative, positive, permutation-invariant family has four thousand five hundred sixty parameters; the ring's homogeneity reduces it to forty-eight; nearest-neighbour locality reduces it to one; fixing the coefficient leaves zero. Specifying the nearest neighbours costs the link set, ninety-six links, and the labelled cycle is one of ninety-five factorial over two labelled two-regular graphs, about four hundred ninety-one bits. None of conservation, positivity, symmetry or the spectrum implies locality: the all-to-all average and the next-nearest stencil are non-local rules that satisfy all of them, and the spectrum does not determine the adjacency. The reduction test shows the consequence: with locality the rule coverage is one; without it one forty-eighth; without translation invariance one four-thousand-five-hundred-sixtieth.",
+            "LOCALITY AUDIT. Status: G_114 showed that the unique microscopic rule becomes unique only after assuming locality: without it the primitive constraints leave a 48-dimensional family, with nearest-neighbour locality one parameter. Question: CAN LOCALITY BE DERIVED FROM THE SURVIVING PRIMITIVES - Difference, Actualization, Spectrum? No new primitive, geometric axiom, metric or distance postulate is introduced; every count is on the 96-cell ring; the cubic substrate is FORBIDDEN. PREFER REFUTATION. ANSWER: LOCALITY BOUNDARY. "
+              + "THE SEPARATIONS: 6 notions - the cyclic hop distance (the labelling), the graph distance (the link set), the spectral mode index (a global Fourier label, not a separation), the correlation length of rho (state-dependent), the support radius (the coordinate, G_103) and the automorphism orbit (one orbit of 96, transitive) - with 0 DERIVED. "
+              + "NEAR/FAR: Difference distinguishes states, Actualization is an event, Spectrum is the global mode structure; all three are permutation-invariant, so 0 primitives distinguish near from far. "
+              + "THE FAMILIES: the primitives alone (symmetric doubly stochastic) leave 4560 = N(N-1)/2 parameters; translation invariance leaves 48; nearest-neighbour locality leaves 1 (b); b fixed leaves 0. "
+              + "THE REQUIRED INFORMATION: 96 links; the labelled cycle is one of 95!/2 labelled 2-regular graphs, costing 490.7 bits. "
+              + "THE DEPENDENCE: conservation, positivity, symmetry and the spectrum all fail to imply locality (the all-to-all average and the next-nearest stencil are non-local counterexamples; the spectrum does not determine the adjacency). "
+              + "THE REDUCTION: with locality the rule coverage is 1.0000; without it 1/48 = 0.0208; without translation invariance 1/4560 = 0.0002. "
+              + "THE DERIVABLE FRACTION: 0 of the locality conditions. Classified Derived in this registry.",
+            "That no surviving notion of separation is derived from the primitives; that no primitive distinguishes near from far because all three are permutation-invariant; that the family dimensions are 4560, 48, 1 and 0; that specifying the nearest neighbours costs about 491 bits; that conservation, positivity, symmetry and the spectrum all fail to imply locality; and that the unique rule is unique only conditional on an independent locality assumption.",
+            "Measured: the 6 separation notions with 0 derived; the 0 primitives distinguishing near from far; the family dimensions 4560 (N(N-1)/2), 48, 1 and 0; the 96 links and 490.7 bits = log2(95!/2); the 4 conditions with 0 implying locality; the reduction coverage 1.0000 / 0.0208 / 0.0002.",
+            "Locality is not derived: no primitive distinguishes near from far, none of the six separation notions is derived, and none of conservation, positivity, symmetry or the spectrum implies locality. The nearest-neighbour range is independent information (about 491 bits) that shrinks the primitive family from 4560 to 48 to 1. The verdict is LOCALITY BOUNDARY.",
+            false,
+            [
+                new("ResearchY-G_114", "BOUNDARY",
+                    "The rule-derivation result that isolated locality as the missing assumption.",
+                    "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_114.md"),
+                new("ResearchY-G_113", "UNIQUE MICRODYNAMICS",
+                    "The unique rule whose locality condition this audit tests.",
+                    "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_113.md"),
+                new("ResearchY-G_103", "FIELD",
+                    "The transitive vertex orbit and the support radius re-used here.",
+                    "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_103.md"),
             ]),
         new(
             "researchy-g114-rule-derivation-audit",

@@ -124,9 +124,12 @@ gauge structure and cosmology are **downstream realizations**, not primitives.
    constant coefficients from the **Spectrum**, the tick from **Actualization**, but **locality is ASSUMED** and the
    **coefficient is a BOUNDARY**; the primitive family is **48-dimensional** (49 first-row values minus one row-sum
    constraint), locality reduces it to **1**, and b is the last number; **4 of 5** structural properties derive
-   (**0.800**) but **0 of 49** numeric parameters. Detail:
-   [Archive Part 2](Archive/NewChat_Part2_Gravity.md) ·
-   [G_072](ResearchY/G_GravitySource/ResearchY-G_072.md) … [G_114](ResearchY/G_GravitySource/ResearchY-G_114.md).
+   (**0.800**) but **0 of 49** numeric parameters. G_115 then asked whether the primitives derive locality: **LOCALITY
+   BOUNDARY** — **6** separation notions, **0** derived; **0** primitives distinguish near from far; the family is
+   **4560** (symmetric doubly stochastic) → **48** (translation invariance) → **1** (nearest neighbour) → **0**;
+   the link set costs **490.7 bits**; conservation, positivity, symmetry and the spectrum all fail to imply locality;
+   derivable fraction **0**. Detail: [Archive Part 2](Archive/NewChat_Part2_Gravity.md) ·
+   [G_072](ResearchY/G_GravitySource/ResearchY-G_072.md) … [G_115](ResearchY/G_GravitySource/ResearchY-G_115.md).
 
 **The boundary is the theory's real content.** Five canonical inputs (R_001) plus three structural boundaries
 (QG_008/009/011); the deepest single boundary is the **discreteness of the actualization tick**. The weakest of the

@@ -9215,3 +9215,48 @@ with survives 100 -> 101 and MinimalTimeSector 100 -> 101. AT.App gained a Theor
 and a suite-table row; AT.Book gained the registry object. The field front's remaining open items are the locality
 assumption, the coefficient b and the scales h, tau (boundaries), the d = 3 vs 1-D mismatch, the coordinate's
 identity, the topology, the source, the action, the count 96 and the clock law's form.
+
+---
+
+### ResearchY-G_115 - Locality Audit (COMPLETE, LOCALITY BOUNDARY)
+
+**Question.** G_114 showed that the unique microscopic rule becomes unique only after assuming locality: without it the
+primitive constraints leave a 48-dimensional family, with nearest-neighbour locality one parameter. Can the primitives
+- Difference, Actualization, Spectrum - derive locality? No new primitive, geometric axiom, metric or distance
+postulate is introduced; every count is on the 96-cell ring; the cubic substrate is forbidden. Prefer refutation.
+
+**1. The separations.** Six notions, 0 derived. The cyclic hop distance belongs to the labelling; the graph distance to
+the link set; the spectral mode index is a global Fourier label, not a spatial separation; the correlation length is
+state-dependent and undefined at uniform; the support radius is measured from the coordinate (G_103); the automorphism
+orbit is one orbit of 96 cells (transitive), so the group distinguishes no pair.
+
+**2. Near/far.** Difference distinguishes states, not cells; Actualization is an event with no distance; Spectrum is
+the global mode structure. All three are invariant under cell permutations, so 0 primitives distinguish near from far.
+
+**3. The family dimensions.** The primitives alone (symmetric doubly stochastic, permutation-invariant) leave
+4560 = N(N-1)/2 parameters; translation invariance leaves 48; nearest-neighbour locality leaves 1 (b); b fixed leaves 0.
+Locality is the condition that takes 48 to 1.
+
+**4. The required information.** The nearest neighbours are 96 links. The labelled cycle is one of (N-1)!/2 = 95!/2
+labelled 2-regular graphs, so specifying it costs log2(95!/2) = 490.7 bits - information the primitives do not
+contain.
+
+**5. The dependence.** Conservation, positivity, symmetry and the spectrum all fail to imply locality: the all-to-all
+average and the next-nearest stencil are non-local rules that satisfy all of them, and the spectrum does not determine
+the adjacency. 0 of 4 conditions imply locality.
+
+**6. The reduction test.** With locality the rule coverage is 1.0000; without it 1/48 = 0.0208; without translation
+invariance 1/4560 = 0.0002. The G_112 explanatory coverage of the law (6 of 12) is unchanged, but the microscopic rule
+is no longer selected.
+
+**Classification.** **FINAL VERDICT: LOCALITY BOUNDARY.** No primitive distinguishes near from far; 0 of 6 separation
+notions is derived; 0 of 4 conditions implies locality; the family dimensions are 4560 / 48 / 1 / 0; the link set
+costs 490.7 bits. Nearest-neighbour locality is independent information, not a consequence of the primitives.
+
+**Status.** COMPLETE. Tests `Y_G_115_Tests` 9/9. Core `AT.Core/ResearchXH/LocalityAudit.cs`; doc
+`Docs/ResearchY/G_GravitySource/ResearchY-G_115.md`. Registry: added as Derived (`locality-audit`). Group-G count
+guards bumped and verified: `Y_G_033` without 83 -> 84, with-substrate 24, comment-only 6; `Y_G_035` 115 -> 116 with
+survives 101 -> 102 and MinimalTimeSector 101 -> 102. AT.App gained a Theory Book chapter, a Research News entry and a
+suite-table row; AT.Book gained the registry object. The field front's remaining open items are the locality
+assumption, the coefficient b and the scales h, tau (boundaries), the d = 3 vs 1-D mismatch, the coordinate's identity,
+the topology, the source, the action, the count 96 and the clock law's form.
