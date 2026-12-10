@@ -138,3 +138,13 @@ evolution = `UpdateAt`. Equality: **1e-12** on the reconstruction residual. The 
 
 **What would refute the verdict:** an isospectral non-isomorphic mate of C_96; an exact reconstruction from the
 eigenvalues alone or the multiplicities alone; or a cycle whose spectrum fails to resolve the connection set.
+
+**Refinement (G_118, 2026-12-10).** G_118 executes the last line's first test and finds the mate. The pair **{1}** and
+**{5}** shares one eigenvalue **multiset** to **1.07E-014**, because 5 is a unit of Z_96 and `k -> 5k` permutes the
+momenta; and the collision is general - there are **phi(96) = 32** units and **16** distinct undirected connection sets
+`{+-u}`, **all isospectral** with the cycle. So "the full spectrum" in the table above is only sufficient in its
+**mode-indexed** form, which is what this audit's code actually used (the IDFT of `lambda_k = 2cos(2 pi k / N) - 2`
+indexed by `k`). The measured residual, the connection set `{+-1}` and the labelled fraction stand; the scope of the
+word "spectrum" does not. This audit's verdict is therefore a derivation **from the ordered spectrum**, and its
+first listed refuting condition is not a hypothetical - it is measured, at the ring level, with isospectral count
+**16** rather than 1. See `ResearchY-G_118.md` §4, guarded by `Y_G_118_Tests` (tests 04 and 05).

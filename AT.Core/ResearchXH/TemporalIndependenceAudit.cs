@@ -954,6 +954,15 @@ public static class TemporalIndependenceAudit
             + "locality and family",
             ScanDetectsIt: false),
 
+        new SectorClaim("Y_G_118", "Shell Mask", MetricRequirement.ClockOnly,
+            "the audit asks whether the shell mask can be derived from the primitives: its vocabulary is the mask "
+            + "family and its 63 members, the primitive constraints and their exclusion counts, the trace, the level "
+            + "count, the fold, the step bound that would go vacuous, the unit group of the ring and the isospectral "
+            + "connection sets, and the downstream reach against adjacency, locality, dynamics and the observables, so "
+            + "the metric content is the clock alone. NOT symbol-detectable: the suite names no B, g_rr or GammaOf — "
+            + "its words are mask, shell, constraint, exclusion, unit and collision",
+            ScanDetectsIt: false),
+
         new SectorClaim("Y_G_117", "Fingerprint Derivation", MetricRequirement.ClockOnly,
             "the audit asks whether the surviving spectral fingerprints follow from Difference, Actualization and "
             + "Spectrum: its vocabulary is the shell mask and its 63-member family, the eigenvalue multiset and its "

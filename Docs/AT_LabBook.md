@@ -9346,3 +9346,45 @@ MinimalTimeSector 103 -> 104. AT.App gained a Theory Book chapter, a Research Ne
 gained the registry object. The field front's remaining open items are the shell weights (5.977 bits), the coefficient b
 and the scales h, tau, the d = 3 vs 1-D mismatch, the coordinate's identity, the topology, the source, the action, the
 count 96 and the clock law's form.
+
+---
+
+### ResearchY-G_118 - Shell Mask Audit (COMPLETE, SHELL BOUNDARY)
+
+**Question.** G_117 measured that the shell mask carries 5.977 bits and that adjacency, locality and dynamics follow from
+the spectral data. Can the mask itself be derived from Difference, Actualization and Spectrum - no adjacency input, no
+spectral input, no geometry input? Every count on the 96-cell ring; the cubic substrate forbidden. Prefer refutation.
+
+**1. The 63 masks.** Five genuine primitive constraints - conservation, exchange symmetry, positivity, real
+non-negative weights, mode completeness - each hold for 63/63 masks: five constraints, ZERO exclusions. The derivable
+shell information is 0 of 5.977 bits. A sixth constraint would bite: if the mask drove a one-step map at step 0.25 the
+stability bound is 8.0 and 42 masks (the native one at 15.837372 included) would violate it. It is REFUSED, because the
+evolution operator is the three-point stencil (G_113) and is mask-free; the field reconstruction's language invites the
+error, so the audit measures it and labels it.
+
+**2. The family.** primitives 63 (5.977 bits) -> level count 45 leaves 9 (3.170) -> trace 1152 leaves 1 -> mode-indexed
+spectrum leaves 1. With real weights the family is a 6-dimensional cone. The cuts are DATA, never primitives.
+
+**3. The correction of G_116.** The masks {1} and {5} share one eigenvalue MULTISET to 1.07E-014, because 5 is a unit of
+Z_96 and k -> 5k permutes the momenta. The collision is general: phi(96) = 32 units give 16 distinct undirected
+connection sets {+-u}, ALL isospectral with the cycle ({1,95}, {5,91}, {7,89}, {11,85}, {13,83}, {17,79}, {19,77},
+{23,73}, {25,71}, {29,67}, {31,65}, {35,61}, {37,59}, {41,55}, {43,53}, {47,49}). So NO function of the multiset
+determines the adjacency, the multiset's isospectral count is 16 and not 1, and G_116's derivation holds for the
+MODE-INDEXED spectrum - which its code actually used - rather than for the multiset its table names. The measured
+residual, the connection set and the labelled fraction stand; the scope of the word "spectrum" changes. This is a
+claim-scope defect (reproducibility rule 9) and it is guarded by measurement: Y_G_118 recomputes the collision, the 32
+units and the 16 connection sets at test time.
+
+**4. The reach.** Across the 63 masks the recorded mode table changes 62 times while the adjacency, the locality, the
+dynamics and every observable change ZERO times. The 5.977 bits buy a kinematic bookkeeping device, not a dynamical one.
+
+**Classification.** **FINAL VERDICT: SHELL BOUNDARY.** No surviving primitive excludes a single mask; the mask is pinned
+by data alone and reaches nothing but the mode table; and the multiset cannot determine the adjacency.
+
+**Status.** COMPLETE. Tests `Y_G_118_Tests` 9/9. Core `AT.Core/ResearchXH/ShellMaskAudit.cs`; doc
+`Docs/ResearchY/G_GravitySource/ResearchY-G_118.md`. Registry: added as Boundary (`shell-mask-audit`). G_116's doc
+carries a refinement note. Group-G count guards bumped and verified: `Y_G_033` without 86 -> 87; `Y_G_035` 118 -> 119
+with survives 104 -> 105 and MinimalTimeSector 104 -> 105. AT.App gained a Theory Book chapter, a Research News entry and
+a suite-table row; AT.Book gained the registry object. The field front's remaining open items are the mask (5.977 bits),
+the 49 free level values, the coefficient b and the scales h, tau, the equality rule, the d = 3 vs 1-D mismatch, the
+coordinate's identity, the topology, the source, the action, the count 96 and the clock law's form.

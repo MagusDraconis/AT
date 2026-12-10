@@ -138,9 +138,15 @@ gauge structure and cosmology are **downstream realizations**, not primitives.
    for all 63 masks**, so the primitive reduction of the family is **zero**; the fingerprint's independent content is
    **5.977** bits of shell weights, the record's level count leaves **9** masks and its trace leaves **1**; the
    derivable fraction is **0.357** of the properties and **0.000** of the bits, so G_116's derivation is
-   **conditional** on this boundary. Detail:
+   **conditional** on this boundary. G_118 then asked whether the mask itself is derivable: **SHELL BOUNDARY** —
+   five genuine primitive constraints hold for **63/63** masks (**zero exclusions**, **0 of 5.977** bits derivable),
+   the one constraint that would bite (the step-0.25 bound, **42** masks) is **vacuous** because the evolution
+   operator is the three-point stencil, and the record cuts the family only by data (**63 → 9 → 1 → 1**). It also
+   corrected G_116: **{1}** and **{5}** share one eigenvalue **multiset** to **1.07E-014**, and the ring's
+   **φ(96) = 32** units give **16** isospectral connection sets — so the isospectral count is **16** from the
+   multiset's side and **1** only for the **mode-indexed** spectrum. Detail:
    [Archive Part 2](Archive/NewChat_Part2_Gravity.md) ·
-   [G_072](ResearchY/G_GravitySource/ResearchY-G_072.md) … [G_117](ResearchY/G_GravitySource/ResearchY-G_117.md).
+   [G_072](ResearchY/G_GravitySource/ResearchY-G_072.md) … [G_118](ResearchY/G_GravitySource/ResearchY-G_118.md).
 
 **The boundary is the theory's real content.** Five canonical inputs (R_001) plus three structural boundaries
 (QG_008/009/011); the deepest single boundary is the **discreteness of the actualization tick**. The weakest of the

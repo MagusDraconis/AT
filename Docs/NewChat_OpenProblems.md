@@ -542,6 +542,19 @@ Audit catalogue: `Docs/AuditIndex.md`.
   the shell mask **removed** — so **G_116's ADJACENCY DERIVED is conditional on this boundary**. The only removal that
   breaks the nearest-neighbour rule is the **zero mode**, the one fingerprint that carries a law rather than a number.
 
+- **"Can the shell mask be derived from the primitives?" — ANSWERED: SHELL BOUNDARY (G_118).** Five genuine primitive
+  constraints (conservation, exchange symmetry, positivity, real non-negative weights, mode completeness) hold for
+  **63/63** masks: **zero exclusions**, **0 of 5.977** bits derivable. A sixth constraint would bite — the step-0.25
+  stability bound is **8.0** and **42** masks (the native one at **15.837372** included) exceed it — and it is
+  **vacuous**, because the evolution operator is the three-point stencil (G_113) and is mask-free. The family is cut by
+  **data**: level count 45 → **9** masks, trace 1152 → **1**, mode-indexed spectrum → **1**; with real weights it is a
+  **6**-dimensional cone. **Correction of G_116:** the masks **{1}** and **{5}** share one eigenvalue **multiset** to
+  **1.07E-014** (5 is a unit of ℤ₉₆), and there are **φ(96) = 32** units giving **16** distinct undirected connection
+  sets `{±u}`, all isospectral with the cycle — so **no function of the multiset determines the adjacency**, the
+  multiset's isospectral count is **16** and not **1**, and G_116's derivation holds for the **mode-indexed** spectrum
+  (what its code used). **Reach:** the recorded mode table changes **62** times; adjacency, locality, dynamics and
+  observables change **zero** times — the 5.977 bits are a kinematic bookkeeping device.
+
 - **"Why three generations?" — REMOVED from open problems.**
 
 Reason:

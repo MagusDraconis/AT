@@ -238,6 +238,7 @@ public static class AtlasDataService
         new("Y_G_115_Tests", 9, "PASS", "Gravity Source"),
         new("Y_G_116_Tests", 9, "PASS", "Gravity Source"),
         new("Y_G_117_Tests", 9, "PASS", "Gravity Source"),
+        new("Y_G_118_Tests", 9, "PASS", "Gravity Source"),
         new("Y_QM_001_Tests", 8, "PASS", "Many-Body Correspondence"),
         new("Y_QM_002_Tests", 8, "PASS", "Many-Body Correspondence"),
         new("Y_QM_003_Tests", 8, "PASS", "Many-Body Correspondence"),
@@ -626,6 +627,35 @@ public static class AtlasDataService
                 new("ResearchY-G_097", "MOTION IS EMERGENT; ITS KINEMATICS IS ASSUMED",
                     "The unsupplied hop length, which the field reading identifies as the lattice spacing.",
                     "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_097.md"),
+            ]),
+        new(
+            "researchy-g118-shell-mask-audit",
+            "Can the Shell Mask Be Derived from the Primitives?",
+            "ResearchY Milestone \u00b7 G_118 (Shell Mask Audit; SHELL BOUNDARY)",
+            "G_117 measured that the shell mask carries 5.977 bits and that adjacency, locality and dynamics follow from the spectral data, so this entry asks whether the mask itself can be derived from Difference, Actualization and Spectrum. The answer is no, and the measurement is unusually clean: five genuine primitive constraints - conservation, exchange symmetry, positivity, real non-negative weights and mode completeness - each hold for all sixty-three masks, so they exclude zero of them and the derivable shell information is 0 of the 5.977 bits. A sixth constraint would bite: if the mask drove a one-step map at step 0.25, the stability bound of eight would exclude forty-two masks including the native one at 15.837372. It is recorded and refused, because the evolution operator is the three-point stencil and is mask-free - the field reconstruction's language invites exactly that error. The family is cut by data and not by primitives: the record's level count leaves nine masks, its trace leaves one, its mode-indexed spectrum leaves one. The sharpest result is a correction. The masks {1} and {5} share one eigenvalue multiset to 1.07E-14, because five is a unit of the integers modulo ninety-six and multiplication by it permutes the momenta; and the collision is general, since the ring has thirty-two units giving sixteen distinct undirected connection sets that are all isospectral with the cycle. So the multiset cannot determine the adjacency, its isospectral count is sixteen rather than one, and the adjacency derivation of G_116 holds for the mode-indexed spectrum - which is what its code actually used - rather than for the multiset its table names. Finally the reach: across the sixty-three masks the recorded mode table changes sixty-two times while the adjacency, the locality, the dynamics and every observable change zero times. The 5.977 bits buy a kinematic bookkeeping device, not a dynamical one.",
+            "SHELL MASK AUDIT. Status: G_117 measured that the shell mask carries 5.977 bits and that adjacency, locality and dynamics follow from the spectral data. Question: CAN THE SHELL MASK BE DERIVED FROM THE AT PRIMITIVES? No new primitive, adjacency input, spectral input or geometry input is introduced; only Difference, Actualization and Spectrum are used; every count is on the 96-cell ring; the cubic substrate is FORBIDDEN. PREFER REFUTATION. ANSWER: SHELL BOUNDARY - NO SURVIVING PRIMITIVE EXCLUDES A SINGLE ONE OF THE 63 ADMISSIBLE MASKS. "
+              + "THE CONSTRAINTS: conservation, exchange symmetry, positivity, real non-negative weights and mode completeness each hold for 63/63 masks - five constraints, ZERO exclusions, 0 of 5.977 bits derivable. "
+              + "THE VACUOUS SIXTH: if the mask were a one-step operator at step 0.25 the bound is 8.0 and 42 masks including the native one (15.837372) would violate it - refused, because the evolution operator is the three-point stencil (G_113) and is mask-free. "
+              + "THE FAMILY: 63 (5.977 bits) -> level count 45 leaves 9 (3.170) -> trace 1152 leaves 1 -> mode-indexed spectrum leaves 1; with real weights the family is a 6-dimensional cone. "
+              + "THE CORRECTION OF G_116: {1} and {5} share one eigenvalue MULTISET to 1.07E-014 because 5 is a unit of Z_96; phi(96) = 32 units give 16 distinct undirected connection sets {+-u}, ALL isospectral with the cycle - so the multiset's isospectral count is 16, not 1, and G_116's derivation holds for the MODE-INDEXED spectrum. "
+              + "THE REACH: the recorded mode table changes 62 times; the adjacency, locality, dynamics and observables change ZERO times. Classified Boundary in this registry.",
+            "That no primitive excludes any of the 63 masks (five constraints, zero exclusions, 0 of 5.977 bits derivable); that the step-0.25 stability bound would exclude 42 masks and is vacuous because the mask is not the evolution operator; that the record's level count leaves 9 masks and its trace 1; that {1} and {5} are isospectral to 1.07E-014 and that the ring's 32 units give 16 isospectral connection sets, correcting G_116's isospectral count from the multiset's point of view; and that the mask reaches only the mode table.",
+            "Measured: the 5 genuine constraints at 0 exclusions and the 1 conditional at 42; the family 63 -> 9 -> 1 -> 1 masks at 5.977 / 3.170 / 0 / 0 bits; the 6 free weights; the collision {1}/{5} at 1.07E-014 with D = 1 vs 25; phi(96) = 32 units and 16 isospectral connection sets; the reach 62 / 0 / 0 / 0 / 0; the slowest factor mu_1 = 0.998929 = cos^2(pi/96).",
+            "No surviving primitive excludes a single one of the 63 admissible shell masks: five constraints hold for all of them, and the one constraint that would bite is vacuous because the mask is not the evolution operator. The mask is pinned by data alone and reaches nothing but the mode table. The audit also corrects G_116: {1} and {5} are isospectral, 16 unit-multiplied connection sets are, so the multiset cannot determine the adjacency. The verdict is SHELL BOUNDARY.",
+            false,
+            [
+                new("ResearchY-G_117", "FINGERPRINTS BOUNDARY",
+                    "The audit that priced the mask at 5.977 bits and classified it as boundary.",
+                    "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_117.md"),
+                new("ResearchY-G_116", "ADJACENCY DERIVED (scope corrected)",
+                    "The adjacency derivation this audit narrows to the mode-indexed spectrum.",
+                    "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_116.md"),
+                new("ResearchY-G_113", "UNIQUE MICRODYNAMICS",
+                    "The nearest-neighbour rule that makes the evolution operator mask-free.",
+                    "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_113.md"),
+                new("ResearchY-QM_011", "NO PHYSICAL CONSEQUENCE",
+                    "The observable-inventory result behind the zero-observable reach.",
+                    "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/QM_ManyBody/ResearchY-QM_011.md"),
             ]),
         new(
             "researchy-g117-fingerprint-derivation-audit",
