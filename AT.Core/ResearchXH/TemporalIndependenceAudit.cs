@@ -954,6 +954,15 @@ public static class TemporalIndependenceAudit
             + "locality and family",
             ScanDetectsIt: false),
 
+        new SectorClaim("Y_G_120", "Actualization Step", MetricRequirement.ClockOnly,
+            "the audit asks whether the theory derives the existence of an actualization step: its vocabulary is the "
+            + "surviving references to a tick, the per-tick rates, the tick counts and the limits, the identity "
+            + "replacement of the update, the static and dynamical sectors, the sign symmetry of Difference, the "
+            + "static spectrum and the five verdicts that flip, so the metric content is the clock alone. NOT "
+            + "symbol-detectable: the suite names no B, g_rr or GammaOf — its words are tick, step, iteration, "
+            + "identity and flip",
+            ScanDetectsIt: false),
+
         new SectorClaim("Y_G_119", "Shell Bit Information", MetricRequirement.ClockOnly,
             "the audit asks whether the shell-mask bits are physical: its vocabulary is the 13 surviving claims "
             + "crossed with observability and mask-sensitivity, the counterfactual one-tick update, the quotient of the "

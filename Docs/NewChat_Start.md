@@ -150,8 +150,13 @@ gauge structure and cosmology are **downstream realizations**, not primitives.
    update, probe stated) and does not; the observable, dynamical and adjacency quotients are each **1 class / 0.000
    bits**, while `(coefficient, fold)` and the labelled table separate all **63** (**5.977** bits). The ladder
    resolves the bits to **EFFECTIVE**; the binary verdict reads **GAUGE** because gauge there means unmeasurable.
+   G_120 then asked whether the theory derives the **existence** of the step itself: **ACTUALIZATION BOUNDARY** —
+   **14** surviving references name a tick and exactly **one** class is tick-free (the readouts); replacing the update
+   by the identity leaves **15 of 27** structures and **flips five verdicts** (UNSTABLE→STABLE, OBSERVER
+   IMPOSSIBLE→POSSIBLE, INFORMATION ABSENT→PRESENT, equilibrium→none, spreading→none), so the theory's negatives are
+   **step-conditional**; Difference is sign-symmetric and Spectrum static, so **1 of 3** primitives implies a step.
    Detail: [Archive Part 2](Archive/NewChat_Part2_Gravity.md) ·
-   [G_072](ResearchY/G_GravitySource/ResearchY-G_072.md) … [G_119](ResearchY/G_GravitySource/ResearchY-G_119.md).
+   [G_072](ResearchY/G_GravitySource/ResearchY-G_072.md) … [G_120](ResearchY/G_GravitySource/ResearchY-G_120.md).
 
 **The boundary is the theory's real content.** Five canonical inputs (R_001) plus three structural boundaries
 (QG_008/009/011); the deepest single boundary is the **discreteness of the actualization tick**. The weakest of the

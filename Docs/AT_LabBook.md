@@ -9429,3 +9429,47 @@ MinimalTimeSector 105 -> 106. AT.App gained a Theory Book chapter, a Research Ne
 gained the registry object. The field front's remaining open items are the mask (5.977 bits, effective), the 49 free
 level values, the coefficient b and the scales h, tau, the equality rule, the d = 3 vs 1-D mismatch, the coordinate's
 identity, the topology, the source, the action, the count 96 and the clock law's form.
+
+---
+
+### ResearchY-G_120 - Actualization Step Audit (COMPLETE, ACTUALIZATION BOUNDARY)
+
+**Question.** G_113 found the unique microdynamics, G_114 found the tick required and its coefficient a boundary, and
+G_119 found the remaining shell information gauge. Does the surviving theory derive the EXISTENCE of an actualization
+step? No new primitive, no external time, no observer and no measurement process; only Difference, Actualization and
+Spectrum; every count on the 96-cell ring; the cubic substrate forbidden. Prefer refutation.
+
+**1. The references.** 14 surviving references name a tick: 3 the step itself (the rule, the coefficient, G_119's
+counterfactual), 4 per-tick rates (the decay factor, the rate, D = b h^2 / tau, the stability bound), 4 tick counts
+(tau_k, the memory table, the observer lifetime 19 347 ticks, the peak width), 2 limits (the asymptotic count, the
+equilibrium origin) - and exactly ONE class is tick-free: the readouts A, K, g00, the clock, the orientation, the
+acceleration and the flux, which are pointwise functions of the configuration.
+
+**2. Removing the step.** Replacing the update by the identity leaves 15 of 27 surviving structures. The static sector
+survives exactly (readouts, spectrum and its 45 levels, adjacency and locality, the conserved mean, the flux quantum, the
+static redshift, the observable inventory, the kernel theorem, the mode table); the dynamical sector dies - factor 1,
+rate 0, characteristic time infinite, memory 1.0 at every horizon, D = 0, lifetime unbounded, asymptotic count 96,
+information loss 0, energy constant, peak width 4.5, no attractor. Derivable fraction 15/27 = 0.556; the step's own
+content derivable: 0.000.
+
+**3. Five verdicts flip.** G_106 UNSTABLE -> STABLE; G_108 OBSERVER IMPOSSIBLE -> OBSERVER POSSIBLE; G_111 INFORMATION
+ABSENT -> INFORMATION PRESENT; G_110 INITIAL CONDITION ONLY -> NO EQUILIBRIUM TO REACH; G_105 spreading -> none. The
+theory's negative results are therefore STEP-CONDITIONAL, not structural: the field is unstable, the observer impossible
+and the information absent BECAUSE it is iterated. The step's unique information is 1 bit of existence + the coefficient
+b (boundary, G_114) + an unbounded index.
+
+**4. The primitives.** Difference NO - symmetry residual 0, and b = +0.25 and b = -0.25 both conserve the mean
+(residual <= 1e-12): two signs admissible, zero chosen. Spectrum NO - the eigenvalues supply the ARGUMENT of the factor
+and not the factor, and a rate needs the unit tau that G_112 classified as boundary. Actualization YES by its own content
+- 1 of 3 - which is a definition, not a derivation.
+
+**Classification.** **FINAL VERDICT: ACTUALIZATION BOUNDARY.** Nothing in Difference or Spectrum implies a step, and the
+step carries the entire content of five negative verdicts.
+
+**Status.** COMPLETE. Tests `Y_G_120_Tests` 9/9. Core `AT.Core/ResearchXH/ActualizationStepAudit.cs`; doc
+`Docs/ResearchY/G_GravitySource/ResearchY-G_120.md`. Registry: added as Boundary (`actualization-step-audit`). Group-G
+count guards bumped and verified: `Y_G_033` without 88 -> 89; `Y_G_035` 120 -> 121 with survives 106 -> 107 and
+MinimalTimeSector 106 -> 107. AT.App gained a Theory Book chapter, a Research News entry and a suite-table row; AT.Book
+gained the registry object. The field front's remaining open items are the step's existence (1 bit), its coefficient b,
+its unit tau, the mask (5.977 bits, effective), the 49 free level values, the equality rule, the d = 3 vs 1-D mismatch,
+the coordinate's identity, the topology, the source, the action, the count 96 and the clock law's form.

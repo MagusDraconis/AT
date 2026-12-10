@@ -240,6 +240,7 @@ public static class AtlasDataService
         new("Y_G_117_Tests", 9, "PASS", "Gravity Source"),
         new("Y_G_118_Tests", 9, "PASS", "Gravity Source"),
         new("Y_G_119_Tests", 9, "PASS", "Gravity Source"),
+        new("Y_G_120_Tests", 9, "PASS", "Gravity Source"),
         new("Y_QM_001_Tests", 8, "PASS", "Many-Body Correspondence"),
         new("Y_QM_002_Tests", 8, "PASS", "Many-Body Correspondence"),
         new("Y_QM_003_Tests", 8, "PASS", "Many-Body Correspondence"),
@@ -628,6 +629,35 @@ public static class AtlasDataService
                 new("ResearchY-G_097", "MOTION IS EMERGENT; ITS KINEMATICS IS ASSUMED",
                     "The unsupplied hop length, which the field reading identifies as the lattice spacing.",
                     "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_097.md"),
+            ]),
+        new(
+            "researchy-g120-actualization-step-audit",
+            "Does the Theory Derive the Existence of an Actualization Step?",
+            "ResearchY Milestone \u00b7 G_120 (Actualization Step Audit; ACTUALIZATION BOUNDARY)",
+            "G_113 found the unique microdynamics, G_114 found the tick required and its coefficient a boundary, and G_119 found the remaining shell information gauge. This entry asks whether the theory derives the existence of a step at all, with no new primitive, no external time, no observer and no measurement process. Fourteen surviving references name a tick - the update rule, the coefficient and the counterfactual one-tick step itself; the decay factor, the decay rate, the diffusion constant and the stability bound as per-tick rates; the characteristic time, the memory table, the observer lifetime and the peak-width law as tick counts; the asymptotic state count and the equilibrium origin as limits - and exactly one class is tick-free: the readouts, A, K, g00, the clock, the orientation, the acceleration and the flux. Replacing the update by the identity leaves fifteen of twenty-seven surviving structures: the static sector survives exactly, and the dynamical sector dies, the factor becoming one, the rate zero, the characteristic time infinite, the memory one at every horizon, the diffusion constant zero, the lifetime unbounded and the asymptotic count ninety-six. So five verdicts flip. Information retention goes from unstable to stable, the observer from impossible to possible, the information from absent to present, the equilibrium claim loses its attractor, and the peak spreading vanishes. The theory's negative results are therefore step-conditional rather than structural: the field is unstable, the observer impossible and the information absent BECAUSE it is iterated. And neither primitive supplies the step. Difference is sign-symmetric, since the one-step maps for plus and minus a quarter both conserve the mean, so two signs are admissible and none is selected; Spectrum is static, since the eigenvalues supply the argument of the decay factor and not the factor, and a rate needs the unit that G_112 classified as boundary. Only Actualization implies a step, and that is its content rather than a derivation. The step's unique information is one bit of existence, plus the coefficient, plus an unbounded index, and none of it is derivable.",
+            "ACTUALIZATION STEP AUDIT. Status: G_113 unique microdynamics; G_114 tick required, coefficient boundary; G_119 shell information gauge. Question: DOES THE SURVIVING THEORY DERIVE THE EXISTENCE OF AN ACTUALIZATION STEP? No new primitive, no external time, no observer, no measurement process; only Difference, Actualization and Spectrum; every count on the 96-cell ring; the cubic substrate is FORBIDDEN. PREFER REFUTATION. ANSWER: ACTUALIZATION BOUNDARY - NOTHING IN DIFFERENCE OR SPECTRUM IMPLIES A STEP, AND THE STEP CARRIES THE ENTIRE CONTENT OF FIVE NEGATIVE VERDICTS. "
+              + "THE REFERENCES: 14 survive - 3 the step itself, 4 per-tick rates, 4 tick counts, 2 limits, 1 tick-free (the readouts). "
+              + "REMOVING THE STEP: 15 of 27 structures survive the identity; 12 die; the static sector is complete without any actualization. "
+              + "THE FIVE FLIPS: UNSTABLE -> STABLE, OBSERVER IMPOSSIBLE -> OBSERVER POSSIBLE, INFORMATION ABSENT -> INFORMATION PRESENT, INITIAL CONDITION ONLY -> NO EQUILIBRIUM, spreading -> none; the asymptotic count moves 1 -> 96 and the lifetime 19347 ticks -> unbounded. "
+              + "THE PRIMITIVES: Difference NO (b = +0.25 and -0.25 both conserve the mean), Spectrum NO (static; the unit tau is boundary), Actualization YES by content - 1 of 3. "
+              + "THE UNIQUE INFORMATION: 1 bit + the coefficient + an unbounded index; derivable fraction 15/27 = 0.556 of the structures and 0.000 of the step's content. Classified Boundary in this registry.",
+            "That fourteen surviving references name a tick and only the readout class does not; that replacing the update by the identity leaves 15 of 27 structures; that five verdicts flip, making the theory's negatives step-conditional; that Difference is sign-symmetric and Spectrum static, so 1 of 3 primitives implies a step; and that the step's unique content is 1 bit of existence plus the coefficient plus an unbounded index.",
+            "Measured: the 14 references 3 / 4 / 4 / 2 / 1; the survival 15 of 27 (0.556); the five flips with the asymptotic count 1 -> 96, the lifetime 19 347 ticks -> unbounded and the memory at 100 tau 3.7E-44 -> 1.0; the sign symmetry residual 0 with both signs conserving the mean to 1e-12; the primitive count 1 of 3.",
+            "Nothing in Difference or Spectrum implies a step: Difference is sign-symmetric and Spectrum is static, and only Actualization's own content is an iteration. Replacing the update by the identity leaves 15 of 27 structures and flips five verdicts, so the theory's negative results are step-conditional. The verdict is ACTUALIZATION BOUNDARY.",
+            false,
+            [
+                new("ResearchY-G_113", "UNIQUE MICRODYNAMICS",
+                    "The rule that is the step.",
+                    "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_113.md"),
+                new("ResearchY-G_114", "BOUNDARY",
+                    "The result that the tick is required and its coefficient a boundary.",
+                    "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_114.md"),
+                new("ResearchY-G_106", "UNSTABLE",
+                    "The instability that reverses under the identity.",
+                    "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_106.md"),
+                new("ResearchY-G_112", "EFFECTIVE",
+                    "The audit that classified the tick unit tau as boundary.",
+                    "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_112.md"),
             ]),
         new(
             "researchy-g119-shell-bit-information-audit",

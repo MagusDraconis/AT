@@ -565,6 +565,17 @@ Audit catalogue: `Docs/AuditIndex.md`.
   injective); by the multiset **62** (**5.954**); by the labelled table **63** (**5.977**). The ladder resolves the bits
   to **EFFECTIVE** — real, non-redundant, unobservable — and the binary verdict to **GAUGE**.
 
+- **"Does the theory derive the existence of an actualization step?" — ANSWERED: ACTUALIZATION BOUNDARY (G_120).**
+  **14** surviving references name a tick (**3** the step itself, **4** per-tick rates, **4** tick counts, **2** limits)
+  and exactly **1** class is tick-free: the readouts. Replacing the update by the identity leaves **15 of 27**
+  structures — the static sector exactly — and **flips five verdicts**: G_106 UNSTABLE→STABLE, G_108 OBSERVER
+  IMPOSSIBLE→POSSIBLE, G_111 INFORMATION ABSENT→PRESENT, G_110 INITIAL CONDITION ONLY→NO EQUILIBRIUM, G_105
+  spreading→none. The theory's negative results are therefore **step-conditional**, not structural. Neither primitive
+  supplies the step: **Difference** is sign-symmetric (b = ±0.25 both conserve the mean; two signs admissible, none
+  chosen) and **Spectrum** is static (a rate needs the unit τ, boundary since G_112); **only Actualization** does, by its
+  own content — **1 of 3**. The step's unique information is **1 bit of existence + the coefficient + an unbounded
+  index**, with **0.000** of it derivable and **15/27 = 0.556** of the structures surviving without it.
+
 - **"Why three generations?" — REMOVED from open problems.**
 
 Reason:
