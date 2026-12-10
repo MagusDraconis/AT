@@ -954,6 +954,15 @@ public static class TemporalIndependenceAudit
             + "locality and family",
             ScanDetectsIt: false),
 
+        new SectorClaim("Y_G_121", "Actualization Content", MetricRequirement.ClockOnly,
+            "the audit asks for the minimal mathematical content of Actualization: its vocabulary is the four parts "
+            + "(step existence, the update rule, the coefficient, the iteration count), the 17 consequences classified "
+            + "by what they require of the step, the maximal symmetric doubly stochastic operator family with its 4560 "
+            + "weights, the admissible grid and the 184-fold span of the characteristic time, so the metric content is "
+            + "the clock alone. NOT symbol-detectable: the suite names no B, g_rr or GammaOf — its words are step, "
+            + "operator, weight, family and admissible",
+            ScanDetectsIt: false),
+
         new SectorClaim("Y_G_120", "Actualization Step", MetricRequirement.ClockOnly,
             "the audit asks whether the theory derives the existence of an actualization step: its vocabulary is the "
             + "surviving references to a tick, the per-tick rates, the tick counts and the limits, the identity "

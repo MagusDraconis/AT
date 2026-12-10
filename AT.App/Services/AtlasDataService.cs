@@ -241,6 +241,7 @@ public static class AtlasDataService
         new("Y_G_118_Tests", 9, "PASS", "Gravity Source"),
         new("Y_G_119_Tests", 9, "PASS", "Gravity Source"),
         new("Y_G_120_Tests", 9, "PASS", "Gravity Source"),
+        new("Y_G_121_Tests", 9, "PASS", "Gravity Source"),
         new("Y_QM_001_Tests", 8, "PASS", "Many-Body Correspondence"),
         new("Y_QM_002_Tests", 8, "PASS", "Many-Body Correspondence"),
         new("Y_QM_003_Tests", 8, "PASS", "Many-Body Correspondence"),
@@ -629,6 +630,35 @@ public static class AtlasDataService
                 new("ResearchY-G_097", "MOTION IS EMERGENT; ITS KINEMATICS IS ASSUMED",
                     "The unsupplied hop length, which the field reading identifies as the lattice spacing.",
                     "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_097.md"),
+            ]),
+        new(
+            "researchy-g121-actualization-content-audit",
+            "What Is the Minimal Mathematical Content of Actualization?",
+            "ResearchY Milestone \u00b7 G_121 (Actualization Content Audit; ACTUALIZATION OPEN)",
+            "G_120 measured that the tick's existence is not derived and that removing the update leaves fifteen of twenty-seven structures intact. This entry asks what Actualization minimally is, with no locality assumption, no diffusion assumption and no external time. It separates into four independent parts: the existence of a step, one bit; the update rule, which is an operator; the coefficient, a real; and the iteration count, an unbounded integer. The seventeen surviving consequences distribute accordingly: two need no step at all, conservation and positivity; three need any non-identity step, a non-trivial dynamics, the decay of the excess and the asymptotic count; seven need a specific step, the rate, the characteristic time, the diffusion constant, the peak-width law, the stability bound, the one-tick distinguishability and G_119's counterfactual; and five need repeated steps, the memory table, the observer lifetime, the attractor, the information loss and the energy decay. The maximal family the primitives admit is then measured rather than assumed: symmetry from Difference's exchange, conservation from row sums one and positivity from non-negative entries give the symmetric doubly stochastic matrices, whose off-diagonal weights are four thousand five hundred sixty free non-negative numbers, and the identity is a member of that family, so the primitives do not even exclude it. Every collapse after that is an input. Translation invariance takes the family to forty-eight weights, nearest-neighbour locality to one, at about four hundred ninety-one bits measured by the locality audit, and the coefficient's value to zero. Across the admissible grid the characteristic time spans twenty-five to four thousand six hundred seventy ticks, a factor of one hundred eighty-four, while the asymptotic count stays one for every admissible member: the family's freedom is in the rates and not in the existence of decay. One inequality deserves its own line: the stability bound, which excluded nothing from the shell mask, excludes a step here because on the operator it is exactly the positivity of the diagonal. G_113's uniqueness is therefore conditional on locality, and this entry forbids that assumption.",
+            "ACTUALIZATION CONTENT AUDIT. Status: G_120 ACTUALIZATION BOUNDARY - tick existence not derived, 15 of 27 structures survive the identity. Question: WHAT IS THE MINIMAL MATHEMATICAL CONTENT OF ACTUALIZATION? No new primitive, no locality assumption, no diffusion assumption, no external time; only Difference, Actualization and Spectrum; every count on the 96-cell ring; the cubic substrate is FORBIDDEN. PREFER REFUTATION. ANSWER: ACTUALIZATION OPEN - THE PRIMITIVES ADMIT A 4560-DIMENSIONAL OPERATOR FAMILY, AND LOCALITY IS WHAT COLLAPSES IT. "
+              + "THE FOUR PARTS: 1 bit of existence, the operator, one real coefficient, an unbounded iteration count. "
+              + "THE 17 CONSEQUENCES: 2 no-step, 3 any-step, 7 specific-step, 5 repeated-step. "
+              + "THE FAMILY: symmetric doubly stochastic, N(N-1)/2 = 4560 free weights, with the identity inside. "
+              + "THE COLLAPSES: 4560 -> 48 -> 1 -> 0, all inputs; tau spans 25.4 to 4670.0 ticks (factor 184) while the asymptotic count is 1 for every admissible member. "
+              + "THE INFORMATION: 1 bit + 4560 weights, or 1 bit + ~491 bits + 1 real under locality; derivable 2/17 = 0.118 of the consequences and 0.000 of the weights. Classified Boundary in this registry.",
+            "That Actualization splits into four independent parts and only the first is a bit; that of the 17 consequences 2 need no step, 3 any step, 7 a specific step and 5 repeated steps; that the primitives admit 4560 free weights and include the identity; that the characteristic time spans a factor of 184 across the admissible family while the asymptotic count stays 1; and that G_113's uniqueness is conditional on locality.",
+            "Measured: the 17 consequences 2 / 3 / 7 / 5; the family 4560 / 48 / 1 / 0; the operator census 10 rows, 9 admissible, 1 excluded, 8 asymptotic-one; the characteristic time 25.4 to 4670.0 ticks (factor 184); the Nyquist mode annihilated exactly at eps = 0.25 so one tick resolves 95 of 96; the derivable fractions 0.118 and 0.000.",
+            "The minimal content of Actualization is a symmetric, conservative, positive step and not which one: the primitives admit 4560 free weights and include the identity, and every collapse to a unique operator is an input. The verdict is ACTUALIZATION OPEN, and G_113's uniqueness is conditional on locality.",
+            false,
+            [
+                new("ResearchY-G_120", "ACTUALIZATION BOUNDARY",
+                    "The audit that measured the identity replacement and the flips.",
+                    "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_120.md"),
+                new("ResearchY-G_115", "LOCALITY BOUNDARY",
+                    "The locality input worth ~490.7 bits that the collapses depend on.",
+                    "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_115.md"),
+                new("ResearchY-G_114", "BOUNDARY",
+                    "The rule-derivation result whose coefficient is a boundary.",
+                    "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_114.md"),
+                new("ResearchY-G_113", "UNIQUE MICRODYNAMICS",
+                    "The uniqueness this audit shows is conditional on locality.",
+                    "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_113.md"),
             ]),
         new(
             "researchy-g120-actualization-step-audit",

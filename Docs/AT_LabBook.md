@@ -9473,3 +9473,50 @@ MinimalTimeSector 106 -> 107. AT.App gained a Theory Book chapter, a Research Ne
 gained the registry object. The field front's remaining open items are the step's existence (1 bit), its coefficient b,
 its unit tau, the mask (5.977 bits, effective), the 49 free level values, the equality rule, the d = 3 vs 1-D mismatch,
 the coordinate's identity, the topology, the source, the action, the count 96 and the clock law's form.
+
+---
+
+### ResearchY-G_121 - Actualization Content Audit (COMPLETE, ACTUALIZATION OPEN)
+
+**Question.** G_120 measured that the tick's EXISTENCE is not derived and that removing the update leaves 15/27
+structures intact. What is the MINIMAL MATHEMATICAL CONTENT of Actualization? No new primitive, no locality assumption,
+no diffusion assumption, no external time; only Difference, Actualization and Spectrum; every count on the 96-cell ring;
+the cubic substrate forbidden. Prefer refutation.
+
+**1. The four parts.** Actualization separates into step existence (1 bit), the update rule (an operator), the
+coefficient (a real) and the iteration count (an unbounded integer) - independent data, and only the first is a bit.
+
+**2. The 17 consequences.** 2 need NO step (conservation of the mean, positivity of the state); 3 need ANY non-identity
+step (a non-trivial dynamics, the decay of the excess, the asymptotic count); 7 need a SPECIFIC step (the decay rate, the
+characteristic time, D, the peak-width law, the stability bound, the one-tick distinguishability, G_119's counterfactual);
+5 need REPEATED steps (the memory table, the observer lifetime, the attractor, the information loss, the energy decay).
+
+**3. The family.** The primitives force symmetry (Difference's exchange), conservation (row sums one) and positivity
+(non-negative entries): the symmetric doubly stochastic matrices, with N(N-1)/2 = 4560 free off-diagonal weights. The
+IDENTITY is a member, so the primitives do not even exclude a null update. Collapses: translation invariance 4560 -> 48;
+nearest-neighbour locality 48 -> 1 (at ~491 bits, G_115); the coefficient 1 -> 0 (a boundary, G_114). Derivations per
+se: 0.
+
+**4. The measured spread and the census.** 10 operators measured: 9 admissible, 1 excluded (eps = 0.6 on L(1), where
+eps lambda_max = 2.4 > 2 and the diagonal goes negative). Across the admissible grid the characteristic time spans 25.4
+to 4670.0 ticks - a factor of 184 - while the asymptotic count is 1 for EVERY admissible member. So the family's freedom
+is in the RATES, not in the existence of decay. The Nyquist mode is annihilated exactly at eps = 0.25 (factor 0), which
+is why one tick resolves 95 of 96 modes.
+
+**5. The bound that is not vacuous here.** eps lambda_max <= 2 excluded nothing from the shell MASK (G_118, because the
+mask is not the evolution operator); applied to the OPERATOR it is exactly the positivity of the diagonal and it removes a
+real member. One inequality, vacuous on one object and binding on another - which is why the four parts must be separated
+before anything is called derived.
+
+**Classification.** **FINAL VERDICT: ACTUALIZATION OPEN.** The primitives admit a 4560-dimensional operator family; G_113's
+uniqueness is CONDITIONAL on locality, and this audit forbids that assumption. Derivable fraction: 2/17 = 0.118 of the
+consequences and 0.000 of the weights.
+
+**Status.** COMPLETE. Tests `Y_G_121_Tests` 9/9. Core `AT.Core/ResearchXH/ActualizationContentAudit.cs`; doc
+`Docs/ResearchY/G_GravitySource/ResearchY-G_121.md`. Registry: added as Boundary (`actualization-content-audit`). Group-G
+count guards bumped and verified: `Y_G_033` without 89 -> 90; `Y_G_035` 121 -> 122 with survives 107 -> 108 and
+MinimalTimeSector 107 -> 108. AT.App gained a Theory Book chapter, a Research News entry and a suite-table row; AT.Book
+gained the registry object. The field front's remaining open items are the 4560 operator weights (or 48, or 1 + the
+locality datum), the coefficient's value, the iteration count, the unit tau, the mask (5.977 bits), the equality rule, the
+d = 3 vs 1-D mismatch, the coordinate's identity, the topology, the source, the action, the count 96 and the clock law's
+form.

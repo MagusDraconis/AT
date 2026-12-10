@@ -32,7 +32,7 @@ token — the result is in the document's prose.
 | C | Source Geometry | 2 | 2 |
 | D | Resonance Structure | 58 | 58 |
 | E | Electromagnetism | 16 | 16 |
-| G | Gravity Source | 121 | 121 |
+| G | Gravity Source | 122 | 122 |
 | M | Measurement | 16 | 16 |
 | NP | New Physics | 172 | 167 |
 | QG | Geometry Bridge | 18 | 18 |
@@ -251,6 +251,7 @@ token — the result is in the document's prose.
 | G_118 | ResearchY-G_118 — Shell Mask Audit | SHELL BOUNDARY | [ResearchY-G_118.md](ResearchY/G_GravitySource/ResearchY-G_118.md) · [Y_G_118_Tests.cs](../AT.Tests/ResearchY/G_GravitySource/Y_G_118_Tests.cs) |
 | G_119 | ResearchY-G_119 — Shell Bit Information Audit | GAUGE INFORMATION | [ResearchY-G_119.md](ResearchY/G_GravitySource/ResearchY-G_119.md) · [Y_G_119_Tests.cs](../AT.Tests/ResearchY/G_GravitySource/Y_G_119_Tests.cs) |
 | G_120 | ResearchY-G_120 — Actualization Step Audit | ACTUALIZATION BOUNDARY | [ResearchY-G_120.md](ResearchY/G_GravitySource/ResearchY-G_120.md) · [Y_G_120_Tests.cs](../AT.Tests/ResearchY/G_GravitySource/Y_G_120_Tests.cs) |
+| G_121 | ResearchY-G_121 — Actualization Content Audit | ACTUALIZATION OPEN | [ResearchY-G_121.md](ResearchY/G_GravitySource/ResearchY-G_121.md) · [Y_G_121_Tests.cs](../AT.Tests/ResearchY/G_GravitySource/Y_G_121_Tests.cs) |
 | M_001 | ResearchY-M_001 — Measurement Origin Audit | COMPLETE | [ResearchY-M_001.md](ResearchY/M_Measurement/ResearchY-M_001.md) · [Y_M_001_Tests.cs](../AT.Tests/ResearchY/M_Measurement/Y_M_001_Tests.cs) |
 | M_002 | ResearchY-M_002 — Measurement Disturbance Audit | COMPLETE | [ResearchY-M_002.md](ResearchY/M_Measurement/ResearchY-M_002.md) · [Y_M_002_Tests.cs](../AT.Tests/ResearchY/M_Measurement/Y_M_002_Tests.cs) |
 | M_003 | ResearchY-M_003 — Measurement Feedback Audit | COMPLETE | [ResearchY-M_003.md](ResearchY/M_Measurement/ResearchY-M_003.md) · [Y_M_003_Tests.cs](../AT.Tests/ResearchY/M_Measurement/Y_M_003_Tests.cs) |

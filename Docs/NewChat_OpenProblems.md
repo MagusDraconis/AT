@@ -576,6 +576,19 @@ Audit catalogue: `Docs/AuditIndex.md`.
   own content — **1 of 3**. The step's unique information is **1 bit of existence + the coefficient + an unbounded
   index**, with **0.000** of it derivable and **15/27 = 0.556** of the structures surviving without it.
 
+- **"What is the minimal mathematical content of Actualization?" — ANSWERED: ACTUALIZATION OPEN (G_121).** With no
+  locality and no diffusion assumption, Actualization separates into **four independent parts** — step existence
+  (**1 bit**), the update rule (the operator), the coefficient (a real), the iteration count (an unbounded integer) — and
+  the **17** surviving consequences split **2** needing no step, **3** any non-identity step, **7** a specific step and
+  **5** repeated steps. The primitives force exactly symmetry, conservation and positivity, i.e. the symmetric doubly
+  stochastic matrices with `N(N−1)/2 = 4560` free weights — **and the identity is a member**, so a null update is not
+  excluded. Every collapse is an input: **4560 → 48** (translation invariance) **→ 1** (locality, **~491 bits**, G_115)
+  **→ 0** (the coefficient, G_114). Measured across the admissible grid: **τ spans 25.4 → 4670.0 ticks (factor 184)**
+  while the asymptotic count stays **1** for every admissible member — the freedom is in the rates. So **G_113's
+  uniqueness is conditional on locality**, and the derivable fraction is **2/17 = 0.118** of the consequences and
+  **0.000** of the weights. Note the same inequality that was vacuous on the shell mask (`ε λ_max ≤ 2`, G_118) is
+  binding here, where it is the positivity of the diagonal.
+
 - **"Why three generations?" — REMOVED from open problems.**
 
 Reason:
