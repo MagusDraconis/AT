@@ -242,6 +242,7 @@ public static class AtlasDataService
         new("Y_G_119_Tests", 9, "PASS", "Gravity Source"),
         new("Y_G_120_Tests", 9, "PASS", "Gravity Source"),
         new("Y_G_121_Tests", 9, "PASS", "Gravity Source"),
+        new("Y_G_122_Tests", 9, "PASS", "Gravity Source"),
         new("Y_QM_001_Tests", 8, "PASS", "Many-Body Correspondence"),
         new("Y_QM_002_Tests", 8, "PASS", "Many-Body Correspondence"),
         new("Y_QM_003_Tests", 8, "PASS", "Many-Body Correspondence"),
@@ -630,6 +631,32 @@ public static class AtlasDataService
                 new("ResearchY-G_097", "MOTION IS EMERGENT; ITS KINEMATICS IS ASSUMED",
                     "The unsupplied hop length, which the field reading identifies as the lattice spacing.",
                     "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_097.md"),
+            ]),
+        new(
+            "researchy-g122-change-requirement-audit",
+            "Do the Surviving Primitives Require Change at All?",
+            "ResearchY Milestone \u00b7 G_122 (Change Requirement Audit; CHANGE NOT REQUIRED)",
+            "G_121 left Actualization open: the identity is admissible, four thousand five hundred sixty update operators are admissible, and the primitives select none. This entry asks the prior question: do the primitives require any change at all? Change is defined minimally as a non-zero one-tick displacement, and measured: the identity displaces the state by exactly zero, the sector's step by a quarter. The ten items that could require change all answer no - the state, the readouts, the spectrum, conservation, positivity, the observable inventory, the clock rate, the flux quantum and both faces of Difference. The sharpest row is Difference's content. Under the identity it is preserved exactly, seven-tenths of a unit at the start and seven-tenths after a thousand ticks; under the step it decays by a factor of forty-four, to one and a half hundredths. So the operator that preserves Difference is the identity, and if either threatens the primitive it is the changing one; the capacity of ninety-five is invariant under both, as the earlier primitive audit measured. The three primitives are then each tested: Difference is a relation and not an event, satisfied by a frozen non-uniform pattern; Spectrum is operator data and a basis is complete whether or not anything moves; Actualization names a map, and the identity is a map. Zero of three require change. The consistency table checks six requirements - symmetry, conservation, positivity, the Difference capacity, mode completeness and the constant fixed point - and both operators violate none of them, so the identity is not merely admissible but the unique operator that preserves every static structure exactly. The reduction is then stated plainly: with no updates ever, fifteen of twenty-seven structures remain, no requirement fails, all ninety-six modes are conserved, and the static theory is consistent, complete for the readout sector and empty of dynamics. What the identity costs is twelve structures and five verdicts, which is a loss of content and not a violation. The question the audit leaves open is the one it has just made unavoidable: why any step occurs at all.",
+            "CHANGE REQUIREMENT AUDIT. Status: G_121 ACTUALIZATION OPEN - identity admissible, 4560 operators admissible, none selected. Question: DO THE SURVIVING PRIMITIVES REQUIRE CHANGE AT ALL? No new primitive, no external time, no locality assumption; only Difference, Actualization and Spectrum; every count on the 96-cell ring; the cubic substrate is FORBIDDEN. PREFER REFUTATION. ANSWER: CHANGE NOT REQUIRED - THE IDENTITY SATISFIES EVERY PRIMITIVE REQUIREMENT AND PRESERVES DIFFERENCE. "
+              + "THE MINIMAL MEANING OF CHANGE: a non-zero one-tick displacement - 0.000E+000 (identity) and 2.500E-001 (step). "
+              + "THE CHANGE TABLE: 10 items, 0 requiring change; Difference's CONTENT is preserved exactly by the identity (7.071E-001) and decays 44x under the step (1.594E-002); the capacity 95 is invariant. "
+              + "THE PRIMITIVE TABLE: Difference NO, Actualization NO, Spectrum NO - 0 of 3. "
+              + "THE CONSISTENCY: 6 requirements, 0 violations under the identity and 0 under the step. "
+              + "THE REDUCTION: no updates ever -> 15 of 27 structures, 0 violations, 96 conserved modes; consistent, complete for the readout sector, empty of dynamics; the cost is 12 structures and 5 verdicts. Classified Boundary in this registry.",
+            "That change can be defined minimally as a non-zero one-tick displacement and measured as 0 vs 0.25; that none of the ten change items requires change; that the identity PRESERVES Difference's content while the step destroys it; that 0 of 3 primitives require change and both operators have 0 violations; that 15 of 27 structures survive with no update ever; and that the open question becomes why any step occurs at all.",
+            "Measured: the displacement 0.000E+000 vs 2.500E-001; the change census 10 / 0; the content 7.071E-001 preserved vs 1.594E-002 after 1000 ticks; the capacity 95 invariant; the consistency 6 requirements / 0 / 0 violations; the survival 15 of 27 (0.556) with 12 lost and 5 flipped; the conserved modes 96 under the identity.",
+            "No surviving primitive requires change: Difference is a relation satisfied by a frozen pattern, Spectrum is operator data, and Actualization admits the identity. The violation count is zero for both operators, and the identity is the operator that preserves Difference's content. The verdict is CHANGE NOT REQUIRED, and why any step occurs is now an open item.",
+            false,
+            [
+                new("ResearchY-G_121", "ACTUALIZATION OPEN",
+                    "The audit that measured the identity as a member of the 4560-operator family.",
+                    "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_121.md"),
+                new("ResearchY-G_120", "ACTUALIZATION BOUNDARY",
+                    "The identity replacement and the five verdicts it flips.",
+                    "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_120.md"),
+                new("ResearchY-G_109", "CONSISTENT",
+                    "The primitive-survival result that Difference's capacity is invariant.",
+                    "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_109.md"),
             ]),
         new(
             "researchy-g121-actualization-content-audit",

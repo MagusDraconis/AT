@@ -589,6 +589,16 @@ Audit catalogue: `Docs/AuditIndex.md`.
   **0.000** of the weights. Note the same inequality that was vacuous on the shell mask (`ε λ_max ≤ 2`, G_118) is
   binding here, where it is the positivity of the diagonal.
 
+- **"Do the surviving primitives require change at all?" — ANSWERED: CHANGE NOT REQUIRED (G_122).** Change is defined as
+  a non-zero one-tick displacement (**0.000E+000** for the identity, **2.500E-001** for the sector's step). **10** items
+  could require it and **0** do; the sharpest is Difference's **content**, *preserved exactly* by the identity
+  (**7.071E-001** at t = 0 and at t = 1000) and decayed **44×** by the step (**1.594E-002**), while its capacity **95**
+  is invariant (G_109) — the changing operator is the one that destroys Difference. **0 of 3** primitives require change
+  (Difference is a relation, Spectrum is operator data, Actualization admits the identity). **6** requirements, **0**
+  violations under the identity and **0** under the step. With no updates ever: **15 of 27** structures, **0**
+  violations, **96** conserved modes — consistent, complete for the readout sector, empty of dynamics. The cost is **12**
+  structures and **5** verdicts: content, not consistency. **New open item: why any step occurs at all.**
+
 - **"Why three generations?" — REMOVED from open problems.**
 
 Reason:

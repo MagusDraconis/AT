@@ -160,9 +160,14 @@ gauge structure and cosmology are **downstream realizations**, not primitives.
    **17** consequences **2** need no step, **3** any step, **7** a specific step, **5** repeated steps; the primitives
    admit **4560** free weights and **include the identity**; **4560 → 48 → 1 → 0** are all inputs (**locality ~491 bits**);
    across the admissible grid **τ spans 25.4 → 4670.0 ticks (factor 184)** while the asymptotic count stays **1**, so
-   G_113's uniqueness is **conditional on locality**.
+   G_113's uniqueness is **conditional on locality**. G_122 then asked whether the primitives require change **at all**:
+   **CHANGE NOT REQUIRED** — change is a non-zero one-tick displacement (**0.000E+000** identity vs **2.500E-001** step);
+   **10** items and **0** require change; Difference's **content** is *preserved* by the identity (**7.071E-001** at
+   t = 0 and 1000) and decays **44×** under the step (**1.594E-002**), while its capacity **95** is invariant; **0 of 3**
+   primitives require change; **6** requirements, **0** violations for both operators; no updates ever leaves **15 of 27**
+   structures and **0** violations. The dynamics is **permitted, not required**.
    Detail: [Archive Part 2](Archive/NewChat_Part2_Gravity.md) ·
-   [G_072](ResearchY/G_GravitySource/ResearchY-G_072.md) … [G_121](ResearchY/G_GravitySource/ResearchY-G_121.md).
+   [G_072](ResearchY/G_GravitySource/ResearchY-G_072.md) … [G_122](ResearchY/G_GravitySource/ResearchY-G_122.md).
 
 **The boundary is the theory's real content.** Five canonical inputs (R_001) plus three structural boundaries
 (QG_008/009/011); the deepest single boundary is the **discreteness of the actualization tick**. The weakest of the

@@ -9520,3 +9520,45 @@ gained the registry object. The field front's remaining open items are the 4560 
 locality datum), the coefficient's value, the iteration count, the unit tau, the mask (5.977 bits), the equality rule, the
 d = 3 vs 1-D mismatch, the coordinate's identity, the topology, the source, the action, the count 96 and the clock law's
 form.
+
+---
+
+### ResearchY-G_122 - Change Requirement Audit (COMPLETE, CHANGE NOT REQUIRED)
+
+**Question.** G_121 measured ACTUALIZATION OPEN: the identity is admissible, 4560 update operators are admissible, and
+the primitives select none. Do the surviving primitives REQUIRE change at all? No new primitive, no external time, no
+locality assumption; only Difference, Actualization and Spectrum; every count on the 96-cell ring; the cubic substrate
+forbidden. Prefer refutation.
+
+**1. The minimal meaning of change.** A non-zero one-tick displacement, measured on a deterministic probe (a raised block
+of ten cells, strictly positive): the identity displaces the state by 0.000E+000, the sector's step by 2.500E-001.
+Nothing weaker separates them and nothing stronger is needed.
+
+**2. The change table.** 10 items, 0 require change. The sharpest row is Difference's CONTENT: preserved exactly by the
+identity (7.071E-001 at t = 0 and at t = 1000) and decayed by a factor of 44 under the step (1.594E-002); the CAPACITY 95
+is invariant under both (G_109). So the operator that PRESERVES Difference is the identity, and if either threatens the
+primitive it is the changing one.
+
+**3. The primitive table.** Difference NO - a relation, not an event: a static non-uniform configuration carries non-zero
+differences at its edges and is stationary. Actualization NO - the identity is a member of the 4560-dimensional family.
+Spectrum NO - the mode table is operator data and a basis is complete whether or not anything moves. 0 of 3.
+
+**4. The identity consistency table.** 6 requirements (symmetry, conservation, positivity, the Difference capacity, mode
+completeness, the constant fixed point), 0 violations under the identity and 0 under the step. The identity is not merely
+admissible; it is the unique operator that preserves every static structure exactly.
+
+**5. The reduction.** With no updates ever: 15 of 27 structures remain (0.556), 0 of 6 requirements fail, all 96 modes
+are conserved, all 96 states distinguishable at every horizon. The static theory is CONSISTENT, complete for the readout
+sector, and empty of dynamics. The cost is 12 structures and 5 verdicts (G_120) - a loss of CONTENT, not a violation.
+
+**Classification.** **FINAL VERDICT: CHANGE NOT REQUIRED.** The dynamics is permitted by the primitives and demanded by
+none. The audit leaves one new open item, made unavoidable by its own result: WHY ANY STEP OCCURS AT ALL.
+
+**Status.** COMPLETE. Tests `Y_G_122_Tests` 9/9. Core `AT.Core/ResearchXH/ChangeRequirementAudit.cs`; doc
+`Docs/ResearchY/G_GravitySource/ResearchY-G_122.md`. Registry: added as Boundary (`change-requirement-audit`). Group-G
+count guards bumped and verified: `Y_G_033` without 90 -> 91; `Y_G_035` 122 -> 123 with survives 108 -> 109 and
+MinimalTimeSector 108 -> 109. AT.App gained a Theory Book chapter, a Research News entry and a suite-table row; AT.Book
+gained the registry object. The field front's remaining open items are WHY ANY STEP OCCURS AT ALL (new), the 4560
+operator weights (or 48, or 1 + the locality datum), the coefficient's value, the iteration count, the unit tau, the mask
+(5.977 bits), the equality rule, the d = 3 vs 1-D mismatch, the coordinate's identity, the topology, the source, the
+action, the count 96 and the clock law's form.
