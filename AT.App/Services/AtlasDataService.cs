@@ -234,6 +234,7 @@ public static class AtlasDataService
         new("Y_G_111_Tests", 9, "PASS", "Gravity Source"),
         new("Y_G_112_Tests", 9, "PASS", "Gravity Source"),
         new("Y_G_113_Tests", 9, "PASS", "Gravity Source"),
+        new("Y_G_114_Tests", 9, "PASS", "Gravity Source"),
         new("Y_QM_001_Tests", 8, "PASS", "Many-Body Correspondence"),
         new("Y_QM_002_Tests", 8, "PASS", "Many-Body Correspondence"),
         new("Y_QM_003_Tests", 8, "PASS", "Many-Body Correspondence"),
@@ -622,6 +623,33 @@ public static class AtlasDataService
                 new("ResearchY-G_097", "MOTION IS EMERGENT; ITS KINEMATICS IS ASSUMED",
                     "The unsupplied hop length, which the field reading identifies as the lattice spacing.",
                     "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_097.md"),
+            ]),
+        new(
+            "researchy-g114-rule-derivation-audit",
+            "Can the Primitives Derive the Unique Microscopic Rule?",
+            "ResearchY Milestone \u00b7 G_114 (Rule Derivation Audit; BOUNDARY)",
+            "The previous entry found the minimal microscopic rule and left the reason for it open. This one asks whether the three primitives supply that reason. Six properties are tested. Conservation follows from Difference, because the count is conserved as a necessary consequence of distinguishability. Positivity follows from the counting measure. Symmetry and constant coefficients follow from the Spectrum: the measured spectrum is real and reflection-invariant, and the ring has a single vertex orbit. The tick follows from Actualization. But two items do not follow from any primitive: locality, the nearest-neighbour range, and the value of the coefficient. The consequence is quantitative. A symmetric circulant conservative positive matrix on ninety-six cells is fixed by forty-nine first-row values with one row-sum constraint, so the primitives leave a forty-eight dimensional family. The nearest-neighbour assumption sets all coefficients beyond the first neighbour to zero and reduces the family to one; the coefficient is the last free number. Removing each property confirms it: removing conservation gives forty-nine dimensions, symmetry ninety-five, locality forty-eight, positivity the same dimension with an unbounded range, and the coefficient one. Four of the five structural properties are derived, but zero of the forty-nine numeric parameters. Uniqueness survives, but only conditional on an input the primitives do not supply.",
+            "RULE DERIVATION AUDIT. Status: G_113 identified the unique minimal microscopic rule rho_i' = b rho_{i-1} + (1-2b) rho_i + b rho_{i+1}, one tick, 0 < b <= 1/2, with D = b h^2 / tau; the reason for the rule was left open. Question: CAN THE SURVIVING AT PRIMITIVES - Difference, Actualization, Spectrum - DERIVE IT? No new primitive, field, hidden state, source term or extra dimension is introduced; every count is on the 96-cell ring; the cubic substrate is FORBIDDEN. PREFER REFUTATION. ANSWER: BOUNDARY. "
+              + "THE PROPERTIES: 6 rows - conservation (DERIVED, Difference, QG_007), symmetry (DERIVED, Spectrum), constant coefficients (DERIVED, Spectrum/G_103), positivity (DERIVED, Difference), LOCALITY (ASSUMED, no primitive) and the coefficient (BOUNDARY, G_095). "
+              + "THE CONSTRAINTS: Difference supplies conservation and positivity; Spectrum supplies symmetry and constant coefficients; Actualization supplies the tick; NO primitive supplies locality or the coefficient. "
+              + "THE RULE FAMILIES: a symmetric circulant conservative positive matrix on 96 cells has 49 first-row values minus one row-sum constraint = 48 free parameters; with nearest-neighbour locality (c_k = 0 for k >= 2) 1 (b); with b fixed 0. "
+              + "THE REMAINING INFORMATION: 48 after the primitives, 1 after locality, 0 after b. "
+              + "THE REDUCTION: removing conservation gives 49; removing symmetry 95; removing locality 48; removing positivity 48 (the range becomes unbounded); removing the coefficient 1; removing the tick 0. "
+              + "THE DERIVABLE FRACTION: 4 of 5 structural properties (0.800) and 0 of 49 numeric parameters. Uniqueness survives only conditional on the locality assumption. Classified Derived in this registry.",
+            "That the primitives derive conservation and positivity from Difference, symmetry and constant coefficients from the Spectrum, and the tick from Actualization; that no primitive supplies locality or the coefficient; that the primitive family is forty-eight dimensional and the nearest-neighbour assumption reduces it to one; that the derivable fraction is four of five structural properties but zero of forty-nine numeric parameters; and that uniqueness survives only conditional on the locality assumption.",
+            "Measured: the 6 properties with 4 DERIVED / 1 ASSUMED / 1 BOUNDARY; the primitive family 48 = 49 first-row values minus one row-sum constraint; the locality family 1 and the fixed-b family 0; the reduction dimensions 49, 95, 48, 48, 1 and 0; the derivable fraction 4/5 = 0.800 and 0/49 numeric parameters.",
+            "The primitives do not force the unique rule: they derive its symmetry, conservation, homogeneity and positivity, but the nearest-neighbour range is an assumption and the coefficient is a boundary. The primitive family is forty-eight dimensional; the unique rule is a one-dimensional subfamily selected by an input plus one free number. The verdict is BOUNDARY.",
+            false,
+            [
+                new("ResearchY-G_113", "UNIQUE MICRODYNAMICS",
+                    "The unique rule whose derivation status this audit measures.",
+                    "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_113.md"),
+                new("ResearchY-G_007", "UNIQUE FORM (CONDITIONAL)",
+                    "The uniqueness proof whose locality assumption is the missing structure.",
+                    "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_007.md"),
+                new("ResearchY-G_095", "FREE COEFFICIENT",
+                    "The coefficient that remains a boundary.",
+                    "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_095.md"),
             ]),
         new(
             "researchy-g113-microscopic-rule-audit",

@@ -119,9 +119,14 @@ gauge structure and cosmology are **downstream realizations**, not primitives.
    microscopic rule: **UNIQUE MICRODYNAMICS** — the three-point symmetric conservative average
    `ρ'ᵢ = bρᵢ₋₁ + (1−2b)ρᵢ + bρᵢ₊₁`, one tick, **0 < b ≤ 1/2**, with **D = bh²/τ**; the inputs split **2 rule /
    2 coarse / 4 boundary**; **0** hidden state; deterministic **sufficient**, stochastic **not required**; **1**
-   admissible form, **1** same family, **3** refuted alternatives and **0 inequivalent**. Detail:
+   admissible form, **1** same family, **3** refuted alternatives and **0 inequivalent**. G_114 then asked whether the
+   primitives derive that rule: **BOUNDARY** — conservation and positivity follow from **Difference**, symmetry and
+   constant coefficients from the **Spectrum**, the tick from **Actualization**, but **locality is ASSUMED** and the
+   **coefficient is a BOUNDARY**; the primitive family is **48-dimensional** (49 first-row values minus one row-sum
+   constraint), locality reduces it to **1**, and b is the last number; **4 of 5** structural properties derive
+   (**0.800**) but **0 of 49** numeric parameters. Detail:
    [Archive Part 2](Archive/NewChat_Part2_Gravity.md) ·
-   [G_072](ResearchY/G_GravitySource/ResearchY-G_072.md) … [G_113](ResearchY/G_GravitySource/ResearchY-G_113.md).
+   [G_072](ResearchY/G_GravitySource/ResearchY-G_072.md) … [G_114](ResearchY/G_GravitySource/ResearchY-G_114.md).
 
 **The boundary is the theory's real content.** Five canonical inputs (R_001) plus three structural boundaries
 (QG_008/009/011); the deepest single boundary is the **discreteness of the actualization tick**. The weakest of the

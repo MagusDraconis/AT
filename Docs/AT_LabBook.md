@@ -9172,3 +9172,46 @@ with survives 99 -> 100 and MinimalTimeSector 99 -> 100. AT.App gained a Theory 
 and a suite-table row; AT.Book gained the registry object. The field front's remaining open items are the coefficient
 b and the coarse-graining scales h, tau (boundaries), the d = 3 vs 1-D mismatch, the coordinate's identity, the
 topology, the source, the action, the count 96 and the clock law's form.
+
+---
+
+### ResearchY-G_114 - Rule Derivation Audit (COMPLETE, BOUNDARY)
+
+**Question.** G_113 identified the unique minimal microscopic rule rho_i' = b rho_{i-1} + (1-2b) rho_i + b rho_{i+1},
+one tick, 0 < b <= 1/2, with D = b h^2 / tau; the reason for the rule was left open. Can the surviving primitives -
+Difference, Actualization, Spectrum - derive it? No new primitive, field, hidden state, source term or extra
+dimension is introduced; every count is on the 96-cell ring; the cubic substrate is forbidden. Prefer refutation.
+
+**1. The properties.** Six rows. Conservation DERIVED (Difference, QG_007); symmetry DERIVED (Spectrum); constant
+coefficients DERIVED (Spectrum/G_103); positivity DERIVED (Difference); LOCALITY ASSUMED (no primitive); the
+coefficient BOUNDARY (G_095). Counts: 4 DERIVED, 1 ASSUMED, 1 BOUNDARY.
+
+**2. The constraints.** Difference supplies conservation and positivity; Spectrum supplies symmetry and constant
+coefficients; Actualization supplies the tick; NO primitive supplies locality or the coefficient.
+
+**3. The rule families.** A symmetric circulant conservative positive matrix on 96 cells has 49 first-row values
+(c_0..c_48 with c_k = c_{96-k}) minus one row-sum constraint = 48 free parameters. Nearest-neighbour locality
+(c_k = 0 for k >= 2) leaves 1 (b); b fixed leaves 0. Remaining free information: 48 after the primitives, 1 after
+locality, 0 after b.
+
+**4. The reduction test.** Removing conservation gives 49 (symmetric circulant without row-sum); symmetry 95
+(general circulant with row-sum); locality 48 (the primitive family); positivity 48 (the dimension is unchanged and
+the range becomes unbounded); the coefficient 1; the tick 0. Removing locality raises the family from 1 to 48: the
+nearest-neighbour form is the assumption that selects the unique rule.
+
+**5. The derivable fraction and uniqueness.** 4 of 5 structural properties derived (0.800); 0 of 49 numeric
+parameters. The primitive family is 48-dimensional; the unique rule is a one-dimensional subfamily selected by the
+locality input, with b the last free number. Uniqueness survives only conditional on locality; it is not derived by
+the primitives.
+
+**Classification.** **FINAL VERDICT: BOUNDARY.** The primitives force the form's symmetry, conservation, homogeneity
+and positivity, but the nearest-neighbour range is an assumption and the coefficient is a boundary. The unique rule
+contains information the primitives do not supply.
+
+**Status.** COMPLETE. Tests `Y_G_114_Tests` 9/9. Core `AT.Core/ResearchXH/RuleDerivationAudit.cs`; doc
+`Docs/ResearchY/G_GravitySource/ResearchY-G_114.md`. Registry: added as Derived (`rule-derivation-audit`). Group-G
+count guards bumped and verified: `Y_G_033` without 82 -> 83, with-substrate 24, comment-only 6; `Y_G_035` 114 -> 115
+with survives 100 -> 101 and MinimalTimeSector 100 -> 101. AT.App gained a Theory Book chapter, a Research News entry
+and a suite-table row; AT.Book gained the registry object. The field front's remaining open items are the locality
+assumption, the coefficient b and the scales h, tau (boundaries), the d = 3 vs 1-D mismatch, the coordinate's
+identity, the topology, the source, the action, the count 96 and the clock law's form.

@@ -490,6 +490,17 @@ Audit catalogue: `Docs/AuditIndex.md`.
   D = 0) and **0 inequivalent forms**. Different parameter triples with the same D — (0.20,1,1) and (0.05,2,1), both
   **0.2** — are a **coarse-graining degeneracy**, not a different rule. The coefficient and the scales are boundaries.
 
+- **"Can the primitives derive the unique microscopic rule?" — ANSWERED: BOUNDARY (G_114).** The primitives derive
+  **four of the five structural properties**: conservation (**Difference**, QG_007), positivity (**Difference**), and
+  symmetry and constant coefficients (**Spectrum**). They do **not** derive **locality** — no primitive forbids a
+  non-local symmetric conservative update — and they do not select the **coefficient**. A symmetric circulant
+  conservative positive matrix on 96 cells has **49** first-row values minus one row-sum constraint = **48** free
+  parameters; the nearest-neighbour assumption (c_k = 0 for k ≥ 2) reduces the family to **1** (b), and fixing b
+  leaves **0**. The reduction confirms it: removing conservation gives **49**, symmetry **95**, locality **48**,
+  positivity **48** (with an unbounded range), the coefficient **1**, the tick **0**. The **derivable fraction** is
+  **4 of 5 structural properties (0.800)** but **0 of 49 numeric parameters**. **Uniqueness survives only conditional
+  on the locality assumption**; the unique rule contains information the primitives do not supply.
+
 - **"Why three generations?" — REMOVED from open problems.**
 
 Reason:

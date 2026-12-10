@@ -32,7 +32,7 @@ token — the result is in the document's prose.
 | C | Source Geometry | 2 | 2 |
 | D | Resonance Structure | 58 | 58 |
 | E | Electromagnetism | 16 | 16 |
-| G | Gravity Source | 114 | 114 |
+| G | Gravity Source | 115 | 115 |
 | M | Measurement | 16 | 16 |
 | NP | New Physics | 172 | 167 |
 | QG | Geometry Bridge | 18 | 18 |
@@ -244,6 +244,7 @@ token — the result is in the document's prose.
 | G_111 | ResearchY-G_111 — Information Inventory Audit | INFORMATION ABSENT | [ResearchY-G_111.md](ResearchY/G_GravitySource/ResearchY-G_111.md) · [Y_G_111_Tests.cs](../AT.Tests/ResearchY/G_GravitySource/Y_G_111_Tests.cs) |
 | G_112 | ResearchY-G_112 — Diffusion Status Audit | EFFECTIVE | [ResearchY-G_112.md](ResearchY/G_GravitySource/ResearchY-G_112.md) · [Y_G_112_Tests.cs](../AT.Tests/ResearchY/G_GravitySource/Y_G_112_Tests.cs) |
 | G_113 | ResearchY-G_113 — Microscopic Rule Audit | UNIQUE MICRODYNAMICS | [ResearchY-G_113.md](ResearchY/G_GravitySource/ResearchY-G_113.md) · [Y_G_113_Tests.cs](../AT.Tests/ResearchY/G_GravitySource/Y_G_113_Tests.cs) |
+| G_114 | ResearchY-G_114 — Rule Derivation Audit | BOUNDARY | [ResearchY-G_114.md](ResearchY/G_GravitySource/ResearchY-G_114.md) · [Y_G_114_Tests.cs](../AT.Tests/ResearchY/G_GravitySource/Y_G_114_Tests.cs) |
 | M_001 | ResearchY-M_001 — Measurement Origin Audit | COMPLETE | [ResearchY-M_001.md](ResearchY/M_Measurement/ResearchY-M_001.md) · [Y_M_001_Tests.cs](../AT.Tests/ResearchY/M_Measurement/Y_M_001_Tests.cs) |
 | M_002 | ResearchY-M_002 — Measurement Disturbance Audit | COMPLETE | [ResearchY-M_002.md](ResearchY/M_Measurement/ResearchY-M_002.md) · [Y_M_002_Tests.cs](../AT.Tests/ResearchY/M_Measurement/Y_M_002_Tests.cs) |
 | M_003 | ResearchY-M_003 — Measurement Feedback Audit | COMPLETE | [ResearchY-M_003.md](ResearchY/M_Measurement/ResearchY-M_003.md) · [Y_M_003_Tests.cs](../AT.Tests/ResearchY/M_Measurement/Y_M_003_Tests.cs) |

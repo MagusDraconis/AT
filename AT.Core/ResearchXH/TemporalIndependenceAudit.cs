@@ -935,6 +935,15 @@ public static class TemporalIndependenceAudit
             + "the metric content is the clock alone. NOT symbol-detectable: the suite names no B, g_rr or GammaOf — "
             + "its words are microscopic, rule, coefficient, deterministic, hidden and unique",
             ScanDetectsIt: false),
+
+        new SectorClaim("Y_G_114", "Rule Derivation", MetricRequirement.ClockOnly,
+            "the audit asks whether the surviving primitives derive the unique microscopic rule: its vocabulary is "
+            + "the rule's properties (conservation, symmetry, locality, positivity), the constraint table by "
+            + "Difference/Actualization/Spectrum, the remaining free information, the 48-dimensional symmetric "
+            + "circulant family, the per-property reduction and the derivable fraction, so the metric content is the "
+            + "clock alone. NOT symbol-detectable: the suite names no B, g_rr or GammaOf — its words are property, "
+            + "constraint, family, locality and derivable",
+            ScanDetectsIt: false),
     };
 
     // ── The computed classification summaries ───────────────────────────────
