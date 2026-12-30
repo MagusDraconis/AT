@@ -453,6 +453,52 @@ Console.WriteLine("   v/c scaling G08 reference: naive " + string.Join(" / ", g0
     + "; linear " + string.Join(" / ", g09.Scaling.Where(z => z.Model == "g08_RetardedLinear").Select(z => E(z.DriftPerOrbit1)))
     + "; accel " + string.Join(" / ", g09.Scaling.Where(z => z.Model == "g08_RetardedAccel").Select(z => E(z.DriftPerOrbit1))));
 
+// =====================================================================================================
+// 16. G10: quantum graph flow (discrete Schrödinger evolution, Ehrenfest, COW phase, UV/core spectrum)
+// =====================================================================================================
+var g10 = Gflux.Core.Experiments.G10_QuantumGraphFlow.Run();
+
+WriteCsv("g10_ehrenfest.csv",
+    "time,mean_r,classical_r,position_residual,norm,mean_p,classical_p,momentum_residual,energy_drift",
+    g10.Ehrenfest.Select(x =>
+        $"{F(x.Time, 2)},{F(x.MeanR, 8)},{F(x.ClassicalR, 8)},{E(x.PositionResidual, 4)},{F(x.Norm, 12)},{F(x.MeanP, 6)},{F(x.ClassicalP, 6)},{E(x.MomentumResidual, 4)},{E(x.EnergyDrift, 3)}")
+        .Concat(new[]
+        {
+            $"summary,max_position_residual,{E(g10.EhrenfestPositionResidualMax, 4)},,,,,,",
+            $"summary,max_momentum_residual,{E(g10.EhrenfestMomentumResidualMax, 4)},,,,,,",
+            $"summary,max_norm_drift,{E(g10.NormDriftMax, 4)},,,,,,",
+            $"summary,max_energy_drift,{E(g10.EnergyDriftMax, 4)},,,,,,",
+            $"summary,ehrenfest_force_identity_ratio,{F(g10.EhrenfestForceIdentityRatio, 6)},,,,,,",
+        }));
+
+WriteCsv("g10_cow_interferometer.csv",
+    "r1,delta_h,time,phase_measured,phase_cow,ratio,overlap_modulus,gt2_over_r",
+    g10.Cow.Select(x =>
+        $"{F(x.R1, 2)},{F(x.DeltaH, 3)},{F(x.Time, 2)},{F(x.PhaseMeasured, 9)},{F(x.PhaseCow, 9)},{F(x.Ratio, 7)},{F(x.OverlapModulus, 8)},{E(x.Gt2OverR, 3)}")
+        .Concat(new[]
+        {
+            $"summary,max_relative_error,{E(g10.CowMaxRelativeError, 4)},,,,,",
+            $"summary,dh_linearity,{E(g10.CowDhLinearity, 4)},,,,,",
+            $"summary,t_linearity,{E(g10.CowTLinearity, 4)},,,,,",
+            $"summary,far_field_relative_error,{E(g10.CowFarFieldRelativeError, 4)},,,,,",
+        }));
+
+WriteCsv("g10_uv_core_spectrum.csv",
+    "model,core_radius,inner_radius,resolution,ground_energy,hydrogen_energy,potential_at_inner,ratio_to_hydrogen",
+    g10.Spectrum.Select(x =>
+        $"{x.Model},{F(x.CoreRadius, 4)},{F(x.InnerRadius, 5)},{F(x.Resolution, 5)},{E(x.GroundEnergy, 8)},{E(x.HydrogenEnergy, 6)},{E(x.PotentialAtInner, 5)},{F(x.RatioToHydrogen, 6)}"));
+
+Console.WriteLine();
+Console.WriteLine("G10_QuantumGraphFlow (i hbar dpsi/dt = [-(hbar^2/2m) Laplacian + V_eff] psi, V_eff = -(1/2) m v^2, G03 flow / G04 core)");
+Console.WriteLine($"   Ehrenfest: max |<r>-r_cl| = {E(g10.EhrenfestPositionResidualMax)}, max |<p>-m v_cl| = {E(g10.EhrenfestMomentumResidualMax)}, |norm-1| = {E(g10.NormDriftMax)}, |dE| = {E(g10.EnergyDriftMax)}, d<p>/dt / (-<V'>) = {F(g10.EhrenfestForceIdentityRatio, 6)}");
+foreach (var x in g10.Cow)
+    Console.WriteLine($"   COW r1 = {F(x.R1, 0)} dh = {F(x.DeltaH, 2)} T = {F(x.Time, 0)}: dphi = {F(x.PhaseMeasured, 6)} vs COW {F(x.PhaseCow, 6)} (ratio {F(x.Ratio, 5)}), |overlap| = {F(x.OverlapModulus, 5)}");
+Console.WriteLine($"   COW summary: max |ratio-1| = {E(g10.CowMaxRelativeError)}, dh linearity = {E(g10.CowDhLinearity)}, T linearity = {E(g10.CowTLinearity)}, far field = {E(g10.CowFarFieldRelativeError)}");
+foreach (var x in g10.Spectrum.Where(x => x.Model.StartsWith("3d_shell_finite_volume_singular") || x.Model.StartsWith("3d_shell_naive_laplacian_singular")))
+    Console.WriteLine($"   spectrum {x.Model,-38} r0 = {F(x.InnerRadius, 3),6}: E0 = {E(x.GroundEnergy, 6)} (E_H = {E(x.HydrogenEnergy, 4)}, ratio {F(x.RatioToHydrogen, 5)})");
+Console.WriteLine($"   spectrum 3D core: " + string.Join(", ", g10.Spectrum.Where(x => x.Model == "3d_shell_finite_volume_g04_core").Select(x => $"rc={F(x.CoreRadius, 1)}: ratio {F(x.RatioToHydrogen, 4)}")));
+Console.WriteLine($"   spectrum 1D chain singular: " + string.Join(", ", g10.Spectrum.Where(x => x.Model == "1d_chain_singular").Select(x => $"r=min {F(x.InnerRadius, 3)}: ratio {F(x.RatioToHydrogen, 4)}")));
+
 Console.WriteLine();
 Console.WriteLine("CSV files written to " + diag);
 Console.WriteLine("Done.");

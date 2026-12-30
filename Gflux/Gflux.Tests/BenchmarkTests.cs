@@ -1156,4 +1156,131 @@ public sealed class BenchmarkTests
             Assert.True(Math.Abs(e2.DriftPerOrbit1) < 0.1 * naive.DriftPerOrbit1, $"d={d}: EIH newtonian-IC drift {e2.DriftPerOrbit1}");
         }
     }
+
+    // =====================================================================================================
+    // 17. G10_QuantumGraphFlow  (discrete Schrödinger evolution, Ehrenfest, COW phase, UV/core spectrum)
+    // =====================================================================================================
+    private static readonly Lazy<Gflux.Core.Experiments.G10Result> G10Shared =
+        new(() => Gflux.Core.Experiments.G10_QuantumGraphFlow.Run());
+
+    [Fact]
+    public void G10_QuantumGraphFlow()
+    {
+        var r = G10Shared.Value;
+
+        var sb = new System.Text.StringBuilder();
+        sb.AppendLine("G10_QuantumGraphFlow — i hbar dpsi/dt = [-(hbar^2/2m) Laplacian + V_eff] psi, V_eff = -(1/2) m v^2(r) from the G03 flow");
+        sb.AppendLine("Task 1a: Ehrenfest — Gaussian packet (m = 500, sigma = 0.25, r0 = 20) on r in [10,30], a = 0.005, dt = 0.01, T = 20");
+        sb.AppendLine("   t        <r>          r_classical    <r>-rcl       norm          <p>         m v_cl         <p>-m v_cl     dE");
+        foreach (var x in r.Ehrenfest)
+            sb.AppendLine($"   {F(x.Time, 1),5}  {F(x.MeanR, 6),11}  {F(x.ClassicalR, 6),11}  {E(x.PositionResidual),11}  {F(x.Norm, 12)}  {F(x.MeanP, 6),10}  {F(x.ClassicalP, 6),10}  {E(x.MomentumResidual),11}  {E(x.EnergyDrift)}");
+        sb.AppendLine($"   max: |<r>-rcl| = {E(r.EhrenfestPositionResidualMax)}, |<p>-m v_cl| = {E(r.EhrenfestMomentumResidualMax)}, |norm-1| = {E(r.NormDriftMax)}, |dE| = {E(r.EnergyDriftMax)}, d<p>/dt / (-<V'>) = {F(r.EhrenfestForceIdentityRatio, 6)}");
+        sb.AppendLine("Task 2: COW interferometer — fringe phase arg<psi_1(T)|shift_dh psi_2(T)> vs dphi_COW = -m g dh T/hbar");
+        sb.AppendLine("   r1    dh     T      dphi_meas      dphi_COW       ratio      |overlap|   g T^2 / r");
+        foreach (var x in r.Cow)
+            sb.AppendLine($"   {F(x.R1, 0),4}  {F(x.DeltaH, 2),4}  {F(x.Time, 0),4}  {F(x.PhaseMeasured, 6),11}  {F(x.PhaseCow, 6),11}  {F(x.Ratio, 5),8}   {F(x.OverlapModulus, 5),8}   {E(x.Gt2OverR, 2)}");
+        sb.AppendLine($"   max |ratio-1| (r1=20, T=8) = {E(r.CowMaxRelativeError)}, dh linearity = {E(r.CowDhLinearity)}, T linearity = {E(r.CowTLinearity)}, far-field (r1=60) |ratio-1| = {E(r.CowFarFieldRelativeError)}");
+        sb.AppendLine("Task 1b: ground-state spectrum (E_H = -m (GM m)^2/(2 hbar^2))");
+        sb.AppendLine("   model                                   r_core    r_inner   dx       E0            E_H           ratio      V(r_inner)");
+        foreach (var x in r.Spectrum)
+            sb.AppendLine($"   {x.Model,-38}  {F(x.CoreRadius, 3),7}  {F(x.InnerRadius, 4),7}  {F(x.Resolution, 4),6}  {E(x.GroundEnergy),11}  {E(x.HydrogenEnergy),11}  {F(x.RatioToHydrogen, 4),9}  {F(x.PotentialAtInner, 4),10}");
+        _output.WriteLine(sb.ToString());
+
+        Gflux.Core.Experiments.G10SpectrumRow S(string model, double rc = double.NaN, double r0 = double.NaN, double res = double.NaN) =>
+            r.Spectrum.First(x => x.Model == model
+                && (double.IsNaN(rc) || Math.Abs(x.CoreRadius - rc) < 1e-9)
+                && (double.IsNaN(r0) || Math.Abs(x.InnerRadius - r0) < 1e-9)
+                && (double.IsNaN(res) || Math.Abs(x.Resolution - res) < 1e-9));
+
+        // ---- Task 1a: exact norm conservation, Ehrenfest theorem ----
+        Assert.True(r.NormDriftMax < 1e-12, $"norm drift {r.NormDriftMax}");
+        Assert.True(r.EnergyDriftMax < 1e-12, $"energy drift {r.EnergyDriftMax}");
+        Assert.True(r.EhrenfestPositionResidualMax < 1e-3, $"position residual {r.EhrenfestPositionResidualMax}");
+        Assert.True(r.EhrenfestMomentumResidualMax < 5e-2, $"momentum residual {r.EhrenfestMomentumResidualMax}");
+        Assert.True(Math.Abs(r.EhrenfestForceIdentityRatio - 1.0) < 0.01, $"d<p>/dt / -<V'> = {r.EhrenfestForceIdentityRatio}");
+        // the packet falls (classical drop ~ 0.25 r_s): <r> decreases monotonically and tracks the classical orbit
+        var first = r.Ehrenfest[0];
+        var last = r.Ehrenfest[^1];
+        Assert.True(last.MeanR < first.MeanR - 0.2, $"packet did not fall: {first.MeanR} -> {last.MeanR}");
+        Assert.True(Math.Abs(last.MeanR - last.ClassicalR) < 1e-3 * (first.MeanR - last.ClassicalR),
+            $"centroid deviation {last.MeanR - last.ClassicalR} vs displacement {first.MeanR - last.ClassicalR}");
+
+        // ---- Task 2: COW phase shift vs the analytic benchmark ----
+        Assert.True(r.CowMaxRelativeError < 5e-3, $"COW max relative error {r.CowMaxRelativeError}");
+        Assert.True(Math.Abs(r.CowDhLinearity) < 1e-3, $"COW dh linearity {r.CowDhLinearity}");
+        Assert.True(Math.Abs(r.CowTLinearity) < 5e-3, $"COW T linearity {r.CowTLinearity}");
+        Assert.True(r.CowFarFieldRelativeError < 5e-4, $"COW far-field error {r.CowFarFieldRelativeError}");
+        foreach (var x in r.Cow)
+        {
+            Assert.True(x.PhaseMeasured < 0.0, $"COW phase sign: {x.PhaseMeasured}");
+            Assert.True(Math.Abs(x.Ratio - 1.0) < 1e-2, $"COW ratio at r1={x.R1}, dh={x.DeltaH}, T={x.Time}: {x.Ratio}");
+            Assert.True(x.OverlapModulus > 0.99, $"recombined overlap {x.OverlapModulus}");
+        }
+        // the relative deviation from the COW formula shrinks with the field (r1=60 is 9x weaker than r1=20)
+        Assert.True(r.CowFarFieldRelativeError < r.CowMaxRelativeError / 10.0,
+            $"far field {r.CowFarFieldRelativeError} vs near {r.CowMaxRelativeError}");
+
+        // ---- Task 1b: the Coulomb ground state is finite (hydrogen) — no UV divergence in 3D or 1D ----
+        foreach (double r0 in new[] { 1.0, 0.3, 0.1, 0.03, 0.01 })
+        {
+            var x = S("3d_shell_finite_volume_singular", r0: r0);
+            Assert.True(Math.Abs(x.RatioToHydrogen - 1.0) < 0.01, $"3D finite-volume E0/E_H at r0={r0}: {x.RatioToHydrogen}");
+        }
+        // r0 -> 0: E0 converges (not diverges) — stable between r0 = 0.03 and 0.01 while V(r0) drops by 3x
+        var a1 = S("3d_shell_finite_volume_singular", r0: 0.03);
+        var a2 = S("3d_shell_finite_volume_singular", r0: 0.01);
+        Assert.True(Math.Abs(a2.GroundEnergy - a1.GroundEnergy) / Math.Abs(a1.GroundEnergy) < 1e-3,
+            $"E0(r0) not converged: {a1.GroundEnergy} vs {a2.GroundEnergy}");
+        Assert.True(Math.Abs(a2.PotentialAtInner) > 2.5 * Math.Abs(a1.PotentialAtInner), "V(r0) should drop with r0");
+        // ds refinement: the error is first order in ds (ratio-1 halves with ds)
+        double d1 = S("3d_shell_finite_volume_ds_refinement", res: 0.01).RatioToHydrogen - 1.0;
+        double d2 = S("3d_shell_finite_volume_ds_refinement", res: 0.005).RatioToHydrogen - 1.0;
+        double d3 = S("3d_shell_finite_volume_ds_refinement", res: 0.0025).RatioToHydrogen - 1.0;
+        Assert.True(Math.Abs(d2 / d1 - 0.5) < 0.05, $"ds convergence: {d1} -> {d2}");
+        Assert.True(Math.Abs(d3 / d1 - 0.25) < 0.05, $"ds convergence: {d1} -> {d3}");
+        // the G04 core shifts E0 by O(r_c/a_B): finite for every r_c, approaching E_H as r_c -> 0
+        double prevRatio = 0.0;
+        foreach (double rc in new[] { 40.0, 20.0, 10.0, 5.0, 2.5 })
+        {
+            var x = S("3d_shell_finite_volume_g04_core", rc: rc);
+            Assert.True(x.RatioToHydrogen > prevRatio, $"core E0/E_H must increase as r_c shrinks: {rc} {x.RatioToHydrogen}");
+            Assert.True(x.RatioToHydrogen > 0.5 && x.RatioToHydrogen < 1.0, $"core E0/E_H out of range at rc={rc}: {x.RatioToHydrogen}");
+            prevRatio = x.RatioToHydrogen;
+        }
+        // 1D chain, singular potential: E0 -> E_H (the 1D half-line Coulomb problem is the s-wave hydrogen problem)
+        double prev1 = 0.0;
+        foreach (double rMin in new[] { 1.0, 0.5, 0.25, 0.1, 0.05, 0.025 })
+        {
+            var x = S("1d_chain_singular", r0: rMin);
+            Assert.True(x.RatioToHydrogen > prev1, $"1D E0/E_H must increase as r_min shrinks: {rMin} {x.RatioToHydrogen}");
+            Assert.True(x.RatioToHydrogen < 1.0, $"1D E0/E_H must stay below 1: {x.RatioToHydrogen}");
+            prev1 = x.RatioToHydrogen;
+        }
+        var last1d = S("1d_chain_singular", r0: 0.025);
+        Assert.True(last1d.RatioToHydrogen > 0.9, $"1D E0/E_H {last1d.RatioToHydrogen}");
+        // ... and it does NOT follow the potential depth: |E0| << |V(r_min)|
+        Assert.True(Math.Abs(last1d.GroundEnergy) < 0.1 * Math.Abs(last1d.PotentialAtInner),
+            $"1D E0 = {last1d.GroundEnergy} vs V(r_min) = {last1d.PotentialAtInner}");
+        // 1D core: finite, increasing toward E_H as r_c shrinks
+        prev1 = 0.0;
+        foreach (double rc in new[] { 4.0, 2.0, 1.0, 0.5, 0.25 })
+        {
+            var x = S("1d_chain_g04_core", rc: rc);
+            Assert.True(x.RatioToHydrogen > prev1 && x.RatioToHydrogen < 1.0, $"1D core rc={rc}: {x.RatioToHydrogen}");
+            prev1 = x.RatioToHydrogen;
+        }
+        // the NAIVE unweighted Laplacian on the graded shell graph DOES diverge: E0 -> V(r0) = -GM m / r0
+        var n01 = S("3d_shell_naive_laplacian_singular", r0: 0.01);
+        var n03 = S("3d_shell_naive_laplacian_singular", r0: 0.03);
+        Assert.True(Math.Abs(n01.GroundEnergy) > 3.0 * Math.Abs(n03.GroundEnergy),
+            $"naive-L must diverge with r0: {n01.GroundEnergy} vs {n03.GroundEnergy}");
+        Assert.True(Math.Abs(n01.GroundEnergy - n01.PotentialAtInner) < 0.1 * Math.Abs(n01.PotentialAtInner),
+            $"naive-L E0 = {n01.GroundEnergy} vs V(r0) = {n01.PotentialAtInner}");
+        Assert.True(n01.RatioToHydrogen > 1000.0, $"naive-L E0/E_H = {n01.RatioToHydrogen}");
+        // a fixed G04 core radius bounds the depth and makes the naive-L ground state finite (-> -3GMm/(2 r_c))
+        var c003 = S("3d_shell_naive_laplacian_g04_core_r1", r0: 0.003);
+        Assert.True(Math.Abs(c003.GroundEnergy - c003.PotentialAtInner) < 0.01 * Math.Abs(c003.PotentialAtInner),
+            $"naive-L with fixed core: E0 = {c003.GroundEnergy} vs V(0) = {c003.PotentialAtInner}");
+        Assert.True(Math.Abs(c003.GroundEnergy) < 0.25, $"naive-L with fixed core: E0 = {c003.GroundEnergy}");
+    }
 }

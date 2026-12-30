@@ -35,11 +35,11 @@ theory must possess. All numbers are traced to `Gflux.Sim` CSVs and to the xUnit
 1. **A scalar potential with a derived action.** G01/G02 solve $\Delta\Phi=-4\pi G\rho$ on a discrete graph; G03
    closes the dynamics with $\tfrac12v^2=\Phi$; but the Poisson equation is *postulated* (charge $Q=4\pi GM$ put
    in by hand). A discrete action whose stationarity gives the discrete Poisson equation is the next open item
-   (G14).
+   (G15).
 2. **The flow metric.** The acoustic (Unruh) construction from the solved flow gives the Gullstrand–Painlevé
    form $g_{00}=-(c^2-v^2)$, $g_{0r}=v$, $g_{rr}=1$ — emergent in *form*, assumed in its ingredients (constant
    $c$, irrotational flow, the same medium for waves). An optical metric from the graph conductances is open
-   (G10).
+   (G11).
 3. **A tensor (1PN) velocity-dependent coupling for the two-body sector.** The EIH system shows that the
    following are *necessary* and *sufficient at 1PN*:
    - the **gravitomagnetic (current–current) velocity-difference term**
@@ -58,10 +58,10 @@ theory must possess. All numbers are traced to `Gflux.Sim` CSVs and to the xUnit
    (circular drift $2.7\times10^{-12}$ vs $0.91$ naive, $7.6\times10^{-3}$ linear, $-4.1\times10^{-3}$ accel).
 4. **Rotation:** the flow must carry vorticity; the minimal 1PN structure is a gravitomagnetic vector potential
    $A_i\propto\sum m\,v_i/r$ (whose curl is the frame-dragging field). A discrete twist current from the graph
-   primitives is open (G13).
+   primitives is open (G14).
 5. **Beyond 1PN:** radiation reaction at $O((v/c)^5)$ is not reachable by any position extrapolation (G08) or
    by the 1PN EIH system (G09) — it needs a dynamical field equation for the metric perturbation (a discrete
-   wave equation, G11) and multi-body non-linearity with the regularized core (G12).
+   wave equation, G12) and multi-body non-linearity with the regularized core (G13).
 6. **What is *not* needed at the level reached so far:** no hard-coded $v(r)$ (G04 derives the PG form from the
    solved flow), no hard-coded force law (G01 ray tracing uses the induced metric), no ad hoc aberration
    cancellation (G08/G09 show the 1PN tensor terms do it), no cutoff for the linear problem (only the nonlinear
@@ -90,6 +90,6 @@ $10^{-4}$–$10^{-5}$, but the *dynamic* two-body sector requires from the outse
 fails at $O((v/c)^3)$, and the one-way $c\pm v$ asymmetry is only a kinematic rescaling (G07b–G08b) — while the
 1PN Einstein–Infeld–Hoffmann structure restores momentum conservation, the $3\pi r_s/[a(1-e^2)]$ precession and
 the gravitomagnetic (vorticity/frame-dragging) content that G06 showed a vortex flow lacks. The minimal viable
-emergent gravity therefore needs: a discrete action for $\Phi$ (G14), a tensor $g_{0i}$ (vorticity)
-sector (G13), a dynamical metric equation for $O((v/c)^5)$ (G11), and a regularized core for multi-body
-non-linearity (G12).
+emergent gravity therefore needs: a discrete action for $\Phi$ (G15), a tensor $g_{0i}$ (vorticity)
+sector (G14), a dynamical metric equation for $O((v/c)^5)$ (G12), and a regularized core for multi-body
+non-linearity (G13).

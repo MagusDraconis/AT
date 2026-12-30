@@ -759,6 +759,122 @@ $\mathbf v^4$ and $\mathbf v_i\!\cdot\!\mathbf v_j$ terms), which removes it at 
 
 See `Docs/Final_Synthesis.md` for the G01–G09 summary.
 
+### G10_QuantumGraphFlow
+
+The bridge from the Gflux discrete flow graph to quantum mechanics:
+$$i\hbar\,\partial_t\psi=\Big[-\frac{\hbar^2}{2m}\nabla^2+V_{\rm eff}(r)\Big]\psi,\qquad
+V_{\rm eff}=m\Phi=-\tfrac12 m v^2(r),$$
+with $v^2(r)$ from the **G03 discrete flow table** ($v^2=2\Phi=1/r$ for $GM=1/2$, interpolated with
+`LogGridCubic`) and the **G04 regularized core** ($v^2=3GM/r_0-GMr^2/r_0^3$ inside $r_0$). Time evolution is
+Crank–Nicolson on a uniform chain (`QuantumChain1D`: $(\mathbf 1+i\,\Delta t\,H/2\hbar)\psi^{n+1}
+=(\mathbf 1-i\,\Delta t\,H/2\hbar)\psi^n$, complex tridiagonal Thomas sweep, Dirichlet ends). Units
+$\hbar=c=1$; the mass $m$ is a stated parameter of each run.
+
+**Task 1a — Ehrenfest** ($m=500$, Gaussian $\sigma=0.25$ at $r_0=20\,r_s$, chain $r\in[10,30]$ with $a=0.005$,
+$\Delta t=0.01$, $T=20$; the classical orbit integrates $\ddot r=\tfrac12v^{2\prime}(r)=-GM/r^2$):
+
+| quantity | value |
+|---|---|
+| norm drift $\max\,\big|\|\psi\|^2-1\big|$ | $6.2\times10^{-15}$ |
+| energy drift $\max\,\big|\langle H\rangle-\langle H\rangle_0\big|$ | $1.2\times10^{-15}$ |
+| centroid residual $\max\,\big|\langle r\rangle-r_{\rm cl}\big|$ | $3.5\times10^{-5}$ (displacement $0.251$, i.e. $1.4\times10^{-4}$ relative) |
+| momentum residual $\max\,\big|\langle p\rangle-m v_{\rm cl}\big|$ | $2.7\times10^{-3}$ ($m v_{\rm cl}(T)=-12.605$, i.e. $2.2\times10^{-4}$ relative) |
+| discrete Ehrenfest identity $\dot{\langle p\rangle}/(-\langle V'\rangle)$ at $T$ | 0.99794 |
+
+The centroid tracks the classical trajectory to $10^{-4}$ of the displacement; the residual is the
+$O(\sigma^2/r^2)$ curvature correction of the Ehrenfest expansion, not an integrator error (the energy and
+norm drifts are at machine precision).
+
+**Task 2 — COW neutron-interferometer phase** ($m=500$, $\sigma=0.25$, $a=0.005$, $\Delta t=0.005$; two
+packets at $r_1$ and $r_1+\Delta h$ evolved for $T$, then recombined by shifting arm 2 back by $\Delta h$, an
+integer number of grid steps; $\Delta\phi=\arg\langle\psi_1(T)|\,\text{shift}_{\Delta h}\psi_2(T)\rangle$):
+
+| $r_1$ | $\Delta h$ | $T$ | $\Delta\phi_{\rm meas}$ | $\Delta\phi_{\rm COW}=-m g\Delta h T/\hbar$ | ratio | $\|\text{overlap}\|$ | $gT^2/r$ |
+|---|---|---|---|---|---|---|---|
+| 20 | 0.05 | 8 | $-0.249820$ | $-0.249376$ | 1.00178 | 0.99998 | $4.0\times10^{-3}$ |
+| 20 | 0.10 | 8 | $-0.498394$ | $-0.497509$ | 1.00178 | 0.99992 | $4.0\times10^{-3}$ |
+| 20 | 0.20 | 8 | $-0.991841$ | $-0.990075$ | 1.00178 | 0.99969 | $4.0\times10^{-3}$ |
+| 20 | 0.40 | 8 | $-1.964186$ | $-1.960592$ | 1.00183 | 0.99881 | $3.9\times10^{-3}$ |
+| 20 | 0.20 | 4 | $-0.495430$ | $-0.495037$ | 1.00079 | 0.99992 | $9.9\times10^{-4}$ |
+| 20 | 0.20 | 16 | $-1.991602$ | $-1.980149$ | 1.00578 | 0.99973 | $1.6\times10^{-2}$ |
+| 60 | 0.20 | 8 | $-0.110750$ | $-0.110742$ | 1.00008 | 1.00000 | $1.5\times10^{-4}$ |
+| 60 | 0.20 | 16 | $-0.221533$ | $-0.221483$ | 1.00023 | 1.00000 | $5.9\times10^{-4}$ |
+| 60 | 0.40 | 8 | $-0.220767$ | $-0.220748$ | 1.00009 | 1.00000 | $1.5\times10^{-4}$ |
+
+* The measured phase matches the COW benchmark $-m g\Delta hT/\hbar$ (with $g=GM/\bar r^2$ at the midpoint
+  $\bar r=r_1+\Delta h/2$) to $1.8\times10^{-3}$ at $r_1=20\,r_s$, $T=8$ and to $7.8\times10^{-5}$ at
+  $r_1=60\,r_s$ ($g$ 9× smaller).
+* **Linear in $\Delta h$**: the ratio $\Delta\phi_{\rm meas}/\Delta\phi_{\rm COW}$ is constant across
+  $\Delta h=0.05$–$0.4$ to $5\times10^{-5}$.
+* **Linear in $T$**: $\Delta\phi(8)/(2\Delta\phi(4))-1=1.0\times10^{-3}$;
+  $\Delta\phi(16)/(2\Delta\phi(8))-1=4.0\times10^{-3}$.
+* The residual deviation from the benchmark is the $O(gT^2/r)$ differential-fall/field-gradient term: it
+  scales with the field strength (9× smaller at $r_1=60\,r_s$) and with $T$ — no additional phase term is
+  needed. The packet width $\sigma$ is larger than the de Broglie wavelength at the final momentum and the
+  grid resolves $k a\lesssim0.05$ at the largest $T$ ($m g T\,a/\hbar\approx0.05$).
+
+**Task 1b — ground-state spectrum and the UV / core question.** Ground states are the lowest eigenvalues of
+the symmetric tridiagonal Hamiltonian (Sturm bisection). Two discretizations of the same 3D G01
+Fibonacci-shell graph are compared:
+(i) the **physically consistent finite-volume operator** $T=\frac{\hbar^2}{2m}L_s/V_k$, the shell-graph
+Laplacian divided by the cell volume $V_k=N_k h_k^3$ (symmetric in the cell-volume inner product; continuum
+limit $-\frac{\hbar^2}{2m}\nabla^2$);
+(ii) the **naive** operator $\frac{\hbar^2}{2m}L$ (the unweighted graph Laplacian on the geometrically graded
+shell graph, whose kinetic scale at the innermost shell is $\propto r_0$);
+and a 1D uniform chain (3-point Laplacian). Reference: the Coulomb ground state
+$E_H=-m(GMm)^2/(2\hbar^2)$ (3D rows: $m=0.3162$, Bohr radius $a_B=1/(GMm^2)=20\,r_s$, $E_H=-3.9528\times10^{-3}$;
+1D rows: $m=1$, $E_H=-0.125$).
+
+| model | $r_{\rm core}$ | $r_{\rm inner}$ | $E_0$ | $E_0/E_H$ | $V(r_{\rm inner})$ |
+|---|---|---|---|---|---|
+| 3D finite-volume, singular | — | 1.0 | $-3.9388\times10^{-3}$ | 0.99645 | $-0.158$ |
+| 3D finite-volume, singular | — | 0.3 | $-3.9692\times10^{-3}$ | 1.00413 | $-0.527$ |
+| 3D finite-volume, singular | — | 0.1 | $-3.9722\times10^{-3}$ | 1.00490 | $-1.581$ |
+| 3D finite-volume, singular | — | 0.03 | $-3.9726\times10^{-3}$ | 1.00499 | $-5.271$ |
+| 3D finite-volume, singular | — | 0.01 | $-3.9726\times10^{-3}$ | 1.00499 | $-15.811$ |
+| 3D finite-volume, G04 core | 40 | 0.8 | $-2.3263\times10^{-3}$ | 0.5885 | $-0.0059$ |
+| 3D finite-volume, G04 core | 20 | 0.4 | $-3.0540\times10^{-3}$ | 0.7726 | $-0.0119$ |
+| 3D finite-volume, G04 core | 10 | 0.2 | $-3.5705\times10^{-3}$ | 0.9033 | $-0.0237$ |
+| 3D finite-volume, G04 core | 5 | 0.1 | $-3.8317\times10^{-3}$ | 0.9694 | $-0.0474$ |
+| 3D finite-volume, G04 core | 2.5 | 0.05 | $-3.9305\times10^{-3}$ | 0.9943 | $-0.0949$ |
+| 1D chain, singular | — | 1.0 | $-0.06105$ | 0.4884 | $-0.500$ |
+| 1D chain, singular | — | 0.25 | $-0.09266$ | 0.7413 | $-2.000$ |
+| 1D chain, singular | — | 0.05 | $-0.11502$ | 0.9201 | $-10.000$ |
+| 1D chain, singular | — | 0.025 | $-0.11953$ | 0.9562 | $-20.000$ |
+| 1D chain, G04 core | 2.0 | 0.005 | $-0.09600$ | 0.7680 | $-0.375$ |
+| 1D chain, G04 core | 0.25 | 0.005 | $-0.12269$ | 0.9816 | $-3.000$ |
+| **naive** Laplacian, singular | — | 1.0 | $+0.19723$ | $-49.9$ | $-0.158$ |
+| naive Laplacian, singular | — | 0.3 | $-0.24881$ | 62.9 | $-0.527$ |
+| naive Laplacian, singular | — | 0.1 | $-1.20670$ | 305 | $-1.581$ |
+| naive Laplacian, singular | — | 0.03 | $-4.73259$ | 1197 | $-5.271$ |
+| naive Laplacian, singular | — | 0.01 | $-15.0797$ | 3815 | $-15.811$ |
+| naive Laplacian, G04 core $r_c=1$ | 1.0 | 0.1 | $-0.20157$ | 51 | $-0.237$ |
+| naive Laplacian, G04 core $r_c=1$ | 1.0 | 0.01 | $-0.23417$ | 59.2 | $-0.237$ |
+| naive Laplacian, G04 core $r_c=1$ | 1.0 | 0.003 | $-0.23630$ | 59.8 | $-0.237$ |
+
+* **There is no UV divergence of the Coulomb ground state in the physically consistent discretization.**
+  On the 3D finite-volume shell graph $E_0\to E_H=-m(GMm)^2/(2\hbar^2)$ as $r_0\to0$ (while $V(r_0)$ drops
+  as $-1/r_0$ from $-0.16$ to $-15.8$): $E_0/E_H=0.9965\to1.00499$, stable to $10^{-5}$ between $r_0=0.03$
+  and $0.01$. The discretization error is first order in $ds$: $E_0/E_H-1=1.0100,1.0050,1.0025,1.00125$ for
+  $ds=0.02,0.01,0.005,0.0025$ (exactly $0.5\,ds$), extrapolating to $1.0000$.
+* The **1D chain** agrees: $E_0/E_H\to1$ as $r_{\min}\to0$ ($0.488\to0.956$ for $r_{\min}=1\to0.025$) — the 1D
+  half-line $-GMm/r$ problem is the s-wave hydrogen problem and has the same finite ground state; the
+  eigenfunction spreads over the Bohr radius ($|E_0|\ll|V(r_{\min})|$: $0.12$ vs $20$ at $r_{\min}=0.025$).
+* The **G04 core radius** shifts $E_0$ by $O(r_c/a_B)$ only: at $r_c=40,20,10,5,2.5\,r_s$
+  (3D, $r_0=r_c/50$) $E_0/E_H=0.589,0.773,0.903,0.969,0.994$ → finite for every $r_c$ and → $E_H$ as
+  $r_c\to0$; a $r_c=a_B$ core costs 23 % of the binding energy, $r_c=a_B/8$ costs 0.6 %.
+* **The divergence appears only for the naive operator** $\frac{\hbar^2}{2m}L$ on the graded shell graph:
+  because the geometric grading makes the kinetic scale of the innermost shell vanish as $\propto r_0$ while
+  $V\sim-1/r_0$, $E_0\to V(r_0)=-GMm/r_0$: $+0.20$ ($r_0=1$) $\to-15.08$ ($r_0=0.01$, $V=-15.81$). This is a
+  discretization artefact (the unweighted Laplacian on graded shells is not $-\nabla^2$). A fixed G04 core
+  radius $r_c=1$ bounds the depth at $-3GMm/(2r_c)=-0.2372$ and makes this naive $E_0$ finite
+  ($\to-0.2363$ as $r_0\to0$).
+* **Refutation of the stated expectation** ("the regularized core prevents a quantum-mechanical UV
+  divergence of the binding energy"): for the correct finite-volume operator the $-GMm/r$ ground state is
+  finite in 1D and 3D (the $\hbar^2/2m$ kinetic term regularizes $1/r$) and the G04 core is not needed for
+  finiteness; the core radius is what the *classical* flow requires (horizonless core, finite self-energy,
+  $v<c$) and what bounds the potential depth against the *naive* graded-Laplacian divergence.
+
 ### Carried over from the EmergentGravity prototype (commits bba3a1a1, 65392e4f)
 
 | finding | measurement |
@@ -878,3 +994,18 @@ See `Docs/Final_Synthesis.md` for the G01–G09 summary.
     $O(\epsilon^5)$ radiation-reaction order — which needs a dynamical field equation (G11). A viable
     emergent gravity must therefore derive (or at least motivate) the gravitomagnetic $g_{0i}$ sector from its
     primitives — G13 (vorticity/twist current) and G14 (discrete action) are the open items.
+16. **Quantum mechanics on the Gflux flow graph works and has no UV divergence to cure (G10).** A
+    Crank–Nicolson Schrödinger evolution with $V_{\rm eff}=m\Phi=-\tfrac12mv^2$ from the G03 flow is exactly
+    unitary ($\big|\|\psi\|^2-1\big|=6\times10^{-15}$, energy drift $10^{-15}$), obeys Ehrenfest
+    ($|\langle r\rangle-r_{\rm cl}|=3.5\times10^{-5}=1.4\times10^{-4}$ of the displacement,
+    $\dot{\langle p\rangle}=-\langle V'\rangle$ to 0.2 %) and reproduces the COW phase
+    $-mg\Delta hT/\hbar$ to 0.18 % ($r=20\,r_s$) / 0.008 % ($r=60\,r_s$), linear in $\Delta h$ and $T$ —
+    but this is **quantum mechanics in a fixed Gflux potential**, not a derivation of the potential or of
+    $\hbar$ from the flux primitives (the potential is the G03/G04 flow, inserted by hand; the quantum
+    commutator structure is assumed). The ground-state study refutes the expected UV divergence: the
+    Coulomb ground state is the finite hydrogen value $-m(GMm)^2/(2\hbar^2)$ on the 3D finite-volume shell
+    graph and on the 1D chain as $r_0\to0$; the G04 core shifts $E_0$ by $O(r_c/a_B)$ only. A divergence
+    $\propto-1/r_0$ appears only for the *naive* unweighted Laplacian on the geometrically graded graph
+    (not $-\nabla^2$), and a fixed core radius $r_c$ bounds it at $-3GMm/(2r_c)$. What remains open: a
+    derivation of the quantum dynamics from the flux primitives (the Hilbert-space structure and $\hbar$ are
+    imported), and the optical metric from the graph conductances (G11).
