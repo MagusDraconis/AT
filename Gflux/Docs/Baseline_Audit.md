@@ -521,6 +521,129 @@ with the opposite sign (inspiral). Consistency with solar-system stability there
 position + velocity + acceleration and, to reach the observed $O(\epsilon^5)$ level, the full retarded
 field structure.
 
+### G08b_AsymmetricRetardation
+
+G08 used the flat light-cone delay $\Delta t=|\mathbf r_i-\mathbf r_j|/c$. G08b replaces it by Gflux's own
+one-way river delay — the Painlevé–Gullstrand null-cone condition — along the straight segment from the
+retarded source to the receiver:
+$$\Delta t=\int_0^{d}\frac{ds}{c+\mathbf v_{\rm flow}(\mathbf r(s),t_s)\cdot\hat{\mathbf s}},\qquad
+\mathbf v_{\rm flow}(\mathbf r,t)=-\sum_k v_k(|\mathbf r-\mathbf r_k(t)|)\,\hat{\mathbf r}_k,$$
+with the G04 regularized uniform-sphere core ($v^2=3M/r_0-Mr^2/r_0^3$ inside, $2M/r$ outside,
+$r_0=4M=2\,r_s$, horizonless) superposed over both masses, each mass's flow taken at its position at the
+moment the ray passes ($t_s=t_{\rm ret}+\int_0^s ds'/(c+\mathbf v\cdot\hat{\mathbf s})$ accumulated along the
+ray, read from the history), and the fixed point $t_{\rm ret}=t-\Delta t(\mathbf r_j(t_{\rm ret}))$ solved in
+3 iterations. Everything else is G08: masses $0.25/0.25$ and $0.45/0.05$, $d=20\,r_s$, 10 orbits, RK4 with
+$dt=T/1000$, history pre-filled with the circular orbit, modes retarded_naive / linear / accel. The
+flat-delay rows reproduce G08 to $<5\times10^{-3}$ in $a_{\rm end}$ and $F_t/F_r$ (the delay is re-evaluated
+once per step instead of once per RK4 stage).
+
+**Task 1 — static one-way delay along the separation** ($\Delta(2\!\to\!1)$ = signal from body 2 to body 1):
+
+| case | $d/r_s$ | flat | $\Delta(2\!\to\!1)$ | $\Delta(1\!\to\!2)$ | $\delta(2\!\to\!1)$ | $\delta(1\!\to\!2)$ | $\delta/d$ $(2\!\to\!1)$ | $\delta/d$ $(1\!\to\!2)$ |
+|---|---|---|---|---|---|---|---|---|
+| equal | 20 | 20 | 22.370941 | 22.370941 | $+2.3709$ | $+2.3709$ | $+1.1855\times10^{-1}$ | $+1.1855\times10^{-1}$ |
+| equal | 40 | 40 | 43.382845 | 43.382845 | $+3.3828$ | $+3.3828$ | $+8.4571\times10^{-2}$ | $+8.4571\times10^{-2}$ |
+| equal | 80 | 80 | 84.436031 | 84.436031 | $+4.4360$ | $+4.4360$ | $+5.5450\times10^{-2}$ | $+5.5450\times10^{-2}$ |
+| equal | 160 | 160 | 165.482589 | 165.482589 | $+5.4826$ | $+5.4826$ | $+3.4266\times10^{-2}$ | $+3.4266\times10^{-2}$ |
+| asymmetric | 20 | 20 | 16.984428 | 30.849441 | $-3.0156$ | $+10.8494$ | $-1.5078\times10^{-1}$ | $+5.4247\times10^{-1}$ |
+| asymmetric | 40 | 40 | 35.221864 | 54.703233 | $-4.7781$ | $+14.7032$ | $-1.1945\times10^{-1}$ | $+3.6758\times10^{-1}$ |
+| asymmetric | 80 | 80 | 72.537555 | 99.402730 | $-7.4624$ | $+19.4027$ | $-9.3281\times10^{-2}$ | $+2.4253\times10^{-1}$ |
+| asymmetric | 160 | 160 | 148.513384 | 185.345237 | $-11.4866$ | $+25.3452$ | $-7.1791\times10^{-2}$ | $+1.5841\times10^{-1}$ |
+
+* **Equal masses: the delay is longer than $d$ and direction-symmetric.** The signal is slowed near the
+  source and sped up near the receiver; the $O(v)$ terms cancel **exactly** ($\int_0^d \mathbf v\cdot\hat{\mathbf s}\,ds=0$
+  to machine precision since the two endpoint contributions are equal and opposite), the surviving $O(v^2)$
+  term $\int(\mathbf v\cdot\hat{\mathbf s})^2ds$ grows logarithmically — asymptotically $4M\ln(d/r_0)=2r_s\ln(d/r_0)$
+  — and the higher ($O(v^4)$) terms add and slowly saturate: measured $d\delta/d\ln d=1.46$–$1.51$ over
+  $d=20$–$160\,r_s$ ($r_s=0.5$).
+* **Unequal masses: the delay is direction-dependent and $O(v)$-dominated.** Light$\to$heavy is **shorter**
+  ($-15.1\%$ at $d=20$), heavy$\to$light **longer** ($+54.2\%$): the heavy mass's inflow drags the ray in
+  near the receiver and holds it back near the source. Both grow $\sim\sqrt d$ (weak-field leading term
+  $\pm2\sqrt d(\sqrt{2M_j}-\sqrt{2M_i})$, reduced in magnitude by the core regularisation: measured
+  $-3.02\to-11.49$ and $+10.85\to+25.35$ over $d=20\to160$).
+* **Core-radius sensitivity** ($r_0=1.6/2.0/3.0\,r_s$, $d=20$): equal $|\delta|/d=0.162/0.119/0.078$;
+  asymmetric $1\!\to\!2$: $0.731/0.542/0.413$, $2\!\to\!1$: $-0.146/-0.151/-0.153$. The **sign and the
+  direction asymmetry are robust**; the magnitude of the near-horizon part is core-model dependent at the
+  $\pm30\%$ level — the same cutoff dependence as in G04.
+
+**Task 2 — two-body orbit, $d=20\,r_s$, 10 orbits, flat vs asymmetric delay** ($\Delta t_1,\Delta t_2$ = the
+delays seen by body 1 / body 2):
+
+| case | mode | delay | $\Delta t_1$ | $\Delta t_2$ | $\Delta t/d$ (1 / 2) | $a_{\rm end}$ | $da/a$ @1 orb | COM | $\Delta E$ | $\Delta L$ | $F_t/F_r$ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| equal | naive | flat | 20.0382 | 20.0382 | 1.0019 / 1.0019 | 92.242754 | $+9.123\times10^{-1}$ | 0 | $+1.224\times10^{-3}$ | $+0.4345$ | $+8.187\times10^{-2}$ |
+| equal | naive | asym | 22.1390 | 22.1390 | 1.1070 / 1.1070 | 90.358642 | $+1.022$ | 0 | $+1.217\times10^{-3}$ | $+0.4306$ | $+9.076\times10^{-2}$ |
+| equal | linear | flat | 19.9778 | 19.9778 | 0.9989 / 0.9989 | 21.448915 | $+7.646\times10^{-3}$ | 0 | $+1.055\times10^{-4}$ | $+0.0140$ | $+6.407\times10^{-4}$ |
+| equal | linear | asym | 22.1030 | 22.1030 | 1.1051 / 1.1051 | 21.879057 | $+1.017\times10^{-2}$ | 0 | $+1.342\times10^{-4}$ | $+0.0181$ | $+8.633\times10^{-4}$ |
+| equal | accel | flat | 19.9377 | 19.9377 | 0.9969 / 0.9969 | 19.145503 | $-4.110\times10^{-3}$ | 0 | $-6.974\times10^{-5}$ | $-8.537\times10^{-3}$ | $-3.259\times10^{-4}$ |
+| equal | accel | asym | 22.0565 | 22.0565 | 1.1028 / 1.1028 | 18.821526 | $-5.571\times10^{-3}$ | 0 | $-9.783\times10^{-5}$ | $-1.182\times10^{-2}$ | $-4.411\times10^{-4}$ |
+| asymmetric | naive | flat | 20.0098 | 20.0169 | 1.0005 / 1.0008 | 57.014532 | $+3.165\times10^{-1}$ | 6.260 | $+3.655\times10^{-4}$ | $+0.1000$ | $+1.442\times10^{-1}$ |
+| asymmetric | naive | asym | 16.9366 | 30.7825 | 0.8468 / 1.5391 | 61.063772 | $+3.686\times10^{-1}$ | 4.389 | $+3.786\times10^{-4}$ | $+0.1061$ | $+1.224\times10^{-1}$ |
+| asymmetric | linear | flat | 19.9920 | 19.9921 | 0.9996 / 0.9996 | 20.556391 | $+2.846\times10^{-3}$ | 1.136 | $+1.527\times10^{-5}$ | $+2.245\times10^{-3}$ | $+1.163\times10^{-3}$ |
+| asymmetric | linear | asym | 16.9283 | 30.7821 | 0.8464 / 1.5391 | 21.130608 | $+5.978\times10^{-3}$ | 0.5608 | $+3.012\times10^{-5}$ | $+3.941\times10^{-3}$ | $+7.077\times10^{-4}$ |
+| asymmetric | accel | flat | 19.9775 | 19.9775 | 0.9989 / 0.9989 | 19.698900 | $-1.485\times10^{-3}$ | 0.0292 | $-8.598\times10^{-6}$ | $-1.075\times10^{-3}$ | $-5.872\times10^{-4}$ |
+| asymmetric | accel | asym | 16.9105 | 30.7551 | 0.8455 / 1.5378 | 19.350489 | $-3.133\times10^{-3}$ | 0.0066 | $-1.888\times10^{-5}$ | $-2.330\times10^{-3}$ | $-3.584\times10^{-4}$ |
+
+The orbit delays agree with the static ones to $\sim1\%$ (equal $1.107$ vs $1.119$; asymmetric $0.847/1.539$
+vs $0.847/1.542$): the segment now starts at the *retarded* partner position, so the retarded geometry only
+shifts the delay at the percent level, and on a circular orbit it is constant in time.
+
+**Each body's residual is rescaled by $(\Delta t_{\rm asym}/\Delta t_{\rm flat})^{p}$, $p=1$ (naive) or
+$p=3$ (linear, accel) — verified to $<1\%$ in all six cases:**
+
+| case | mode | $F_t/F_r$ ratio asym/flat | $(\Delta t_{\rm asym}/\Delta t_{\rm flat})^p$ |
+|---|---|---|---|
+| equal | naive | 1.1086 | 1.1048 |
+| equal | linear | 1.3474 | 1.3542 |
+| equal | accel | 1.3535 | 1.3538 |
+| asymmetric | naive | 0.8488 | 0.8464 |
+| asymmetric | linear | 0.6085 | 0.6071 |
+| asymmetric | accel | 0.6104 | 0.6065 |
+
+* **Equal masses — every residual grows** (the delay is $+10.7\%$): $F_t/F_r$ $\times1.11$ (naive),
+  $\times1.35$ (linear/accel); $|da/a|$ @1 orb: $0.912\to1.022$, $0.7646\%\to1.017\%$, $-0.411\%\to-0.557\%$;
+  $a_{\rm end}$ $92.243\to90.359$ (naive), $21.449\to21.879$ (linear), $19.1455\to18.8215$ (accel).
+  COM drift stays **exactly 0** (equal masses — symmetry).
+* **Unequal masses — the direction asymmetry splits the two bodies.** Body 1 (heavy) receives over the
+  short light$\to$heavy delay ($-15\%$): its $F_t/F_r$ drops $0.1442\to0.1224$ (ratio $0.849$). Body 2
+  (light) receives over the long heavy$\to$light delay ($+54\%$): its residual scales $\times1.54$ (naive)
+  or $\times3.65$ (linear/accel). The **relative orbit** responds to the mass-weighted mean delay
+  ($23.86$ vs $20$): $da/a$ @1 orb increases $+16\%$ (naive, $0.3165\to0.3686$), $\times2.10$ (linear,
+  $2.846\times10^{-3}\to5.978\times10^{-3}$) and $\times2.11$ (accel, $-1.485\times10^{-3}\to-3.133\times10^{-3}$);
+  $a_{\rm end}$ $57.015\to61.064$ (naive), $20.556\to21.131$ (linear), $19.699\to19.350$ (accel).
+  The **COM drift shrinks** ($6.260\to4.389$, $1.136\to0.5608$, $0.0292\to0.00661$) because the two
+  bodies' tangential forces become more balanced when the two delays differ.
+* Signs are unchanged in all six cases: naive/linear outspiral ($F_t/F_r>0$), accel inspiral
+  ($F_t/F_r<0$); $\Delta E$ and $\Delta L$ follow the sign of the drift in every row.
+
+**Task 2b — $v/c$ scaling sweep** (equal masses, 1 orbit, $d\in\{20,40,80,160\}\,r_s$,
+$\epsilon=\sqrt{M_{\rm tot}/d}$):
+
+| delay | naive $F_t/F_r$ | linear $F_t/F_r$ | accel $F_t/F_r$ | naive $da/a$ | linear $da/a$ | accel $da/a$ |
+|---|---|---|---|---|---|---|
+| flat (G08) | 1.020 | 2.977 | 2.991 | 1.034 | 2.934 | 2.994 |
+| asymmetric | 1.087 | 3.169 | 3.187 | 1.116 | 3.114 | 3.191 |
+
+* The flat-delay slopes reproduce G08 (1.020/2.977/2.991, 1.034/2.934/2.994) with the delay solved once
+  per step instead of once per RK4 stage — the integrator change is immaterial.
+* The shift is **entirely** the decay of the fractional delay: $\Delta t/d=1.107$ at $\epsilon=0.158\to
+  1.036$ at $\epsilon=0.056$, i.e. $d\ln(\Delta t/d)/d\ln\epsilon=+0.0641$; the residual scales as
+  $(\Delta t/d)^p$ with **constant** $p$, so $\text{slope}_{\rm asym}=\text{slope}_{\rm flat}\,(1+0.0641)$
+  — $1.020\times1.0641=1.085$ (obs 1.087), $2.977\times1.0641=3.168$ (3.169), $2.991\times1.0641=3.183$
+  (3.187), drift $1.034\times1.0641=1.100$ (1.116), $2.934\times1.0641=3.122$ (3.114),
+  $2.994\times1.0641=3.186$ (3.191). **The power-law orders are unchanged: $O(\epsilon)$, $O(\epsilon^3)$,
+  $O(\epsilon^3)$.** No new scaling law appears and nothing approaches GR's $O(\epsilon^5)$.
+
+**Verdict — the asymmetric one-way delay neither cancels nor creates aberration; it is a kinematic
+rescaling of the existing residual by $(\Delta t_{\rm asym}/\Delta t_{\rm flat})^p$.** It adds a genuine
+Shapiro-like timing shift (logarithmic in $d$ for equal masses, $\pm\sqrt d$ for unequal masses and
+direction-dependent), but that shift enters the force law only through the same $\Delta t^p$ the
+retarded-position offset already carries. It *worsens* the equal-mass aberration ($\times1.11$ naive,
+$\times1.35$ linear/accel), *splits and mostly worsens* the unequal-mass case (heavy-body residual
+$\times0.85$, light-body residual $\times1.54$–$3.65$, relative drift $\times1.16$–$2.1$, COM drift
+improves), and leaves the required packet content of G08 unchanged — position + velocity (+ acceleration),
+with the full retarded field needed for $O(\epsilon^5)$.
+
 ### Carried over from the EmergentGravity prototype (commits bba3a1a1, 65392e4f)
 
 | finding | measurement |
@@ -612,3 +735,16 @@ field structure.
     level: a consistent Gflux flux packet must carry at least position + velocity + acceleration and, for
     solar-system-grade stability, the full retarded field structure — an assumption not contained in the
     primitive 1/0 flux picture.
+14. **The one-way $c\pm v$ delay is a kinematic rescaling, not an aberration cure (G08b).** Replacing the
+    flat delay $\Delta t=r/c$ by the river-flow delay $\int ds/(c+\mathbf v_{\rm flow}\cdot\hat{\mathbf s})$
+    (G04 core $r_0=2\,r_s$; equal masses $+11.9\%$, unequal $-15.1\%$ light$\to$heavy and $+54.2\%$
+    heavy$\to$light, direction-dependent and $\pm\sqrt d$ for unequal masses) multiplies each body's
+    residual by $(\Delta t_{\rm asym}/\Delta t_{\rm flat})^p$, $p=1$ (naive) or $3$ (linear, accel),
+    verified to $<1\%$ in all six mode/case combinations: it neither cancels nor creates aberration.
+    Equal masses: every residual grows ($\times1.11$ naive, $\times1.35$ linear/accel); unequal masses:
+    the heavy body's residual shrinks ($\times0.85$) while the light body's grows ($\times1.54$–$3.65$) and
+    the relative drift grows $+16\%$–$+110\%$ (COM drift improves, $6.26\to4.39$). The power-law orders
+    ($\epsilon^1$, $\epsilon^3$, $\epsilon^3$) are unchanged — the slopes sharpen by exactly
+    $p\cdot d\ln(\Delta t/d)/d\ln\epsilon$ ($1.020/2.977/2.991\to1.087/3.169/3.187$) because the
+    fractional delay decays with $d$ — so the one-way asymmetry adds only a Shapiro-like timing shift and
+    does not repair the missing velocity/acceleration (and field) dependence of G08.

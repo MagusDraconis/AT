@@ -382,6 +382,38 @@ foreach (var x in g08.Modes)
     Console.WriteLine($"   {x.Case,-11} {x.Mode,-22} T = {F(x.PeriodMeasured, 3),8} (Kepler {F(x.PeriodKepler, 3)}), a {F(x.SemiMajorStart, 4)} -> {F(x.SemiMajorEnd, 5)} (da/a@1 = {E(x.DriftPerOrbit1)}, @10 = {E(x.DriftPerOrbitFinal)}), COM {E(x.ComDrift)}, dE {E(x.EnergyChange)}, dL {E(x.AngularMomentumChange)}, Ft/Fr {E(x.TangentialOverRadial)}");
 Console.WriteLine($"   v/c scaling slopes: naive Ft/Fr {F(g08.SlopeFtNaive, 3)} da/a {F(g08.SlopeDrNaive, 3)}; linear Ft/Fr {F(g08.SlopeFtLinear, 3)} da/a {F(g08.SlopeDrLinear, 3)}; accel Ft/Fr {F(g08.SlopeFtAccel, 3)} da/a {F(g08.SlopeDrAccel, 3)}");
 
+// =====================================================================================================
+// 14. G08b: asymmetric one-way retardation (dt = int ds/(c + v_flow.s_hat) instead of r/c)
+// =====================================================================================================
+var g08b = Gflux.Core.Experiments.G08b_AsymmetricRetardation.Run();
+
+WriteCsv("g08b_asymmetric_retardation.csv",
+    "case,mode,delay_model,m1,m2,separation,mean_delay_1,mean_delay_frac_1,mean_delay_2,mean_delay_frac_2,period_measured,period_kepler,semimajor_after_1,semimajor_end,da_over_a_per_orbit1,da_over_a_per_orbit_final,com_drift,energy_change,angular_momentum_change,tangential_over_radial,orbits,steps",
+    g08b.Modes.Select(x =>
+        $"{x.Case},{x.Mode},{x.DelayModel},{F(x.M1, 3)},{F(x.M2, 3)},{F(x.Separation, 3)},{F(x.MeanDelay, 6)},{F(x.MeanDelayFraction, 6)},{F(x.MeanDelayPartner, 6)},{F(x.MeanDelayPartnerFraction, 6)},{F(x.PeriodMeasured, 6)},{F(x.PeriodKepler, 6)},{F(x.SemiMajorAfter1, 6)},{F(x.SemiMajorEnd, 6)},{E(x.DriftPerOrbit1, 3)},{E(x.DriftPerOrbitFinal, 3)},{E(x.ComDrift, 3)},{E(x.EnergyChange, 3)},{E(x.AngularMomentumChange, 3)},{E(x.TangentialOverRadial, 3)},{x.Orbits},{x.Steps}"));
+
+WriteCsv("g08b_delay_table.csv",
+    "case,m1,m2,separation,core_factor,flat_delay,delay_2to1,delay_1to2,delta_2to1,delta_1to2,frac_2to1,frac_1to2",
+    g08b.Delays.Select(x =>
+        $"{x.Case},{F(x.M1, 3)},{F(x.M2, 3)},{F(x.Separation, 3)},{F(x.CoreFactor, 2)},{F(x.FlatDelay, 6)},{F(x.Asym2To1, 6)},{F(x.Asym1To2, 6)},{E(x.Delta2To1, 4)},{E(x.Delta1To2, 4)},{E(x.Fraction2To1, 4)},{E(x.Fraction1To2, 4)}")
+        .Concat(g08b.CoreSensitivity.Select(x =>
+            $"{x.Case},{F(x.M1, 3)},{F(x.M2, 3)},{F(x.Separation, 3)},{F(x.CoreFactor, 2)},{F(x.FlatDelay, 6)},{F(x.Asym2To1, 6)},{F(x.Asym1To2, 6)},{E(x.Delta2To1, 4)},{E(x.Delta1To2, 4)},{E(x.Fraction2To1, 4)},{E(x.Fraction1To2, 4)}")));
+
+WriteCsv("g08b_vc_scaling.csv",
+    "separation,epsilon_v_over_c,mode,delay_model,mean_delay_fraction,tangential_over_radial,da_over_a_per_orbit1",
+    g08b.Scaling.Select(x =>
+        $"{F(x.Separation, 1)},{F(x.Epsilon, 6)},{x.Mode},{x.DelayModel},{F(x.MeanDelayFraction, 6)},{E(x.TangentialOverRadial, 4)},{E(x.DriftPerOrbit1, 4)}"));
+
+Console.WriteLine();
+Console.WriteLine("G08b_AsymmetricRetardation (one-way delay int ds/(c + v_flow.s_hat), r0 = 4M = 2 r_s, d = 20 r_s, 10 orbits)");
+foreach (var x in g08b.Delays)
+    Console.WriteLine($"   delay {x.Case,-11} d = {F(x.Separation, 0),4}: flat {F(x.FlatDelay, 3),6}  asym 2->1 {F(x.Asym2To1, 6)} ({E(x.Fraction2To1, 3)}), 1->2 {F(x.Asym1To2, 6)} ({E(x.Fraction1To2, 3)})");
+foreach (var x in g08b.Modes)
+    Console.WriteLine($"   {x.Case,-11} {x.Mode,-15} {x.DelayModel,-11} dt {F(x.MeanDelay, 4)} / {F(x.MeanDelayPartner, 4)} (frac {F(x.MeanDelayFraction, 4)} / {F(x.MeanDelayPartnerFraction, 4)}), a -> {F(x.SemiMajorEnd, 5)} (da/a@1 {E(x.DriftPerOrbit1)}, @10 {E(x.DriftPerOrbitFinal)}), COM {E(x.ComDrift)}, dE {E(x.EnergyChange)}, dL {E(x.AngularMomentumChange)}, Ft/Fr {E(x.TangentialOverRadial)}");
+Console.WriteLine($"   v/c slopes Ft/Fr: flat naive {F(g08b.SlopeFtNaiveFlat, 3)} linear {F(g08b.SlopeFtLinearFlat, 3)} accel {F(g08b.SlopeFtAccelFlat, 3)} | asym naive {F(g08b.SlopeFtNaiveAsym, 3)} linear {F(g08b.SlopeFtLinearAsym, 3)} accel {F(g08b.SlopeFtAccelAsym, 3)}");
+Console.WriteLine($"   v/c slopes da/a : flat naive {F(g08b.SlopeDrNaiveFlat, 3)} linear {F(g08b.SlopeDrLinearFlat, 3)} accel {F(g08b.SlopeDrAccelFlat, 3)} | asym naive {F(g08b.SlopeDrNaiveAsym, 3)} linear {F(g08b.SlopeDrLinearAsym, 3)} accel {F(g08b.SlopeDrAccelAsym, 3)}");
+Console.WriteLine($"   delay fraction slope dln(frac)/dln(eps) = {F(g08b.SlopeDelayFractionAsym, 4)}");
+
 Console.WriteLine();
 Console.WriteLine("CSV files written to " + diag);
 Console.WriteLine("Done.");

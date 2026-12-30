@@ -851,4 +851,172 @@ public sealed class BenchmarkTests
         Assert.True(Math.Abs(r.SlopeFtAccel - 3.0) < 0.2, $"accel Ft/Fr slope {r.SlopeFtAccel}");
         Assert.True(Math.Abs(r.SlopeDrAccel - 3.0) < 0.2, $"accel drift slope {r.SlopeDrAccel}");
     }
+
+    // =====================================================================================================
+    // 15. G08b_AsymmetricRetardation  (one-way delay dt = int ds/(c + v_flow.s_hat) vs the flat r/c delay)
+    // =====================================================================================================
+    private static readonly Lazy<Gflux.Core.Experiments.G08bResult> G08bShared =
+        new(() => Gflux.Core.Experiments.G08b_AsymmetricRetardation.Run());
+
+    [Fact]
+    public void G08b_AsymmetricRetardation()
+    {
+        var r = G08bShared.Value;
+        var g08 = G08Shared.Value;
+
+        var sb = new System.Text.StringBuilder();
+        sb.AppendLine("G08b_AsymmetricRetardation — one-way delay dt = int ds/(c + v_flow(r).s_hat), G04 core r0 = 4M = 2 r_s");
+        sb.AppendLine("Task 1: static one-way delay along the separation (flat r/c vs the asymmetric c + v(r) flow)");
+        sb.AppendLine("   case        d/r_s   flat      d(2->1)   d(1->2)   delta(2->1)  delta(1->2)  frac(2->1)  frac(1->2)");
+        foreach (var x in r.Delays)
+            sb.AppendLine($"   {x.Case,-11} {F(x.Separation, 0),5}  {F(x.FlatDelay, 3),7}  {F(x.Asym2To1, 8)}  {F(x.Asym1To2, 8)}  {E(x.Delta2To1, 4),11}  {E(x.Delta1To2, 4),11}  {E(x.Fraction2To1, 4),10}  {E(x.Fraction1To2, 4),10}");
+        sb.AppendLine("   core-radius sensitivity at d = 20 r_s (r0 = 1.6 / 2.0 / 3.0 r_s):");
+        foreach (var x in r.CoreSensitivity)
+            sb.AppendLine($"   {x.Case,-11} r0/r_s = {F(x.CoreFactor / 2.0, 1)}  d(2->1) = {F(x.Asym2To1, 5)}  d(1->2) = {F(x.Asym1To2, 5)}  frac(2->1) = {E(x.Fraction2To1, 4)}  frac(1->2) = {E(x.Fraction1To2, 4)}");
+        sb.AppendLine("Task 2: two-body orbit, d = 20 r_s, 10 orbits (G = c = 1), flat vs asymmetric delay");
+        sb.AppendLine("   case        mode              delay       dt(1)    dt(2)    frac(1)  frac(2)   a_end      da/a@1orb    da/a@10orb   COM drift    dE           dL           Ft/Fr");
+        foreach (var x in r.Modes)
+            sb.AppendLine($"   {x.Case,-11} {x.Mode,-16} {x.DelayModel,-11} {F(x.MeanDelay, 5),7}  {F(x.MeanDelayPartner, 5),7}  {F(x.MeanDelayFraction, 6)}  {F(x.MeanDelayPartnerFraction, 6)}  {F(x.SemiMajorEnd, 6),8}  {E(x.DriftPerOrbit1),10}  {E(x.DriftPerOrbitFinal),10}  {E(x.ComDrift),10}  {E(x.EnergyChange),10}  {E(x.AngularMomentumChange),10}  {E(x.TangentialOverRadial)}");
+        sb.AppendLine("Task 2b: v/c scaling sweep (equal masses, 1 orbit) — flat vs asymmetric delay");
+        sb.AppendLine("      d/r_s    eps        mode              delay       delay frac   Ft/Fr         da/a@1orb");
+        foreach (var x in r.Scaling)
+            sb.AppendLine($"   {F(x.Separation, 0),6}   {F(x.Epsilon, 5)}   {x.Mode,-16}  {x.DelayModel,-11} {F(x.MeanDelayFraction, 6)}     {E(x.TangentialOverRadial),10}  {E(x.DriftPerOrbit1),10}");
+        sb.AppendLine($"   slopes Ft/Fr: flat naive {F(r.SlopeFtNaiveFlat, 3)} linear {F(r.SlopeFtLinearFlat, 3)} accel {F(r.SlopeFtAccelFlat, 3)} | asym naive {F(r.SlopeFtNaiveAsym, 3)} linear {F(r.SlopeFtLinearAsym, 3)} accel {F(r.SlopeFtAccelAsym, 3)}");
+        sb.AppendLine($"   slopes da/a : flat naive {F(r.SlopeDrNaiveFlat, 3)} linear {F(r.SlopeDrLinearFlat, 3)} accel {F(r.SlopeDrAccelFlat, 3)} | asym naive {F(r.SlopeDrNaiveAsym, 3)} linear {F(r.SlopeDrLinearAsym, 3)} accel {F(r.SlopeDrAccelAsym, 3)}");
+        sb.AppendLine($"   delay-fraction slope d ln(frac)/d ln(eps) = {F(r.SlopeDelayFractionAsym, 4)}  => slope shift factor (1 + slope) = {F(1.0 + r.SlopeDelayFractionAsym, 5)}");
+        _output.WriteLine(sb.ToString());
+
+        Gflux.Core.Experiments.G08bModeRow M(string cs, string mode, string dm) =>
+            r.Modes.First(x => x.Case == cs && x.Mode == mode && x.DelayModel == dm);
+        Gflux.Core.Experiments.G08ModeRow G(string cs, string mode) =>
+            g08.Modes.First(x => x.Case == cs && x.Mode == mode);
+        Gflux.Core.Experiments.G08bDelayRow D(string cs, double d) =>
+            r.Delays.First(x => x.Case == cs && Math.Abs(x.Separation - d) < 1e-9);
+
+        // ---- Task 1: static one-way delay ----
+        foreach (double d in new[] { 20.0, 40.0, 80.0, 160.0 })
+        {
+            var eq = D("equal", d);
+            Assert.True(Math.Abs(eq.Asym2To1 - eq.Asym1To2) < 1e-9, $"equal-mass delay must be direction-symmetric at d={d}");
+            Assert.True(eq.Delta2To1 > 0.0, $"equal-mass delay must exceed d (symmetric O(v^2) slow-down) at d={d}: {eq.Delta2To1}");
+            var asy = D("asymmetric", d);
+            Assert.True(asy.Asym2To1 < d, $"light->heavy delay must be shorter than d at d={d}: {asy.Asym2To1}");
+            Assert.True(asy.Asym1To2 > d, $"heavy->light delay must be longer than d at d={d}: {asy.Asym1To2}");
+        }
+        Assert.InRange(D("equal", 20.0).Fraction2To1, 0.115, 0.122);
+        Assert.InRange(D("asymmetric", 20.0).Fraction2To1, -0.155, -0.147);
+        Assert.InRange(D("asymmetric", 20.0).Fraction1To2, 0.535, 0.548);
+        // equal-mass delta grows logarithmically: d(delta)/d ln d ~ 1.5 over d = 80 -> 160 r_s
+        double logSlope = (D("equal", 160.0).Delta2To1 - D("equal", 80.0).Delta2To1) / Math.Log(2.0);
+        Assert.InRange(logSlope, 1.45, 1.56);
+        // both asymmetric deltas grow in magnitude with d (sqrt(d) leading order from the O(v) term)
+        Assert.True(Math.Abs(D("asymmetric", 160.0).Delta2To1) > Math.Abs(D("asymmetric", 40.0).Delta2To1));
+        Assert.True(D("asymmetric", 160.0).Delta1To2 > D("asymmetric", 40.0).Delta1To2);
+        // core sensitivity: larger core -> shorter delay, sign of delta preserved at every core radius
+        foreach (string cs in new[] { "equal", "asymmetric" })
+        {
+            var rows = r.CoreSensitivity.Where(x => x.Case == cs).ToArray();
+            Assert.True(rows[0].Asym2To1 > rows[1].Asym2To1 && rows[1].Asym2To1 > rows[2].Asym2To1,
+                $"{cs}: delay must decrease with the core radius");
+            Assert.True((rows[0].Fraction2To1 > 0.0) == (cs == "equal"), $"{cs}: sign of delta changed at r0 = 1.6 r_s");
+            Assert.True(cs == "equal" || rows[2].Fraction1To2 > 0.0, "heavy->light delay must stay longer for every core radius");
+        }
+
+        // ---- Task 2: flat-delay rows reproduce G08 (delay evaluated once per step instead of once per stage) ----
+        foreach (string cs in new[] { "equal", "asymmetric" })
+            foreach (string mode in new[] { "RetardedNaive", "RetardedLinear", "RetardedAccel" })
+            {
+                var f = M(cs, mode, "Flat");
+                var g = G(cs, mode);
+                Assert.True(Math.Abs(f.SemiMajorEnd / g.SemiMajorEnd - 1.0) < 5e-3,
+                    $"{cs}/{mode}: flat a_end {f.SemiMajorEnd} vs G08 {g.SemiMajorEnd}");
+                Assert.True(Math.Abs(f.TangentialOverRadial / g.TangentialOverRadial - 1.0) < 5e-3,
+                    $"{cs}/{mode}: flat Ft/Fr {f.TangentialOverRadial} vs G08 {g.TangentialOverRadial}");
+                Assert.InRange(f.MeanDelayFraction, 0.99, 1.01);
+            }
+
+        // ---- Task 2: the asymmetric delay in the orbit is the static one (equal +11 %, asymmetric -15 % / +54 %) ----
+        foreach (string mode in new[] { "RetardedNaive", "RetardedLinear", "RetardedAccel" })
+        {
+            Assert.InRange(M("equal", mode, "Asymmetric").MeanDelayFraction, 1.09, 1.12);
+            Assert.InRange(M("asymmetric", mode, "Asymmetric").MeanDelayFraction, 0.83, 0.86);          // body 1 receives from the light mass
+            Assert.InRange(M("asymmetric", mode, "Asymmetric").MeanDelayPartnerFraction, 1.52, 1.58);    // body 2 receives from the heavy mass
+        }
+
+        // ---- Task 2: each body's residual is rescaled by (dt_asym/dt_flat)^p, p = 1 (naive) or 3 (linear, accel) ----
+        foreach (string cs in new[] { "equal", "asymmetric" })
+            foreach (var (mode, p) in new[] { ("RetardedNaive", 1.0), ("RetardedLinear", 3.0), ("RetardedAccel", 3.0) })
+            {
+                var f = M(cs, mode, "Flat");
+                var a = M(cs, mode, "Asymmetric");
+                double ratio = a.TangentialOverRadial / f.TangentialOverRadial;
+                double predicted = Math.Pow(a.MeanDelayFraction / f.MeanDelayFraction, p);
+                Assert.True(Math.Abs(ratio / predicted - 1.0) < 0.03,
+                    $"{cs}/{mode}: residual ratio {ratio:F4} vs (dt/d)^ {p} = {predicted:F4}");
+                // the sign / qualitative behaviour is unchanged by the asymmetric delay
+                if (mode == "RetardedAccel") Assert.True(a.TangentialOverRadial < 0.0 && a.DriftPerOrbit1 < 0.0);
+                else Assert.True(a.TangentialOverRadial > 0.0 && a.DriftPerOrbit1 > 0.0);
+                // equal masses stay symmetric: COM drift is zero for both delay models
+                if (cs == "equal") Assert.True(a.ComDrift < 1e-9, $"equal COM drift {a.ComDrift}");
+            }
+
+        // ---- Task 2: the asymmetric pair responds to the average of the two directional delays ----
+        var nAsF = M("asymmetric", "RetardedNaive", "Flat");
+        var nAsA = M("asymmetric", "RetardedNaive", "Asymmetric");
+        Assert.True(nAsA.DriftPerOrbit1 > nAsF.DriftPerOrbit1, $"naive asymmetric drift must grow: {nAsA.DriftPerOrbit1} vs {nAsF.DriftPerOrbit1}");
+        Assert.True(nAsA.ComDrift < nAsF.ComDrift, $"asymmetric COM drift should shrink: {nAsA.ComDrift} vs {nAsF.ComDrift}");
+        foreach (var (mode, factor) in new[] { ("RetardedLinear", 1.5), ("RetardedAccel", 1.5) })
+        {
+            var f = M("asymmetric", mode, "Flat");
+            var a = M("asymmetric", mode, "Asymmetric");
+            Assert.True(Math.Abs(a.DriftPerOrbit1 / f.DriftPerOrbit1) > factor,
+                $"{mode}: asymmetric drift must grow by > {factor}x: {a.DriftPerOrbit1} vs {f.DriftPerOrbit1}");
+            Assert.True(a.ComDrift < f.ComDrift, $"{mode}: COM drift {a.ComDrift} vs {f.ComDrift}");
+        }
+        // equal masses: the longer delay worsens every residual
+        foreach (var (mode, factor) in new[] { ("RetardedNaive", 1.05), ("RetardedLinear", 1.25), ("RetardedAccel", 1.25) })
+        {
+            var f = M("equal", mode, "Flat");
+            var a = M("equal", mode, "Asymmetric");
+            Assert.True(Math.Abs(a.DriftPerOrbit1) > factor * Math.Abs(f.DriftPerOrbit1),
+                $"{mode}: equal-mass drift must grow by > {factor}x: {a.DriftPerOrbit1} vs {f.DriftPerOrbit1}");
+        }
+
+        // ---- Task 2b: slopes ----
+        // flat-delay slopes reproduce G08
+        Assert.True(Math.Abs(r.SlopeFtNaiveFlat - g08.SlopeFtNaive) < 0.03, $"flat naive Ft slope {r.SlopeFtNaiveFlat} vs G08 {g08.SlopeFtNaive}");
+        Assert.True(Math.Abs(r.SlopeFtLinearFlat - g08.SlopeFtLinear) < 0.03, $"flat linear Ft slope {r.SlopeFtLinearFlat} vs G08 {g08.SlopeFtLinear}");
+        Assert.True(Math.Abs(r.SlopeFtAccelFlat - g08.SlopeFtAccel) < 0.03, $"flat accel Ft slope {r.SlopeFtAccelFlat} vs G08 {g08.SlopeFtAccel}");
+        Assert.True(Math.Abs(r.SlopeDrNaiveFlat - g08.SlopeDrNaive) < 0.03);
+        Assert.True(Math.Abs(r.SlopeDrLinearFlat - g08.SlopeDrLinear) < 0.03);
+        Assert.True(Math.Abs(r.SlopeDrAccelFlat - g08.SlopeDrAccel) < 0.03);
+        // the fractional delay dt/d shrinks with d: d ln(frac)/d ln(eps) > 0
+        Assert.InRange(r.SlopeDelayFractionAsym, 0.04, 0.09);
+        // so the asymmetric slopes sharpen by exactly p * dln(frac)/dln(eps): no new power law
+        double dl = 1.0 + r.SlopeDelayFractionAsym;
+        foreach (var (measured, flat) in new[]
+        {
+            (r.SlopeFtNaiveAsym, r.SlopeFtNaiveFlat), (r.SlopeFtLinearAsym, r.SlopeFtLinearFlat),
+            (r.SlopeFtAccelAsym, r.SlopeFtAccelFlat),
+            (r.SlopeDrNaiveAsym, r.SlopeDrNaiveFlat), (r.SlopeDrLinearAsym, r.SlopeDrLinearFlat),
+            (r.SlopeDrAccelAsym, r.SlopeDrAccelFlat),
+        })
+            Assert.True(Math.Abs(measured / (flat * dl) - 1.0) < 0.03,
+                $"asymmetric slope {measured:F3} vs flat*dl = {flat * dl:F3}");
+        // power-law orders unchanged: naive O(eps), linear and accel O(eps^3)
+        Assert.True(Math.Abs(r.SlopeFtNaiveAsym - 1.0) < 0.15, $"asym naive Ft slope {r.SlopeFtNaiveAsym}");
+        Assert.True(Math.Abs(r.SlopeDrNaiveAsym - 1.0) < 0.2, $"asym naive drift slope {r.SlopeDrNaiveAsym}");
+        Assert.True(Math.Abs(r.SlopeFtLinearAsym - 3.0) < 0.3, $"asym linear Ft slope {r.SlopeFtLinearAsym}");
+        Assert.True(Math.Abs(r.SlopeDrLinearAsym - 3.0) < 0.3, $"asym linear drift slope {r.SlopeDrLinearAsym}");
+        Assert.True(Math.Abs(r.SlopeFtAccelAsym - 3.0) < 0.3, $"asym accel Ft slope {r.SlopeFtAccelAsym}");
+        Assert.True(Math.Abs(r.SlopeDrAccelAsym - 3.0) < 0.3, $"asym accel drift slope {r.SlopeDrAccelAsym}");
+        // energy and angular momentum signs follow the orbital drift in every case
+        foreach (var x in r.Modes)
+        {
+            Assert.True(Math.Sign(x.EnergyChange) == Math.Sign(x.DriftPerOrbit1),
+                $"{x.Case}/{x.Mode}/{x.DelayModel}: dE {x.EnergyChange} vs drift {x.DriftPerOrbit1}");
+            Assert.True(Math.Sign(x.AngularMomentumChange) == Math.Sign(x.DriftPerOrbit1),
+                $"{x.Case}/{x.Mode}/{x.DelayModel}: dL {x.AngularMomentumChange} vs drift {x.DriftPerOrbit1}");
+        }
+    }
 }
