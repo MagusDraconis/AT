@@ -1,0 +1,12 @@
+quantity,value,reference,rel_err
+max_rel_dev_phi_times_r_1p2_300,2.751E-004,0,2.751E-004
+potential_slope_10_300,-1.00006026,-1,6.026E-005
+m_exponent_v2,1.00006026,1,6.026E-005
+photon_sphere_radius,1.49995886,1.50000000,2.742E-005
+critical_impact_parameter,2.59800390,2.59807621,2.783E-005
+leading_deflection_coefficient_b100,2.00035588,2,1.779E-004
+graph_potential_rel_err_r10,3.490E-005,0,3.490E-005
+hardcoded_sum_rel_err_r10,5.166E-002,0,5.166E-002
+graph_potential_rel_err_r100,1.097E-004,0,1.097E-004
+hardcoded_sum_rel_err_r100,5.017E-003,0,5.017E-003
+cg_iterations,1400,0,1.105E-011

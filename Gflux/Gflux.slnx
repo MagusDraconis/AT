@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Gflux.Core/Gflux.Core.csproj" />
+  <Project Path="Gflux.Sim/Gflux.Sim.csproj" />
+  <Project Path="Gflux.Tests/Gflux.Tests.csproj" />
+</Solution>
