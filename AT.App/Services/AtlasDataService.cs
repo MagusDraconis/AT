@@ -243,6 +243,7 @@ public static class AtlasDataService
         new("Y_G_120_Tests", 9, "PASS", "Gravity Source"),
         new("Y_G_121_Tests", 9, "PASS", "Gravity Source"),
         new("Y_G_122_Tests", 9, "PASS", "Gravity Source"),
+        new("Y_G_123_Tests", 9, "PASS", "Gravity Source"),
         new("Y_QM_001_Tests", 8, "PASS", "Many-Body Correspondence"),
         new("Y_QM_002_Tests", 8, "PASS", "Many-Body Correspondence"),
         new("Y_QM_003_Tests", 8, "PASS", "Many-Body Correspondence"),
@@ -631,6 +632,34 @@ public static class AtlasDataService
                 new("ResearchY-G_097", "MOTION IS EMERGENT; ITS KINEMATICS IS ASSUMED",
                     "The unsupplied hop length, which the field reading identifies as the lattice spacing.",
                     "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_097.md"),
+            ]),
+        new(
+            "researchy-g123-energy-flux-audit",
+            "Can AT Derive a Quantized Radial Energy Flux and a Directional Light-Speed Asymmetry?",
+            "ResearchY Milestone \u00b7 G_123 (Energy Flux and Directional Light-Speed Audit; FAILURE)",
+            "The question is whether the surviving structure contains a quantized radial energy flux that causes gravity and produces a physically measurable directional light-speed asymmetry. The answer is no, and each ingredient fails for its own measured reason. The flux that exists is a density current, J = -(rho_{i+1} - rho_i), whose divergence is the update: mass is conserved to the rounding floor and the continuity form holds exactly, but the energy such a flux would have to carry decays sixty-two and a half percent per tick, so there is no conserved energy flux to quantize. No flux fraction between zero and one is derived: the current is linear in the gradient and unbounded, half at the bump and one at twice the amplitude. No direction emerges: the net directed flux sums to zero identically on the ring, the law is reflection-covariant so mirroring the state mirrors the flux, and the symmetric bump has one reflection centre while the asymmetric state has none - the centre is an initial-condition property, as the directed-transport audit already measured. Nothing is quantized: eleven of eleven amplitude samples and a hundred and one of a hundred and one give distinct flux values with the spacing shrinking under refinement, and the one quantum in the structure is the link holonomy two pi over ninety-six, a phase quantized by compactness. The gravity coupling gain at fixed rho is zero: K, g00 and one plus z are pointwise functions of rho alone, so the two flux candidates differ by six tenths at the same configuration and not one readout moves. The metric is conformal, so the local light speed is isotropic: the two one-way times over a link are equal, the round trip is exactly two over K, and a synchronization shift moves the one-way times by plus or minus twice the slope while leaving the round trip invariant - the one-way asymmetry is a coordinate artifact and the synchronization-independent effect is zero. The limit cases agree: zero flux, homogeneous rho and direction reversal leave every residual at zero, where the reversal reverses the flux exactly and changes nothing physical. Removing the flux, the direction or quantization separately costs zero observables. Six structures are derived, three absent, two assumed and one coordinate.",
+            "ENERGY FLUX AND DIRECTIONAL LIGHT-SPEED AUDIT. Premises: G_104 scalar diffusion field; G_105 no backreaction; G_122 change not required; A = (1/d) ln rho, K = exp(A), g00 = -K^2; the 96-cell ring; the cubic substrate FORBIDDEN. Question: CAN AT DERIVE QUANTIZED RADIAL ENERGY FLUX THAT CAUSES GRAVITY AND PHYSICALLY MEASURABLE DIRECTIONAL LIGHT-SPEED ASYMMETRY? Prefer refutation; measured evidence only. ANSWER: FAILURE - EVERY REQUIRED INGREDIENT IS EITHER CONTINUOUS, ZERO, ASSUMED OR COORDINATE. "
+              + "THE CANDIDATES: the density current (conserved, mass), the orientation (counted twice, not conserved), the flux divergence, the energy flux (NOT conserved), the holonomy 2 pi / 96 (a phase), a 0..1 fraction (NOT DERIVED). "
+              + "CONSERVATION: mass 0.000E+000, continuity 0.000E+000, energy decay 62.5 %, net flux 0.000E+000. "
+              + "DIRECTION: sum J = 0, reflection covariance 0.000E+000, 1 centre (bump) against 0 (asymmetric). "
+              + "QUANTIZATION: 11/11 and 101/101 distinct, spacing 5.0E-2 -> 5.0E-3; only the holonomy is quantized. "
+              + "COUPLING: gain 0.000E+000 at fixed rho. "
+              + "LIGHT SPEED: one-way asymmetry COORDINATE, round trip 1.747161 symmetric; synchronization-independent effect ZERO. "
+              + "REMOVAL: 0, 0, 0 observables lost. Classified Boundary in this registry.",
+            "That the only conserved current is a density current whose energy decays 62.5 % per tick; that no 0..1 flux fraction is derived; that the net directed flux is zero identically and the law is reflection-covariant so no centre or direction emerges; that the flux is a continuum (11/11 and 101/101) with only the holonomy phase quantized; that the gravity-coupling gain at fixed rho is zero; that the one-way light-speed asymmetry is coordinate while the round trip is symmetric; and that removing flux, direction or quantization loses no observable.",
+            "Measured: the 6 flux candidates dimensionless; the residuals mass 0.000E+000, continuity 0.000E+000, energy 6.250E-001, net flux 0.000E+000, redistribution 2.500E-001; the direction measures 0 / 0 / 1-and-0 / 0; the quantization samples 11 of 11 and 101 of 101 with spacings 5.000E-002 and 5.000E-003; the holonomy 6.545E-002 rad; the coupling gain 0.000E+000 with candidate difference 6.352E-001; the one-way 0.873580 both ways, the round trip 1.747161, the sync asymmetry 2.0; the removal 0 / 0 / 0; the classification 6 DERIVED / 3 ABSENT / 2 ASSUMED / 1 COORDINATE; the verdict FAILURE.",
+            "No quantized radial energy flux exists: the conserved current is a density current, the energy decays, the flux is unbounded and continuous, the net flux is zero, the direction is assumed, the gravity coupling gain is zero at fixed rho, the one-way light-speed asymmetry is coordinate and the round trip is symmetric. Removing flux, direction or quantization costs no observable. The verdict is FAILURE.",
+            false,
+            [
+                new("ResearchY-G_122", "CHANGE NOT REQUIRED",
+                    "The premise that the identity is admissible.",
+                    "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_122.md"),
+                new("ResearchY-G_119", "GAUGE INFORMATION",
+                    "The observable table: no observable reads a flux.",
+                    "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_119.md"),
+                new("ResearchY-G_098", "DIRECTED TRANSPORT IS ASSUMED",
+                    "The directed-transport result: centroid shift zero, directed transport assumed.",
+                    "https://github.com/MagusDraconis/AT/blob/feature/v2.2-new-physics/Docs/ResearchY/G_GravitySource/ResearchY-G_098.md"),
             ]),
         new(
             "researchy-g122-change-requirement-audit",

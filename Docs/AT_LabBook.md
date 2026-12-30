@@ -9562,3 +9562,52 @@ gained the registry object. The field front's remaining open items are WHY ANY S
 operator weights (or 48, or 1 + the locality datum), the coefficient's value, the iteration count, the unit tau, the mask
 (5.977 bits), the equality rule, the d = 3 vs 1-D mismatch, the coordinate's identity, the topology, the source, the
 action, the count 96 and the clock law's form.
+
+---
+
+### ResearchY-G_123 - Energy Flux and Directional Light-Speed Audit (COMPLETE, FAILURE)
+
+**Question.** Can AT derive a quantized radial energy flux that causes gravity and produces a physically measurable
+directional light-speed asymmetry? Premises: G_104 scalar diffusion field; G_105 no backreaction; G_122 change not
+required; A = (1/d) ln rho, K = exp(A), g00 = -K^2; the 96-cell ring (the cubic substrate only for the named vector
+sector, not entered here). Prefer refutation; measured evidence only.
+
+**1. Candidates and units.** 6 candidates: the density current J = -(rho_{i+1} - rho_i) (the conserved current; its
+divergence IS the update), the orientation (G_104: counted twice, not conserved), the flux divergence, the energy flux
+of diffusion (NOT conserved), the link holonomy 2 pi / 96 (a phase), and a 0..1 flux fraction (NOT DERIVED: J is linear
+and unbounded - 0.5 at the bump, 1.0 at twice the amplitude). Every candidate is DIMENSIONLESS; a physical energy flux
+would need h and tau, both BOUNDARY (G_112).
+
+**2. Conservation.** mass 0.000E+000; continuity 0.000E+000; energy NOT conserved (0.25 -> 0.09375, 62.5 % per tick);
+net directed flux sum J = 0.000E+000 identically; density redistribution L2 0.250.
+
+**3. Direction.** sum J = 0; the flux is odd about the bump's own centre (residual 0.000E+000); the bump has 1
+reflection centre, the asymmetric state 0; the law is reflection-covariant (residual 0.000E+000). No centre and no
+outward direction emerge from the primitives (G_098: directed transport assumed, centroid shift 0).
+
+**4. Quantization.** 11 of 11 amplitude samples and 101 of 101 give distinct flux values; spacing 5.000E-002 ->
+5.000E-003. NOT quantized. The only quantum is the holonomy 2 pi / 96 = 6.545E-002 rad (FluxOriginAudit), a phase.
+
+**5. Coupling at fixed rho.** K(1.5) = 1.144714, g00(1.5) = -1.310371, 1+z = 1.144714 / 0.873580 by direction; the two
+flux candidates differ by 6.352E-001 and no readout moves: gain 0.000E+000 (G_105 restated).
+
+**6. Light speed.** one-way forward = backward (0.873580, asymmetry 0); round trip 2/K = 1.747161 symmetric; a
+synchronization shift t' = t + f(x) moves the one-way times by +- 1.0 (asymmetry 2.0) and leaves the round trip invariant
+(residual 0). One-way is COORDINATE; the synchronization-independent effect is ZERO.
+
+**7. Limits.** zero flux (homogeneous rho): 0 / 0 / 0; maximal flux: conservation 0, gravity 2.770E-001 (the rho change,
+not a coupling), optical 0; direction reversal i -> -i: 0 / 0 / 0 with the flux reversed exactly; the energy balance
+decays 0.625 in every case.
+
+**8. Removal.** flux 0, direction 0, quantization 0 lost observables (the inventory of 11 names no flux, direction or
+level).
+
+**Classification.** DERIVED 6 (density current, mass conservation, energy decay, net flux 0, holonomy quantum, round-trip
+asymmetry), ABSENT 3 (quantized energy flux, 0..1 flux fraction, flux-gravity coupling), ASSUMED 2 (a centre and outward
+direction, a quantization assumption), COORDINATE 1 (one-way asymmetry). **FINAL VERDICT: FAILURE.**
+
+**Status.** COMPLETE. Tests `Y_G_123_Tests` 9/9. Core `AT.Core/ResearchXH/EnergyFluxAudit.cs`; doc
+`Docs/ResearchY/G_GravitySource/ResearchY-G_123.md`. Registry: added as Boundary (`energy-flux-audit`). Group-G count
+guards bumped and verified: `Y_G_033` without 91 -> 92; `Y_G_035` 123 -> 124 with survives 109 -> 110 and
+MinimalTimeSector 109 -> 110. AT.App gained a Theory Book chapter, a Research News entry and a suite-table row; AT.Book
+gained the registry object.

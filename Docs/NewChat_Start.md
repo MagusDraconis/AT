@@ -166,8 +166,14 @@ gauge structure and cosmology are **downstream realizations**, not primitives.
    t = 0 and 1000) and decays **44×** under the step (**1.594E-002**), while its capacity **95** is invariant; **0 of 3**
    primitives require change; **6** requirements, **0** violations for both operators; no updates ever leaves **15 of 27**
    structures and **0** violations. The dynamics is **permitted, not required**.
+   G_123 then asked whether AT derives a **quantized radial energy flux** causing gravity and a **directional light-speed
+   asymmetry**: **FAILURE** — the conserved current is a **density** current (mass residual 0, continuity 0) whose energy
+   decays **62.5 %/tick**; no 0..1 fraction (J unbounded), no direction (ΣJ = 0, reflection-covariant), no quantization
+   (11/11 and 101/101 distinct; only the holonomy 2π/96 is quantized); **gravity-coupling gain 0.000E+000** at fixed ρ;
+   the one-way light-speed asymmetry is **COORDINATE** (sync shift ±2f′, round trip invariant and symmetric); removing
+   flux, direction or quantization loses **0** observables.
    Detail: [Archive Part 2](Archive/NewChat_Part2_Gravity.md) ·
-   [G_072](ResearchY/G_GravitySource/ResearchY-G_072.md) … [G_122](ResearchY/G_GravitySource/ResearchY-G_122.md).
+   [G_072](ResearchY/G_GravitySource/ResearchY-G_072.md) … [G_123](ResearchY/G_GravitySource/ResearchY-G_123.md).
 
 **The boundary is the theory's real content.** Five canonical inputs (R_001) plus three structural boundaries
 (QG_008/009/011); the deepest single boundary is the **discreteness of the actualization tick**. The weakest of the

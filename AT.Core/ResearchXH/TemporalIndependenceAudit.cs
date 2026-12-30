@@ -954,6 +954,15 @@ public static class TemporalIndependenceAudit
             + "locality and family",
             ScanDetectsIt: false),
 
+        new SectorClaim("Y_G_123", "Energy Flux and Directional Light Speed", MetricRequirement.ClockOnly,
+            "the audit asks whether AT can derive a quantized radial energy flux that causes gravity and a measurable "
+            + "directional light-speed asymmetry: its vocabulary is the flux candidates and their units, the mass and "
+            + "energy conservation residuals, the reflection parity and covariance on the ring, the quantization samples, "
+            + "the coupling gain of K, g00 and 1 + z, the one-way and round-trip light-speed comparison and the limit "
+            + "cases, so the metric content is the clock alone. NOT symbol-detectable: the suite names no B, g_rr or "
+            + "GammaOf — its words are flux, direction, quantization, round-trip and synchronization",
+            ScanDetectsIt: false),
+
         new SectorClaim("Y_G_122", "Change Requirement", MetricRequirement.ClockOnly,
             "the audit asks whether the primitives require change at all: its vocabulary is the one-tick displacement "
             + "as the minimal meaning of change, the ten change items crossed with the identity and the sector's step, "

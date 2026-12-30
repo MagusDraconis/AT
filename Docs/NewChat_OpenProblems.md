@@ -599,6 +599,16 @@ Audit catalogue: `Docs/AuditIndex.md`.
   violations, **96** conserved modes — consistent, complete for the readout sector, empty of dynamics. The cost is **12**
   structures and **5** verdicts: content, not consistency. **New open item: why any step occurs at all.**
 
+- **"Can AT derive a quantized radial energy flux causing gravity and a measurable directional light-speed
+  asymmetry?" — ANSWERED: FAILURE (G_123).** What exists is a **density** current (mass residual 0, continuity 0) whose
+  energy decays **62.5 %/tick** — not an energy flux; J is linear and unbounded (no 0..1 fraction); ΣJ = **0**
+  identically and the law is reflection-covariant (no direction; the asymmetric state has **0** reflection centres); the
+  flux is a **continuum** (11/11 and 101/101 samples; spacing 5E-2→5E-3) and the only quantum is the **holonomy phase
+  2π/96**; the **gravity-coupling gain at fixed ρ is 0.000E+000** (K, g00, 1+z pointwise in ρ — G_105); and the one-way
+  light-speed asymmetry is **COORDINATE** (a synchronization shift moves it by ±2f′ while the round trip 2/K = 1.747161
+  is invariant and symmetric): the synchronization-independent effect is **ZERO**. Removing flux, direction or
+  quantization loses **0** observables. Classification: **6 DERIVED / 3 ABSENT / 2 ASSUMED / 1 COORDINATE**.
+
 - **"Why three generations?" — REMOVED from open problems.**
 
 Reason:
