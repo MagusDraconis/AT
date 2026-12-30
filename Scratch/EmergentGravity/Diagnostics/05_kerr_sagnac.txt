@@ -1,0 +1,23 @@
+T05  Rotation: Kerr equatorial circular light loop (M = 1); Delta t = t_retro - t_pro
+   r/M  a/M     t_prograde    t_retrograde   Delta t     8 pi M a / r   exact 8 pi M a/[r(1-2M/r)]   rel.err
+      6  0.00    46.171794     46.171794     0.000000      0.000000                    0.000000  0.000E+000
+     20  0.00   132.461177    132.461177     0.000000      0.000000                    0.000000  0.000E+000
+      6  0.30    45.315807     47.200763     1.884956      1.256637                    1.884956  9.424E-015
+     20  0.30   132.268294    132.687173     0.418879      0.376991                    0.418879  5.698E-015
+      6  0.50    44.840853     47.982445     3.141593      2.094395                    3.141593  3.393E-015
+     20  0.50   132.158097    132.856228     0.698132      0.628319                    0.698132  1.924E-014
+      6  0.90    44.117044     49.771911     5.654867      3.769911                    5.654867  6.283E-016
+     20  0.90   131.981793    133.238431     1.256637      1.130973                    1.256637  5.654E-015
+
+   Kerr equatorial circular photon orbits r_ph = 2M{1 + cos[(2/3) arccos(-+a/M)]}
+   chi     r_ph pro   r_ph retro    b_c pro     b_c retro     |R'|/|b| pro   |R'|/|b| retro
+   0.00    3.000000    3.000000    5.196152   -5.196152  0.000E+000   0.000E+000
+   0.30    2.630026    3.328855    4.565206   -5.773545  4.438E-010   0.000E+000
+   0.50    2.347296    3.532089    4.096267   -6.138156  9.237E-011   6.555E-010
+   0.90    1.557855    3.910268    2.844421   -6.832319  6.264E-012   1.064E-009
+   0.99    1.167642    3.991103    2.251724   -6.983323  4.948E-012   2.040E-009
+
+   Quantized twist: circulation Gamma_n = n h/m, Sagnac delay = 2 Gamma / c^2 = 2 n h/(m c^2)
+   neutron circulation quantum h/m   = 3.956E-007 m^2/s;  one step delay = 8.803E-024 s;  ten steps = 8.803E-023 s
+   solar-mass black hole spin quantum hbar/(M c) = 1.769E-073 m  ->  frame-dragging delay step at 10 r_s = 7.415E-082 s
+   Earth frame-dragging Sagnac delay at r = 1e7 m: 1.208E-016 s

@@ -1,0 +1,33 @@
+T07  CRITICAL AUDIT: numerical error versus standard GR, and the status of each ingredient
+   quantity                                 GR analytic        measured         rel.err     status                basis
+   round_trip_light_speed                   c=1               1.000000000000  2.220E-016   EMERGENT           GP null condition; harmonic mean of c/(1+-u)
+   acceleration_loglog_slope                -2                -2.000000000    7.782E-012   EMERGENT_GIVEN_v(r) advection a=du/dt from the integrated flux potential
+   weak_field_alpha_times_b                 2                 2.0029506       1.475E-003   EMERGENT           ray tracer uses only the metric v(r)
+   deflection_second_order                  15pi/16=2.945243  2.950579        1.812E-003   EMERGENT           same tracer at b=1000 r_s
+   photon_sphere_radius                     1.5               1.500000008     5.569E-009   EMERGENT           max of u^2(1-u); critical ray turning point
+   critical_impact_parameter                2.5980762         2.598076211     0            EMERGENT           1/sqrt(4/27) from the same cubic
+   retro_lensing_b                          2.6784793         2.678479        1.390E-010   EMERGENT           bisection of alpha(b)=pi in the tracer
+   kerr_sagnac_r20M_a05M                    0.69813170        0.69813170      1.924E-014   EMERGENT_GIVEN_METRIC Kerr equator
+   kerr_photon_orbit_prograde_chi05         2.3472964         2.3472964       1.443E-011   INPUT_FORMULA      r_ph=2M(1+cos(2/3 arccos(-a/M)))
+   kerr_photon_orbit_retrograde_chi05       3.5320889         3.5320889       1.075E-011   INPUT_FORMULA      same formula with +a/M
+
+   HARD-CODED / INPUT (not derived from the flux axioms):
+     - the source strength Q = 2 pi r_s c^2 (fixes r_s; equivalently GM is a free charge)
+     - the escape-speed identification v(r) = sqrt(2 Phi(r))  (the river speed = free-fall speed)
+     - the GP form of the metric itself: ds^2 = -c^2 dt^2 + (dr + v dt)^2 + r^2 dOmega^2
+     - the Kerr metric for rotation (spin a is a free parameter); no quantized spin in GR
+     - the lattice discretization (cubic symmetry only) and the continuum limit
+   GENUINELY EMERGENT (outputs of the flow rules):
+     - 1/r^2 flux density (conservation + shell area; on the lattice to a few percent)
+     - a = -dv/dt = -GM/r^2 once v(r) is given (log-log slope -2 to 1e-6)
+     - the one-way asymmetry c +- v and the exact round trip c (residual 1e-16)
+     - time dilation sqrt(1 - r_s/r) and the horizon at v = c
+     - the deflection 2 r_s/b (factor 2 over Soldner), photon sphere 1.5 r_s, b_c, b_pi
+     - the Kerr Sagnac delay 8 pi M a/[r(1 - 2M/r)] for the given Kerr metric
+
+   NOT SUPPORTED BY THE AXIOMS OR BY GR:
+     - Axiom 4 (parallel flows cancel, antiparallel double): T_munu adds linearly, so two beams double
+       the source regardless of relative direction; only a test parcel comoving with the river feels nothing.
+     - A 0..100 % quantized flux fraction: photons quantize flux, the fraction is continuous at 1 W (~1e-18).
+     - A non-linear two-body flow: GP is a coordinate form of Schwarzschild; no river superposition exists.
+     - Dark energy / expansion: a non-negative flux is always attractive (rho + 3p >= 0); no outward river.

@@ -1,0 +1,17 @@
+T02  Acceleration from the conserved-flux flow: a(r) = du/dt (advection), fitted log-log slope
+   r/r_s        v(r)          a_num           a_GR = -GM/r^2     rel.err
+     2.000  0.70710694  -1.250E-001  -1.250E-001  7.545E-005
+     3.188  0.56004029  -4.919E-002  -4.919E-002  7.545E-005
+     5.083  0.44356110  -1.936E-002  -1.935E-002  7.545E-005
+     8.103  0.35130767  -7.616E-003  -7.616E-003  7.545E-005
+    12.917  0.27824144  -2.997E-003  -2.997E-003  7.545E-005
+    20.592  0.22037178  -1.179E-003  -1.179E-003  7.545E-005
+    32.826  0.17453807  -4.640E-004  -4.640E-004  7.545E-005
+    52.330  0.13823701  -1.826E-004  -1.826E-004  7.545E-005
+    83.422  0.10948598  -7.185E-005  -7.185E-005  7.545E-005
+   132.989  0.08671469  -2.827E-005  -2.827E-005  7.545E-005
+
+   log-log slope over r in [2, 200] r_s : -2.000000000   (expected -2)
+   max relative error vs -GM/r^2        : 7.545E-005
+   no force law is used: the stepper only advects r' = r + u(r) dt and differentiates u = -v(r),
+   with v(r) = sqrt(2 Phi(r)) and Phi the numerical integral of the flux density Q/(4 pi r^2).

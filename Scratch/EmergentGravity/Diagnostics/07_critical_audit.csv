@@ -1,0 +1,11 @@
+quantity,gr_analytic,measured,abs_rel_error,status,basis
+round_trip_light_speed,c=1,1.000000000000,2.220E-016,EMERGENT,"GP null condition; harmonic mean of c/(1+-u)"
+acceleration_loglog_slope,-2,-2.000000000,7.782E-012,EMERGENT_GIVEN_v(r),"advection a=du/dt from the integrated flux potential"
+weak_field_alpha_times_b,2,2.0029506,1.475E-003,EMERGENT,"ray tracer uses only the metric v(r)"
+deflection_second_order,15pi/16=2.945243,2.950579,1.812E-003,EMERGENT,"same tracer at b=1000 r_s"
+photon_sphere_radius,1.5,1.500000008,5.569E-009,EMERGENT,"max of u^2(1-u); critical ray turning point"
+critical_impact_parameter,2.5980762,2.598076211,0,EMERGENT,"1/sqrt(4/27) from the same cubic"
+retro_lensing_b,2.6784793,2.678479,1.390E-010,EMERGENT,"bisection of alpha(b)=pi in the tracer"
+kerr_sagnac_r20M_a05M,0.69813170,0.69813170,1.924E-014,EMERGENT_GIVEN_METRIC,"Kerr equator, two circular null directions"
+kerr_photon_orbit_prograde_chi05,2.3472964,2.3472964,1.443E-011,INPUT_FORMULA,"r_ph=2M(1+cos(2/3 arccos(-a/M)))"
+kerr_photon_orbit_retrograde_chi05,3.5320889,3.5320889,1.075E-011,INPUT_FORMULA,"same formula with +a/M"

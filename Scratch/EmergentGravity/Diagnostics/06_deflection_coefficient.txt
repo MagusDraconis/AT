@@ -1,0 +1,9 @@
+T06  Weak-field deflection coefficient c(m) for a flow v^2 = A r^{-m} (alpha = A b^{-m} c(m))
+   m        c(m)        scaling
+   0.5   1.797210    alpha ~ b^-0.5
+   1.0   2.000000    alpha ~ b^-1.0
+   1.5   2.185048    alpha ~ b^-1.5
+   2.0   2.356194    alpha ~ b^-2.0
+   3.0   2.666667    alpha ~ b^-3.0
+
+   Only m = 1 (v^2 = r_s/r, the GP river) gives the 1/b law with coefficient exactly 2 = 4GM/(c^2 b).

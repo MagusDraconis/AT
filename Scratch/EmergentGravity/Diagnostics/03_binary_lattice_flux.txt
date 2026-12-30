@@ -1,0 +1,13 @@
+T03  Binary (1/0) flux on the 3D cubic lattice: number of cells per shell N(R) vs 4 pi R^2
+   R      N(R)       N/(4 pi R^2)     a_lattice / a_cont
+     2       66       1.313028     0.761598
+     5      410       1.305071     0.766242
+    10     1358       1.080662     0.925359
+    20     5270       1.048433     0.953804
+    40    20382       1.013718     0.986468
+    60    46370       1.025002     0.975608
+
+   N/(4 pi R^2) range over R in [5, 60] : 1.00061 ... 1.30507
+   log-log slope of the lattice acceleration : -1.947952   (continuum: -2)
+   The cubic lattice is only cubic-symmetric: the shell count ripples about 4 pi R^2,
+   so the 1/r^2 law holds on average - a genuine lattice artefact, not a hidden force law.
