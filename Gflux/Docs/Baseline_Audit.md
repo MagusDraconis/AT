@@ -33,7 +33,7 @@ $m=1$ is the unique exponent that reproduces the observed $1/b$ deflection with 
 
 ## (b) Emergent results
 
-### G01_DiscreteLaplacianClosure (this milestone)
+### G01_DiscreteLaplacianClosure
 
 Replaces the hard-coded radial sum $\Phi(R)=\sum_{R'\ge R}1/R'^2$ by a **discrete graph-Laplacian
 Poisson solve** on the graded isotropic Fibonacci-shell graph.
@@ -167,6 +167,91 @@ mass-free conical background. The closure $\tfrac12v^2=\Phi$ is therefore **cond
 it follows from the local law $a=\nabla\Phi$ (unit coupling, an identification) **and** the boundary
 condition $v(\infty)=0$ (asymptotic flatness); neither is derived from the primitives.
 
+### G04_RiverMetricAndCutoff
+
+**Part A — acoustic (Unruh) river metric from the solved flow.** The flow speed is $v(r)=\sqrt{W(r)}$
+with $W$ from the G03 dynamical integration (never a hard-coded GP profile; `PainleveGullstrand.cs` is
+not called). For an irrotational radial inflow $\mathbf{v}_{\rm fluid}=-v(r)\hat r$ with local signal
+speed $c=1$ the Unruh fluid metric is
+$$g_{00}=-(c^2-v^2),\qquad g_{0r}=+v,\qquad g_{rr}=1,\qquad g_{\varphi\varphi}=r^2$$
+(the density conformal factor is dropped — null rays are conformally invariant). The null cone of that
+metric, solved from $g_{00}+2g_{0r}\lambda+g_{rr}\lambda^2=0$, reproduces the propagation update rule
+$\dot{\mathbf x}=\mathbf v_{\rm fluid}+c\hat n$ exactly (residual $0$): coordinate speeds $c+v$ inward,
+$c-v$ outward. The static observer's proper time rate is $d\tau/dt=\sqrt{-g_{00}}/c=\sqrt{1-v^2}$, and the
+radar-distance local speeds (two one-way coordinate times integrated over $[r,r(1+10^{-8})]$) are
+$c/(1-u)$ inward and $c/(1+u)$ outward with round trip **exactly $c$** (residual $0$). The horizon
+($v=c$) is located at $r_h=0.999973\,r_s$ (extrapolated; $|v^2(r_h)-1|=0$).
+
+| $r/r_s$ | $v$ | $g_{tt}$ | $g_{tr}$ | $d\tau/dt$ | coord in / out | local in / out | round trip |
+|---|---|---|---|---|---|---|---|
+| 1.0 | 0.999153 | $-0.001694$ | 0.999153 | 0.041159 | 1.999153 / 0.000847 | 1180.12 / 0.500212 | 1.000000000 |
+| 1.5 | 0.816485 | $-0.333352$ | 0.816485 | 0.577366 | 1.816485 / 0.183515 | 5.44915 / 0.550514 | 1.000000000 |
+| 10 | 0.316222 | $-0.900003$ | 0.316222 | 0.948685 | 1.316222 / 0.683778 | 1.46246 / 0.759750 | 1.000000000 |
+| 100 | 0.099995 | $-0.990001$ | 0.099995 | 0.994988 | 1.099995 / 0.900005 | 1.11110 / 0.909095 | 1.000000000 |
+| 1000 | 0.031609 | $-0.999001$ | 0.031609 | 0.999500 | 1.031609 / 0.968391 | 1.03264 / 0.969359 | 1.000000000 |
+
+(The innermost node $r=r_s$ carries the $0.17\%$ discretization error of the Poisson solution at the
+source node; from $r=1.01$ outwards the error is $2.7\times10^{-5}$.)
+
+**Shapiro delay** (coordinate travel time from $r_{\rm Ref}=1000\,r_s$ to $1000\,r_s$ minus the flat time
+$2\sqrt{r_{\rm Ref}^2-b^2}$, integrated from the solved flow; exact Schwarzschild = the analytic GP flow in
+the same quadrature, which agrees with the exact formula $d t/d r=[(1-r_s/r)\sqrt{1-b^2(1-r_s/r)/r^2}]^{-1}$
+to the last digit):
+
+| $b/r_s$ | delay flow | delay exact GR | delay weak $\ln(4r_{\rm Ref}^2/b^2)$ | flow vs GR | weak vs GR |
+|---|---|---|---|---|---|
+| 10 | 12.279373 | 12.281409 | 10.596635 | $1.66\times10^{-4}$ | $1.37\times10^{-1}$ |
+| 100 | 7.047335 | 7.049202 | 5.991465 | $2.65\times10^{-4}$ | $1.50\times10^{-1}$ |
+
+*Emergent from the fluid rule:* the metric components, the $c\pm v$ null cone, the redshift factor
+$\sqrt{1-v^2}$, the horizon, and the Shapiro delay — all from the solved $\Phi$ + the G03 integration +
+Unruh's construction. *Still assumed:* the constant local signal speed $c$ (a medium property), the
+irrotational radial flow field $\mathbf v=-v(r)\hat r$ (an ansatz for the velocity field), the idea that
+the same flowing medium is what waves propagate in, and the closure $v^2=2\Phi$ of G03.
+
+**Part B — regularized core.** A uniform-density sphere of radius $r_0$ (total mass $M=0.5$, $\lambda=1$)
+replaces the point mass. Non-linear self-gravity on the axisymmetric mesh:
+
+| $r_0/r_s$ | $M_{\rm eff}/M$, $h=1$ | $M_{\rm eff}/M$, $h=0.5$ | $1/(1-\lambda M/2r_0)$ | $1/(1-0.6\lambda M/r_0)$ | $c_{\rm eff}$ ($h=0.5$) |
+|---|---|---|---|---|---|
+| 0.25 | 1.3678 | 2.4350 | $\infty$ | $\infty$ | 0.295 |
+| 0.5 | 1.3673 | 1.9094 | 2.0000 | 2.5000 | 0.476 |
+| 1.0 | 1.2818 | 1.3413 | 1.3333 | 1.4286 | 0.509 |
+| 2.0 | 1.1363 | 1.1494 | 1.1429 | 1.1765 | 0.520 |
+
+* $c_{\rm eff}=(1-M_{\rm eff}^{-1})r_0/(\lambda M)$.
+* For a resolved core ($r_0\ge2h$) the amplification **converges under grid refinement** ($r_0=2$: 0.96 %
+  between $h=1$ and $0.5$; $r_0=1$: 4.4 %), and matches $1/(1-\lambda M/(2r_0))$ to $0.57\%$ ($r_0=2$) and
+  $0.60\%$ ($r_0=1$). The effective coefficient tends to $1/2$ — the hard-core value; the naive
+  uniform-sphere resummation $1/(1-0.6\lambda M/r_0)$ does **not** match.
+* An unresolved core ($r_0=0.25\,r_s$ with $h=1$ and $0.5$) still scales with the grid (1.368 vs 2.435):
+  the core must be resolved, and $r_0=\lambda M/2=0.25\,r_s$ is precisely the analytic runaway threshold.
+* **Coupling sweep** at $r_0=2\,r_s$, $h=0.5\,r_s$: $\lambda=1\to1.149$, $2\to1.356$, $4\to2.170$,
+  $6\to6.309$, $6.2\to7.971$ (all converged), $\lambda=6.4$ and $7.0$ **diverge**. The numerical runaway
+  threshold is $\lambda_c\approx6.2$–$6.4$, *below* the analytic $2r_0/M=8$ ($c_{\rm eff}$ grows from
+  0.51 to 0.64 as the coupling rises).
+
+**Interior structure and optics** (linear Poisson solution on the graded shell graph, $r=0.01\ldots
+4.85\times10^6$; $v^2=2\Phi$):
+
+| $r_0/r_s$ | horizon | $v^2(0.01\,r_s)$ | $r_{\rm ph}$ | $b_c$ | defl $b=2.5$ | defl $b=3$ | defl $b=10$ | defl $b=100$ |
+|---|---|---|---|---|---|---|---|---|
+| 0.25 | 0.999922 | 6.020 | 1.49986 | 2.597840 | captured | 1.718846 | 0.2361101 | 0.0202978 |
+| 0.5 | 0.999978 | 3.014 | 1.49995 | 2.597986 | captured | 1.719180 | 0.2361259 | 0.0202989 |
+| 1.0 | 0.999985 | 1.507 | 1.49996 | 2.598004 | captured | 1.719221 | 0.2361278 | 0.0202991 |
+| 2.0 | **none** | 0.754 | 0.0099 (grid edge) | 0.01996 | 2.721449 | 1.719227 | 0.2361281 | 0.0202991 |
+| GR | 1 | — | 1.5 | 2.598076 | captured | 1.719388 | 0.236136 | 0.020300 |
+
+* Inside the core $v^2(r)=3M/r_0-Mr^2/r_0^3$, so $v^2(0)=3M/r_0=1.5/r_0$: the horizon **vanishes for
+  $r_0>3r_s/2$** (here $r_0>1.5\,r_s$); for $1\le r_0<1.5\,r_s$ it moves inside the core to
+  $r_h=r_0\sqrt{3-2r_0}$ ($r_h=1$ at $r_0=1\,r_s$, matching the measured 0.999985).
+* For $r_0<1.5\,r_s$ the photon sphere ($1.5\,r_s$) and $b_c$ lie outside the core and are unchanged;
+  the deflection for rays with $b>r_0$ agrees with GR to $\sim10^{-4}$.
+* For $r_0=2\,r_s>1.5\,r_s$ the photon-sphere barrier is removed entirely
+  ($f(r)=(1-v^2)/r^2\to\infty$ as $r\to0$, so $b_c\to0$): **no trapped rays**. Rays with $b>r_0$ still
+  match GR to $\sim10^{-4}$, while $b=2.5\,r_s$ (captured in GR) now turns inside the core
+  ($r\approx1.6\,r_s$) and escapes with $\alpha=2.7214$.
+
 ### Carried over from the EmergentGravity prototype (commits bba3a1a1, 65392e4f)
 
 | finding | measurement |
@@ -187,32 +272,38 @@ condition $v(\infty)=0$ (asymptotic flatness); neither is derived from the primi
    gradient of $\Phi$ with unit coupling" — **and** the boundary condition $v(\infty)=0$ (asymptotic
    flatness). G03 integrates that ODE from the solved $\Phi$ and reproduces $W/(2\Phi)=1$ to
    $3.9\times10^{-7}$, but the boundary study shows that $v_\infty^2=c_0\neq0$ changes the horizon,
-   $r_{\rm ph}$, $b_c$ and the deflection, and the GP metric has the *assumed* river form.
+   $r_{\rm ph}$, $b_c$ and the deflection.
 2. **The Poisson source charge $Q=4\pi GM$ is put in by hand** as a point charge on one cell. The
    mass→flux coupling is not derived, and the linear equation itself is postulated, not obtained from
-   a discrete action. → G04.
-3. **Self-gravity of the field energy is cutoff-dependent and not well posed for a point source
-   (G02).** With $\rho_{\rm field}=\lambda|\nabla\Phi|^2/(8\pi)$ a fixed point exists only for
-   $\lambda/h$ below a threshold ($\approx3$), and the mass amplification is a function of
-   $\lambda/h$: at $\lambda=1$, $M_{\rm eff}/M=1.37$ at $h=1\,r_s$ but $2.43$ at $h=0.5\,r_s$. The
-   continuum limit $h\to0$ does not exist (analytically $M_{\rm eff}=M/(1-\lambda M/(2r_0))$); the
-   model needs a physical source size $r_0$ — a new length scale, i.e. an assumption, not a prediction.
+   a discrete action. → G05.
+3. **Self-gravity of the field energy needs a new length scale $r_0$ and a coupling $\lambda$
+   (G02, G04).** For a point source no continuum limit exists (amplification $\propto\lambda/h$,
+   no fixed point for $\lambda/h\gtrsim3$). With a regularized uniform sphere of radius $r_0$ the
+   fixed point exists, **converges under grid refinement** for $r_0\ge2h$ and matches
+   $1/(1-\lambda M/(2r_0))$ to $0.6\%$ — but $r_0$ (source size) and $\lambda$ (field-energy coupling)
+   are free inputs, and the runaway threshold is not the analytic one ($\lambda_c\approx6.2$–$6.4$ at
+   $r_0=2\,r_s$ vs $2r_0/M=8$; the effective coefficient rises from 0.51 to 0.64).
 4. **The graph discretization is a numerical scaffold.** The exponential shell grading, the Fibonacci
    point count $N=\mathrm{round}(4\pi r^2/h^2)$, the conductance $c=Nh$ and the axisymmetric mesh are
    discretization choices (as in the AT audit G_103, the ring is classified as a discretization, not
    physics). The continuum limit is $\Phi(r)=Q/(4\pi r)$.
-5. **The GP river metric ansatz** $ds^2=-dt^2+(dr+v\,dt)^2+r^2d\Omega^2$ with radial $v(r)$ is
-   assumed; G01/G03 only show that a solved $\Phi$ plugged into this ansatz reproduces the GR
-   observables. → G05.
+5. **The river metric is emergent in form, assumed in its ingredients (G04).** The Unruh (acoustic)
+   construction applied to the solved flow derives $g_{00}=-(c^2-v^2)$, $g_{0r}=+v$, $g_{rr}=1$ — the
+   $c\pm v$ null cone, the redshift $\sqrt{1-v^2}$, the horizon and the Shapiro delay — so the GP form
+   is no longer simply postulated. But the acoustic construction still assumes a constant local signal
+   speed $c$, an irrotational radial flow $\mathbf v=-v(r)\hat r$, and that the same flowing medium is
+   the one in which the waves propagate. An optical metric built directly from the graph conductances
+   (no medium interpretation) → G06.
 6. **Multi-body non-linearity is still model-level.** G02 shows the discrete Poisson equation is
-   exactly linear (superposition residual $2.7\times10^{-14}$) and that GR's non-linearity is not
-   reproduced: the only nonlinear term tested (the field energy) either leaves the $1/r$ law intact
-   while rescaling the mass, or has no fixed point, and needs the cutoff of item 3.
+   exactly linear (superposition residual $2.7\times10^{-14}$); the only nonlinear term tested (the
+   field energy) leaves the $1/r$ law intact while rescaling the mass, and requires the
+   regularisation $r_0$ of item 3.
 7. **No rotation / twist in the discrete picture.** The Kerr Sagnac baseline is exact GR only;
-   discrete twist is open. → G07.
+   discrete twist is open. → G08.
 8. **No discrete action / actualization rule** connecting the graph to AT's Difference–Actualization–
    Spectrum primitives; the "update step" of the discrete dynamics is not derived either.
-9. **One-way light-speed asymmetry is coordinate-level.** In the GP river the local one-way speeds
-   differ, but the round trip is exactly $c$; no synchronization-independent one-way asymmetry exists
-   in this construction (consistent with the AT G_123 audit: one-way is COORDINATE, round trip
-   symmetric).
+9. **One-way light-speed asymmetry is coordinate-level.** In the GP river — and in the acoustic
+   metric derived from the solved flow (G04: $c\pm v$ coordinate speeds, round trip exactly $c$ at
+   every sampled radius, horizon at $0.999973\,r_s$) — the local one-way speeds differ, but the round
+   trip is exactly $c$; no synchronization-independent one-way asymmetry exists in this construction
+   (consistent with the AT G_123 audit: one-way is COORDINATE, round trip symmetric).

@@ -341,4 +341,151 @@ public sealed class BenchmarkTests
         Assert.True(Math.Abs(b1.DeflectionRelative - b0.DeflectionRelative) / b0.DeflectionRelative > 5e-3,
             $"relative deflection shift {b1.DeflectionRelative} vs {b0.DeflectionRelative}");
     }
+
+    // =====================================================================================================
+    // 9. G04_RiverMetricAndShapiroDelay  (acoustic / Unruh metric from the solved flow)
+    // =====================================================================================================
+    private static readonly Lazy<Gflux.Core.Experiments.G04Result> G04Shared =
+        new(() => Gflux.Core.Experiments.G04_RiverMetricAndCutoff.Run());
+
+    [Fact]
+    public void G04_RiverMetricAndShapiroDelay()
+    {
+        var r = G04Shared.Value;
+
+        var sb = new System.Text.StringBuilder();
+        sb.AppendLine("G04_RiverMetricAndShapiroDelay  (Unruh acoustic metric from the G03 flow v = sqrt(W), c = 1)");
+        sb.AppendLine("     r/r_s      v        g_tt        g_tr   dtau/dt   coord_in  coord_out  local_in  local_out  round_trip   |rt-c|    null_res");
+        foreach (var m in r.Metric)
+            sb.AppendLine($"   {F(m.R, 3),7}  {F(m.V, 6)}  {F(m.Gtt, 6),9}  {F(m.Gtr, 6)}  {F(m.DtauDt, 7),8}  {F(m.CoordInward, 6),8}  {F(m.CoordOutward, 6),9}  {F(m.LocalInward, 7),8}  {F(m.LocalOutward, 7),9}  {F(m.RoundTripLocal, 9),10}  {E(m.RoundTripResidual),8}  {E(m.NullResidual),8}");
+        sb.AppendLine($"   horizon (v = c): r_h = {F(r.HorizonRadius, 8)}   |v^2(r_h) - 1| = {E(r.HorizonV2Residual)}");
+        sb.AppendLine($"   Shapiro delay (r from rRef to rRef, rRef = {F(r.Shapiro[0].RRef, 0)} r_s):");
+        sb.AppendLine("        b      delay_flow     delay_GR    delay_weak   flow-vs-GR   weak-vs-GR");
+        foreach (var s in r.Shapiro)
+            sb.AppendLine($"   {F(s.B, 1),5}   {F(s.DelayFlow, 8),12}  {F(s.DelayGr, 9),10}  {F(s.DelayWeak, 9),11}   {E(s.RelErrFlowVsGr),9}   {E(s.RelErrWeakVsGr),9}");
+        _output.WriteLine(sb.ToString());
+
+        // 1. the update rule xdot = v_fluid + c n_hat and the null cone of the Unruh metric agree
+        Assert.All(r.Metric, m =>
+        {
+            Assert.True(m.NullResidual < 1e-12, $"r={m.R}: null residual {m.NullResidual}");
+            Assert.True(m.RoundTripResidual < 1e-12, $"r={m.R}: round-trip residual {m.RoundTripResidual}");
+            Assert.Equal(-(1.0 - m.V * m.V), m.Gtt);          // g_00 = -(c^2 - v^2)
+            Assert.Equal(m.V, m.Gtr);                          // g_0r = +v for the inward fluid
+            Assert.Equal(Math.Sqrt(1.0 - m.V * m.V), m.DtauDt, 12);
+            Assert.True(Math.Abs(m.CoordInward - (1.0 + m.V)) < 1e-12);
+            Assert.True(Math.Abs(m.CoordOutward - (1.0 - m.V)) < 1e-12);
+            // local static-frame speeds c/(1 - u) inward, c/(1 + u) outward
+            double u = m.V;
+            Assert.True(Math.Abs(m.LocalInward - 1.0 / (1.0 - u)) / (1.0 / (1.0 - u)) < 1e-5,
+                $"r={m.R}: local inward {m.LocalInward} vs {1.0 / (1.0 - u)}");
+            Assert.True(Math.Abs(m.LocalOutward - 1.0 / (1.0 + u)) / (1.0 / (1.0 + u)) < 1e-5,
+                $"r={m.R}: local outward {m.LocalOutward} vs {1.0 / (1.0 + u)}");
+        });
+
+        // 2. the horizon where v = c sits just inside the grid's inner radius (r_h = 0.9999 r_s)
+        Assert.InRange(r.HorizonRadius, 0.999, 1.0);
+        Assert.True(r.HorizonV2Residual < 1e-9, $"v^2(r_h) - 1 = {r.HorizonV2Residual}");
+
+        // 3. Shapiro delay from the solved flow matches exact Schwarzschild, far better than the weak field
+        Assert.Equal(2, r.Shapiro.Length);
+        Assert.All(r.Shapiro, s =>
+        {
+            Assert.True(s.RelErrFlowVsGr < 2e-3, $"b={s.B}: flow vs GR {s.RelErrFlowVsGr}");
+            Assert.True(s.RelErrWeakVsGr > 5e-2, $"b={s.B}: weak vs GR {s.RelErrWeakVsGr}");
+            Assert.True(s.DelayFlow > s.DelayWeak);
+        });
+        Assert.True(r.Shapiro[0].DelayGr > 11.5 && r.Shapiro[0].DelayGr < 13.0, $"GR delay b=10: {r.Shapiro[0].DelayGr}");
+        Assert.True(r.Shapiro[1].DelayGr > 6.5 && r.Shapiro[1].DelayGr < 7.5, $"GR delay b=100: {r.Shapiro[1].DelayGr}");
+    }
+
+    // =====================================================================================================
+    // 10. G04_RegularizedCore  (finite-radius source r0, grid convergence, interior and optics)
+    // =====================================================================================================
+    [Fact]
+    public void G04_RegularizedCore()
+    {
+        var r = G04Shared.Value;
+
+        var sb = new System.Text.StringBuilder();
+        sb.AppendLine("G04_RegularizedCore  (uniform-density sphere of radius r0, mass M = 0.5, lambda = 1)");
+        sb.AppendLine(" non-linear self-gravity on the axisymmetric mesh (M_eff/M vs grid spacing):");
+        sb.AppendLine("   r0      h    converged iters   residual   source M   field M   M_eff/M   1/(1-lM/2r0)   1/(1-0.6lM/r0)   c_eff");
+        foreach (var x in r.CoreSelfGravity)
+            sb.AppendLine($"  {F(x.CoreRadius, 2),4}  {F(x.H, 2),4}   {x.Converged,-5}  {x.Iterations,4}  {E(x.Residual),9}   {F(x.SourceMass, 6)}   {F(x.FieldMass, 6)}   {F(x.MassAmplification, 5),7}   {F(x.AnalyticHardCore, 5),9}   {F(x.AnalyticUniformSphere, 5),10}      {F(x.EffectiveCoefficient, 4)}");
+        sb.AppendLine(" coupling sweep at r0 = 2 r_s, h = 0.5 r_s:");
+        sb.AppendLine("   lambda  converged iters   residual   M_eff/M");
+        foreach (var x in r.Coupling)
+            sb.AppendLine($"  {F(x.Lambda, 2),5}   {x.Converged,-5}  {x.Iterations,4}  {E(x.Residual),9}   {F(x.MassAmplification, 4)}");
+        sb.AppendLine(" linear regularized core on the shell graph (r = 0.01 .. 4.85e6):");
+        sb.AppendLine("    r0   horizon     r_h        v^2(0.01)   r_ph      b_c        defl(2.5)    defl(3)      defl(10)     defl(100)");
+        foreach (var x in r.CoreStructure)
+            sb.AppendLine($"  {F(x.CoreRadius, 2),4}  {x.HasHorizon,-5}  {(x.HasHorizon ? F(x.HorizonRadius, 6) : "  none  "),9}   {F(x.V2Inner, 5),7}   {F(x.PhotonSphere, 5),7}  {F(x.CriticalB, 6),8}   {F(x.DeflectionAt2p5, 6),9}  {F(x.DeflectionAt3, 6),9}  {F(x.DeflectionAt10, 7),10}  {F(x.DeflectionAt100, 7),10}");
+        sb.AppendLine("   GR reference deflections: b=2.5 captured, b=3: 1.719388, b=10: 0.236136, b=100: 0.020300");
+        _output.WriteLine(sb.ToString());
+
+        // --- grid convergence for a resolved core ---
+        Gflux.Core.Experiments.G04CoreSelfGravityRow Core(double r0, double h) =>
+            r.CoreSelfGravity.First(x => Math.Abs(x.CoreRadius - r0) < 1e-12 && Math.Abs(x.H - h) < 1e-12);
+
+        Assert.All(r.CoreSelfGravity, x => Assert.True(Math.Abs(x.SourceMass - 0.5) < 1e-3, $"source mass {x.SourceMass}"));
+        Assert.All(r.CoreSelfGravity, x => Assert.True(x.Converged, $"r0={x.CoreRadius} h={x.H} did not converge"));
+
+        var c20 = Core(2.0, 1.0); var c21 = Core(2.0, 0.5);
+        Assert.True(Math.Abs(c20.MassAmplification - c21.MassAmplification) / c21.MassAmplification < 0.02,
+            $"r0=2 grid convergence: {c20.MassAmplification} vs {c21.MassAmplification}");
+        Assert.True(Math.Abs(c21.MassAmplification - c21.AnalyticHardCore) / c21.AnalyticHardCore < 0.02,
+            $"r0=2 vs analytic 1/(1-lM/2r0): {c21.MassAmplification} vs {c21.AnalyticHardCore}");
+        var c11 = Core(1.0, 0.5);
+        Assert.True(Math.Abs(c11.MassAmplification - c11.AnalyticHardCore) / c11.AnalyticHardCore < 0.02,
+            $"r0=1 vs analytic: {c11.MassAmplification} vs {c11.AnalyticHardCore}");
+
+        // amplification decreases with core radius
+        var c05 = Core(0.5, 0.5); var c025 = Core(0.25, 0.5);
+        Assert.True(c21.MassAmplification < c11.MassAmplification);
+        Assert.True(c11.MassAmplification < c05.MassAmplification);
+        Assert.True(c05.MassAmplification < c025.MassAmplification);
+
+        // an unresolved core (r0 = 0.25 r_s with h = 1 and 0.5) still depends on the grid
+        var u1 = Core(0.25, 1.0); var u2 = Core(0.25, 0.5);
+        Assert.True(Math.Abs(u1.MassAmplification - u2.MassAmplification) / u2.MassAmplification > 0.3,
+            $"unresolved core: h=1 -> {u1.MassAmplification}, h=0.5 -> {u2.MassAmplification}");
+
+        // --- coupling sweep: runaway threshold below the analytic 2 r0 / M = 8 ---
+        Gflux.Core.Experiments.G04CouplingRow Coup(double lam) =>
+            r.Coupling.First(x => Math.Abs(x.Lambda - lam) < 1e-12);
+        Assert.True(Coup(6.0).Converged && Coup(6.2).Converged, "lambda = 6.0 / 6.2 should have a fixed point");
+        Assert.False(Coup(6.4).Converged, "lambda = 6.4 should be past the threshold");
+        Assert.False(Coup(7.0).Converged, "lambda = 7.0 should be past the threshold");
+        Assert.True(Coup(1.0).MassAmplification < Coup(4.0).MassAmplification);
+        Assert.True(Coup(4.0).MassAmplification < Coup(6.0).MassAmplification);
+
+        // --- interior structure and optics of the regularized core ---
+        Gflux.Core.Experiments.G04CoreStructureRow Struct(double r0) =>
+            r.CoreStructure.First(x => Math.Abs(x.CoreRadius - r0) < 1e-12);
+
+        foreach (double rc in new[] { 0.25, 0.5, 1.0 })
+        {
+            var s = Struct(rc);
+            Assert.True(s.HasHorizon, $"r0={rc}: horizon expected");
+            Assert.True(Math.Abs(s.HorizonRadius - 1.0) < 1e-3, $"r0={rc}: horizon {s.HorizonRadius}");
+            Assert.True(Math.Abs(s.PhotonSphere - 1.5) / 1.5 < 1e-3, $"r0={rc}: photon sphere {s.PhotonSphere}");
+            Assert.True(Math.Abs(s.CriticalB - 1.5 * Math.Sqrt(3.0)) / (1.5 * Math.Sqrt(3.0)) < 1e-3, $"r0={rc}: b_c {s.CriticalB}");
+            Assert.True(Math.Abs(s.DeflectionAt3 - s.GrDeflectionAt3) / s.GrDeflectionAt3 < 1e-3);
+            Assert.True(Math.Abs(s.DeflectionAt10 - s.GrDeflectionAt10) / s.GrDeflectionAt10 < 1e-3);
+            Assert.True(Math.Abs(s.DeflectionAt100 - s.GrDeflectionAt100) / s.GrDeflectionAt100 < 1e-3);
+            Assert.True(double.IsNaN(s.DeflectionAt2p5));          // b < b_c: captured, as in GR
+        }
+
+        // r0 = 2 r_s > 1.5 r_s: the horizon vanishes, there is no photon sphere, and b = 2.5 escapes
+        var big = Struct(2.0);
+        Assert.False(big.HasHorizon, "r0 = 2 r_s should have no horizon (v < c everywhere)");
+        Assert.True(big.V2Inner < 0.8, $"r0=2: v^2(0.01) = {big.V2Inner}");
+        Assert.True(big.CriticalB < 0.05, $"r0=2: no photon sphere, b_c = {big.CriticalB}");
+        Assert.True(double.IsNaN(big.GrDeflectionAt2p5));
+        Assert.True(big.DeflectionAt2p5 > 2.0 && big.DeflectionAt2p5 < 3.5, $"r0=2: defl(2.5) = {big.DeflectionAt2p5}");
+        Assert.True(Math.Abs(big.DeflectionAt3 - big.GrDeflectionAt3) / big.GrDeflectionAt3 < 1e-3);
+        Assert.True(Math.Abs(big.DeflectionAt10 - big.GrDeflectionAt10) / big.GrDeflectionAt10 < 1e-3);
+        Assert.True(Math.Abs(big.DeflectionAt100 - big.GrDeflectionAt100) / big.GrDeflectionAt100 < 1e-3);
+    }
 }

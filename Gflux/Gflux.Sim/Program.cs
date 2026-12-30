@@ -225,6 +225,47 @@ Console.WriteLine($"   deflection b=100: {F(g03.DeflectionAt100, 8)} vs GR {F(g0
 foreach (var row in g03.Boundary)
     Console.WriteLine($"   boundary c0 = {F(row.VInfSquared, 3)}: horizon {(row.HasHorizon ? F(row.HorizonRadius, 6) : "none")}, r_ph {F(row.PhotonSphere, 6)}, b_c {F(row.CriticalB, 6)}, deflection(100) {F(row.DeflectionAt100, 8)}, relative-to-background {F(row.DeflectionRelative, 8)}");
 
+// =====================================================================================================
+// 9. G04: acoustic river metric, Shapiro delay and the regularized core
+// =====================================================================================================
+var g04 = Gflux.Core.Experiments.G04_RiverMetricAndCutoff.Run();
+
+WriteCsv("g04_acoustic_metric.csv",
+    "r_over_rs,v_flow,g_tt,g_tr,g_rr,g_phiphi,dtau_dt,coord_inward,coord_outward,local_inward,local_outward,roundtrip_local,roundtrip_residual,metric_null_outward,metric_null_inward,null_residual",
+    g04.Metric.Select(m =>
+        $"{F(m.R, 4)},{F(m.V, 8)},{F(m.Gtt, 10)},{F(m.Gtr, 8)},{F(m.Grr, 4)},{F(m.Gphiphi, 6)},{F(m.DtauDt, 10)},{F(m.CoordInward, 10)},{F(m.CoordOutward, 10)},{F(m.LocalInward, 10)},{F(m.LocalOutward, 10)},{F(m.RoundTripLocal, 12)},{E(m.RoundTripResidual, 3)},{F(m.MetricNullOutward, 10)},{F(m.MetricNullInward, 10)},{E(m.NullResidual, 3)}"));
+
+WriteCsv("g04_shapiro_delay.csv",
+    "b_over_rs,r_ref,delay_flow,delay_gr,delay_weak,rel_err_flow_vs_gr,rel_err_weak_vs_gr",
+    g04.Shapiro.Select(s =>
+        $"{F(s.B, 2)},{F(s.RRef, 1)},{F(s.DelayFlow, 8)},{F(s.DelayGr, 8)},{F(s.DelayWeak, 8)},{E(s.RelErrFlowVsGr, 3)},{E(s.RelErrWeakVsGr, 3)}"));
+
+WriteCsv("g04_regularized_core.csv",
+    "kind,core_radius,h,lambda,converged,iterations,residual,source_mass,field_mass,mass_amplification,analytic_hard_core,analytic_uniform_sphere,effective_coefficient,has_horizon,horizon_radius,v2_inner,photon_sphere,critical_b,deflection_2p5,gr_deflection_2p5,deflection_3,gr_deflection_3,deflection_10,gr_deflection_10,deflection_100,gr_deflection_100",
+    g04.CoreSelfGravity.Select(x =>
+        $"self_gravity,{F(x.CoreRadius, 2)},{F(x.H, 2)},1,{x.Converged},{x.Iterations},{E(x.Residual, 3)},{F(x.SourceMass, 8)},{F(x.FieldMass, 8)},{F(x.MassAmplification, 6)},{F(x.AnalyticHardCore, 6)},{F(x.AnalyticUniformSphere, 6)},{F(x.EffectiveCoefficient, 5)},,,,,,,,,,,,,,")
+        .Concat(g04.Coupling.Select(x =>
+            $"coupling,{F(x.CoreRadius, 2)},{F(x.H, 2)},{F(x.Lambda, 2)},{x.Converged},{x.Iterations},{E(x.Residual, 3)},,,{F(x.MassAmplification, 6)},,,,{F(2.0 * x.CoreRadius / 0.5, 4)},,,,,,,,,,,"))
+        .Concat(g04.CoreStructure.Select(x =>
+            $"core_structure,{F(x.CoreRadius, 2)},,,,{0},{0},,,,{F(double.NaN, 2)},{F(double.NaN, 2)},,{x.HasHorizon},{(x.HasHorizon ? F(x.HorizonRadius, 8) : "nan")},{F(x.V2Inner, 6)},{F(x.PhotonSphere, 6)},{F(x.CriticalB, 6)},{F(x.DeflectionAt2p5, 8)},{F(x.GrDeflectionAt2p5, 8)},{F(x.DeflectionAt3, 8)},{F(x.GrDeflectionAt3, 8)},{F(x.DeflectionAt10, 8)},{F(x.GrDeflectionAt10, 8)},{F(x.DeflectionAt100, 8)},{F(x.GrDeflectionAt100, 8)}")));
+
+Console.WriteLine();
+Console.WriteLine("G04_RiverMetricAndCutoff — Part A: acoustic metric from the G03 flow (c = 1)");
+foreach (var m in g04.Metric)
+    Console.WriteLine($"   r = {F(m.R, 3),7}: v = {F(m.V, 6)}  g_tt = {F(m.Gtt, 6)}  g_tr = {F(m.Gtr, 6)}  dtau/dt = {F(m.DtauDt, 7)}  coord {F(m.CoordInward, 6)} / {F(m.CoordOutward, 6)}  local {F(m.LocalInward, 6)} / {F(m.LocalOutward, 6)}  round trip {F(m.RoundTripLocal, 9)} (|rt-c| = {E(m.RoundTripResidual)})");
+Console.WriteLine($"   horizon r_h = {F(g04.HorizonRadius, 8)} (|v^2 - 1| = {E(g04.HorizonV2Residual)})");
+foreach (var s in g04.Shapiro)
+    Console.WriteLine($"   Shapiro b = {F(s.B, 1),5}: flow {F(s.DelayFlow, 8)}  GR {F(s.DelayGr, 8)}  weak {F(s.DelayWeak, 8)}  flow-vs-GR {E(s.RelErrFlowVsGr)}  weak-vs-GR {E(s.RelErrWeakVsGr)}");
+
+Console.WriteLine();
+Console.WriteLine("G04_RiverMetricAndCutoff — Part B: regularized core (uniform sphere, M = 0.5, lambda = 1)");
+foreach (var x in g04.CoreSelfGravity)
+    Console.WriteLine($"   r0 = {F(x.CoreRadius, 2)} h = {F(x.H, 2)}: conv = {x.Converged,-5} it = {x.Iterations,3}  source {F(x.SourceMass, 6)}  M_eff/M = {F(x.MassAmplification, 4)}  1/(1-lM/2r0) = {F(x.AnalyticHardCore, 4)}  1/(1-0.6lM/r0) = {F(x.AnalyticUniformSphere, 4)}  c_eff = {F(x.EffectiveCoefficient, 3)}");
+foreach (var x in g04.Coupling)
+    Console.WriteLine($"   coupling r0 = {F(x.CoreRadius, 1)} h = {F(x.H, 1)} lambda = {F(x.Lambda, 2),4}: conv = {x.Converged,-5} it = {x.Iterations,3}  M_eff/M = {F(x.MassAmplification, 4)}");
+foreach (var x in g04.CoreStructure)
+    Console.WriteLine($"   core r0 = {F(x.CoreRadius, 2)}: horizon {(x.HasHorizon ? F(x.HorizonRadius, 6) : "none")}  v^2(0.01) = {F(x.V2Inner, 5)}  r_ph = {F(x.PhotonSphere, 5)}  b_c = {F(x.CriticalB, 6)}  defl 2.5/3/10/100 = {F(x.DeflectionAt2p5, 5)} / {F(x.DeflectionAt3, 6)} / {F(x.DeflectionAt10, 7)} / {F(x.DeflectionAt100, 7)}");
+
 Console.WriteLine();
 Console.WriteLine("CSV files written to " + diag);
 Console.WriteLine("Done.");

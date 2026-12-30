@@ -173,29 +173,8 @@ public static class G02_TwoBodyAndSelfGravity
     private readonly record struct NonlinearOutcome(bool Converged, int Iterations, double Residual,
         double FieldMass, double MassAmplification, double[] Phi);
 
-    /// <summary>Cell-centred |grad Phi|^2 field-energy source  b_field = lambda |grad Phi|^2 R h^2 / 2.</summary>
     private static double[] FieldSource(AxisymmetricMesh mesh, double[] phi, double lambda)
-    {
-        int nr = mesh.NR, nz = mesh.NZ;
-        double h = mesh.H;
-        var b = new double[nr * nz];
-        for (int i = 0; i < nr; i++)
-        {
-            for (int j = 0; j < nz; j++)
-            {
-                int k = i * nz + j;
-                double dR = i < nr - 1
-                    ? (phi[(i + 1) * nz + j] - phi[k]) / h
-                    : (phi[k] - phi[(i - 1) * nz + j]) / h;
-                double dZ;
-                if (j == 0) dZ = (phi[k + 1] - phi[k]) / h;
-                else if (j == nz - 1) dZ = (phi[k] - phi[k - 1]) / h;
-                else dZ = (phi[k + 1] - phi[k - 1]) / (2.0 * h);
-                b[k] = lambda * (dR * dR + dZ * dZ) * mesh.R[i] * h * h * 0.5;
-            }
-        }
-        return b;
-    }
+        => SelfGravity.FieldSource(mesh, phi, lambda);
 
     private static NonlinearOutcome SolveNonlinear(AxisymmetricMesh mesh, (double Z, double Mass)[] sources,
         double lambda, double tolerance = 1e-8, int maxIterations = 150, double capFactor = 8.0)

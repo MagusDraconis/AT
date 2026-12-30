@@ -30,7 +30,16 @@ public sealed class PoissonSolution
 /// </summary>
 public static class DiscretePoisson
 {
+    /// <summary>Point charge <paramref name="sourceCharge"/> on the innermost shell (G01).</summary>
     public static PoissonSolution SolveFibonacciShells(FibonacciShellGraph g, double sourceCharge,
+        double tolerance = 1e-13, int maxIterations = 200_000)
+        => SolveFibonacciShells(g, new[] { sourceCharge }, tolerance, maxIterations);
+
+    /// <summary>
+    /// General source: <paramref name="source"/>[k] is the charge on shell k (b_k = 4 pi * mass in shell k).
+    /// Zero source on the outer nodes; node K is grounded.
+    /// </summary>
+    public static PoissonSolution SolveFibonacciShells(FibonacciShellGraph g, double[] source,
         double tolerance = 1e-13, int maxIterations = 200_000)
     {
         int K = g.Shells;                 // nodes 0..K; node K is Dirichlet (Phi = 0)
@@ -51,10 +60,11 @@ public static class DiscretePoisson
         }
 
         var b = new double[free];
-        b[0] = sourceCharge;
+        double total = 0.0;
+        for (int k = 0; k < free; k++) { b[k] = k < source.Length ? source[k] : 0.0; total += b[k]; }
         var x0 = new double[free];
         // start from the linear (harmonic) initial guess 1/r, which is exact in the continuum
-        for (int k = 0; k < free; k++) x0[k] = sourceCharge / (4.0 * Math.PI * g.R[k]) - sourceCharge / (4.0 * Math.PI * g.R[K]);
+        for (int k = 0; k < free; k++) x0[k] = total / (4.0 * Math.PI * g.R[k]) - total / (4.0 * Math.PI * g.R[K]);
 
         // Jacobi preconditioner: the diagonal of the free block (the conductances span ~6 decades)
         var diag = new double[free];
@@ -77,7 +87,7 @@ public static class DiscretePoisson
 
         return new PoissonSolution
         {
-            Graph = g, Phi = phi, V2 = v2, SourceCharge = sourceCharge,
+            Graph = g, Phi = phi, V2 = v2, SourceCharge = total,
             Iterations = iterations, Residual = residual,
         };
     }
