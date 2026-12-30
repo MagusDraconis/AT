@@ -41,11 +41,12 @@ Geometric units throughout: $c = G = 1$, $r_s = 2M = 1$ unless a test states oth
 | **G04** | **River metric and cutoff** — Unruh acoustic metric derived from the G03 solved flow (no hard-coded GP ansatz): $c\pm v$ null cone, $d\tau/dt=\sqrt{1-v^2}$, local $c/(1\mp u)$, round trip $c$, horizon $r_h$, Shapiro delay vs exact GR; regularized core of radius $r_0$ for the non-linear self-gravity: grid convergence, analytic $1/(1-\lambda M/2r_0)$, runaway threshold, interior horizon/photon sphere/deflection | **done** |
 | **G05** | **Horizon echoes** — 1D leapfrog scalar wave ($\ell=0,2$) on the G04 backgrounds: GR ringdown vs reflecting-core cavity echoes (delay vs $2\int_{r_0}^{r_{\rm ph}}dr/(1-v^2)$, amplitude ratio, log divergence), the G04 core as it is (no echoes for $r_0<1.5\,r_s$), horizonless $r_0=2\,r_s$ prompt reflection, closed-cavity energy conservation | **done** |
 | **G06** | **Spin and vortex flow** — equatorial rotating acoustic flow on the G03/G04 radial flow: irrotational vortex $v_\varphi=a/r$ vs Kerr-matched $v_\varphi=r\,\omega_{\rm Kerr}$; horizon ($v_r=c$) and ergosphere ($|\mathbf v|=c$), ZAMO frame dragging and vorticity, Sagnac loop vs Kerr exact, prograde/retrograde photon spheres and $b_c$ by ray tracing | **done** |
-| G07 | Discrete action: show the Poisson equation is the stationarity condition of a discrete action $\tfrac12\sum c_{ij}(\Phi_i-\Phi_j)^2-Q\Phi_0$ so the rule is derived, not postulated | next |
-| G08 | Derive the optical/effective metric ($h_{rr}$, $h_{\varphi\varphi}$) from the graph conductances instead of the acoustic-medium interpretation | open |
-| G09 | Time-dependent discrete Poisson (discrete wave equation) → dynamical $v(r,t)$ | open |
-| G10 | Multi-body non-linear solver with regularized cores (G02 two-body + G04 core) | open |
-| G11 | Derive rotation (twist current) from the graph conductances instead of the phenomenological vortex profile | open |
+| **G07** | **Two-body dynamics** — perihelion precession of a test particle in the G03/G04 flow metric (Newtonian, acoustic flow, exact Schwarzschild: $3.6$–$5.3\times10^{-5}$ agreement, $1/[a(1-e^2)]$ scaling); two-body orbits under linear superposition (Kepler III, COM, $E$, $L$ conserved) vs naive retarded force $c_{\rm flux}=c$ (outspiral, energy/angular-momentum growth, COM drift for unequal masses) | **done** |
+| G08 | Discrete action: show the Poisson equation is the stationarity condition of a discrete action $\tfrac12\sum c_{ij}(\Phi_i-\Phi_j)^2-Q\Phi_0$ so the rule is derived, not postulated | next |
+| G09 | Derive the optical/effective metric ($h_{rr}$, $h_{\varphi\varphi}$) from the graph conductances instead of the acoustic-medium interpretation | open |
+| G10 | Time-dependent discrete Poisson (discrete wave equation) → dynamical $v(r,t)$ | open |
+| G11 | Multi-body non-linear solver with regularized cores (G02 two-body + G04 core) | open |
+| G12 | Derive rotation (twist current) from the graph conductances instead of the phenomenological vortex profile | open |
 
 ## How to run
 

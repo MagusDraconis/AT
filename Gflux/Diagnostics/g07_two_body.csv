@@ -1,0 +1,3 @@
+case,m1,m2,separation,period_measured,period_kepler,com_drift,energy0,energy_change,angular_momentum_change,semimajor_start,semimajor_end,semimajor_rel_drift_per_orbit,orbits,steps
+equal,0.250,0.250,20.000,794.767061,794.767061,0.000E+000,-0.0015625000,-2.670E-014,-3.377E-012,20.000000,20.000000,-1.709E-012,10,10000
+asymmetric,0.450,0.050,20.000,794.767061,794.767061,2.269E-013,-0.0005625000,-9.616E-015,-1.216E-012,20.000000,20.000000,-1.709E-012,10,10000

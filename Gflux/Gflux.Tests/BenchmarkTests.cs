@@ -699,4 +699,81 @@ public sealed class BenchmarkTests
         Assert.True(Math.Abs(z.BcPrograde + z.BcRetrograde) < 1e-6);
         Assert.True(Math.Abs(z.BcPrograde - 2.598076) < 1e-3);
     }
+
+    // =====================================================================================================
+    // 13. G07_TwoBodyDynamics  (perihelion precession, two-body orbits, naive retardation)
+    // =====================================================================================================
+    private static readonly Lazy<Gflux.Core.Experiments.G07Result> G07Shared =
+        new(() => Gflux.Core.Experiments.G07_TwoBodyDynamics.Run());
+
+    [Fact]
+    public void G07_TwoBodyDynamics()
+    {
+        var r = G07Shared.Value;
+
+        var sb = new System.Text.StringBuilder();
+        sb.AppendLine("G07_TwoBodyDynamics — Task 1: perihelion precession per orbit (r_s = 2GM/c^2 = 1, 10 orbits)");
+        sb.AppendLine("      a    e     p       model                 L          E          dphi/orbit   3pi rs/[a(1-e^2)]  ratio   vs exact GR   |dE|/E");
+        foreach (var x in r.Precession)
+            sb.AppendLine($"   {F(x.A, 1),5}  {F(x.Ecc, 1)}  {F(x.P, 6),6}  {x.Model,-19}  {F(x.SpecificL, 5),7}  {F(x.Energy, 8),9}  {F(x.PrecessionPerOrbit, 7),10}   {F(x.WeakEinstein, 7),12}        {F(x.RatioToWeak, 5)}   {E(x.RelativeToExactGr),9}   {E(x.EnergyDrift)}");
+        sb.AppendLine("Task 2: two-body orbits, d = 20 r_s, 10 orbits (G = 1, r_s = 1)");
+        sb.AppendLine("     case         mode           T_meas      T_Kepler    COM drift   E0            dE          dL          a0       a_end     da/a/orbit  Ft/Fr");
+        foreach (var x in r.TwoBody)
+            sb.AppendLine($"   {x.Case,-11}  {x.Mode,-13}  {F(x.PeriodMeasured, 4),9}  {F(x.PeriodKepler, 4),9}  {E(x.ComDrift),9}  {F(x.Energy0, 7),11}  {E(x.EnergyChange),9}  {E(x.AngularMomentumChange),9}  {F(x.SemiMajorStart, 5),7}  {F(x.SemiMajorEnd, 6),8}  {F(x.SemiMajorRelDriftPerOrbit, 6),9}  {F(x.TangentialOverRadial, 5)}");
+        _output.WriteLine(sb.ToString());
+
+        Gflux.Core.Experiments.G07PrecessionRow Pre(double a, double e, string model) =>
+            r.Precession.First(x => Math.Abs(x.A - a) < 1e-9 && Math.Abs(x.Ecc - e) < 1e-12 && x.Model == model);
+        Gflux.Core.Experiments.G07TwoBodyRow Two(string cs, string mode) =>
+            r.TwoBody.First(x => x.Case == cs && x.Mode == mode);
+
+        // ---- Task 1 ----
+        foreach (double e in new[] { 0.2, 0.5 })
+        {
+            foreach (double a in new[] { 20.0, 50.0, 100.0 })
+            {
+                var nw = Pre(a, e, "newtonian");
+                var fl = Pre(a, e, "acoustic_flow");
+                var gr = Pre(a, e, "schwarzschild_exact");
+                Assert.True(Math.Abs(nw.PrecessionPerOrbit) < 1e-4, $"newtonian precession {nw.PrecessionPerOrbit}");
+                Assert.True(fl.PrecessionPerOrbit > 0.0);
+                Assert.True(Math.Abs(fl.PrecessionPerOrbit - gr.PrecessionPerOrbit) / gr.PrecessionPerOrbit < 1e-3,
+                    $"flow vs exact GR at a={a}, e={e}: {fl.PrecessionPerOrbit} vs {gr.PrecessionPerOrbit}");
+                Assert.True(fl.EnergyDrift < 1e-7, $"energy drift {fl.EnergyDrift}");
+                Assert.True(fl.Perilhelia >= 11, $"perilhelia {fl.Perilhelia}");
+            }
+        }
+        // precession grows with 1/[a(1-e^2)]: ratio to the weak Einstein formula approaches 1 from above
+        Assert.InRange(Pre(100.0, 0.2, "acoustic_flow").RatioToWeak, 1.02, 1.03);
+        Assert.InRange(Pre(20.0, 0.2, "acoustic_flow").RatioToWeak, 1.13, 1.14);
+        Assert.InRange(Pre(20.0, 0.5, "acoustic_flow").RatioToWeak, 1.18, 1.19);
+        Assert.InRange(r.WeakFieldCheck, 1.02, 1.03);
+        // monotonic decrease with a and growth with e
+        Assert.True(Pre(20.0, 0.2, "acoustic_flow").PrecessionPerOrbit > Pre(50.0, 0.2, "acoustic_flow").PrecessionPerOrbit);
+        Assert.True(Pre(50.0, 0.2, "acoustic_flow").PrecessionPerOrbit > Pre(100.0, 0.2, "acoustic_flow").PrecessionPerOrbit);
+        Assert.True(Pre(20.0, 0.5, "acoustic_flow").PrecessionPerOrbit > Pre(20.0, 0.2, "acoustic_flow").PrecessionPerOrbit);
+
+        // ---- Task 2 ----
+        foreach (string cs in new[] { "equal", "asymmetric" })
+        {
+            var inst = Two(cs, "instantaneous");
+            Assert.True(Math.Abs(inst.PeriodMeasured - inst.PeriodKepler) / inst.PeriodKepler < 1e-5,
+                $"{cs}: Kepler III mismatch {inst.PeriodMeasured} vs {inst.PeriodKepler}");
+            Assert.True(inst.ComDrift < 1e-9, $"{cs}: COM drift {inst.ComDrift}");
+            Assert.True(Math.Abs(inst.EnergyChange) < 1e-9, $"{cs}: energy change {inst.EnergyChange}");
+            Assert.True(Math.Abs(inst.AngularMomentumChange) < 1e-8, $"{cs}: dL {inst.AngularMomentumChange}");
+            Assert.True(Math.Abs(inst.SemiMajorRelDriftPerOrbit) < 1e-7, $"{cs}: da/a {inst.SemiMajorRelDriftPerOrbit}");
+            Assert.True(Math.Abs(inst.TangentialOverRadial) < 1e-12);
+
+            var ret = Two(cs, "retarded");
+            Assert.True(ret.SemiMajorRelDriftPerOrbit > 0.05,
+                $"{cs}: retarded orbit should expand (da/a/orbit = {ret.SemiMajorRelDriftPerOrbit})");
+            Assert.True(ret.EnergyChange > 0.0, $"{cs}: retarded energy change {ret.EnergyChange}");
+            Assert.True(ret.AngularMomentumChange > 0.0, $"{cs}: retarded dL {ret.AngularMomentumChange}");
+            Assert.True(ret.TangentialOverRadial > 0.05 && ret.TangentialOverRadial < 0.4,
+                $"{cs}: Ft/Fr = {ret.TangentialOverRadial}");
+            Assert.True(ret.EnergyChange > 100.0 * Math.Abs(inst.EnergyChange),
+                $"{cs}: retarded energy drift {ret.EnergyChange} vs instantaneous {inst.EnergyChange}");
+        }
+    }
 }

@@ -397,6 +397,61 @@ at $r_s$; (v) the retrograde photon sphere is close but the prograde one is disp
 so at high spin ($\chi=0.9$: $r_{\rm ph+}=1.197$ vs $0.779$), because the acoustic horizon cannot move
 inward.
 
+### G07_TwoBodyDynamics
+
+**Task 1 — perihelion precession** (test particle, $GM=0.5$, $r_s=1$, 10 orbits). Turning points
+$r_p=a(1-e)$, $r_a=a(1+e)$ fix $L^2=[f(r_a)-f(r_p)]/[f(r_p)/r_p^2-f(r_a)/r_a^2]$, $E^2=f(r_p)(1+L^2/r_p^2)$.
+Three equations of motion: Newtonian; **acoustic_flow** geodesic of the G04 flow metric with
+$f=1-W(r)$ from the G03 integration (no `Schwarzschild.cs`), $p_r'=-\tfrac12\,d[f(1+L^2/r^2)]/dr$;
+**schwarzschild_exact** with the closed-form $f=1-1/r$ (same integrator). Perihelia from $p_r=0$ crossings.
+
+| $a$ | $e$ | model | $\Delta\phi$/orbit | $3\pi r_s/[a(1-e^2)]$ | ratio | vs exact GR | $\|dE\|/E$ |
+|---|---|---|---|---|---|---|---|
+| 20 | 0.2 | newtonian | $10^{-7}$ | 0.490874 | 0.00 | — | $6.7\times10^{-11}$ |
+| 20 | 0.2 | acoustic_flow | 0.5572561 | 0.490874 | 1.13523 | $-3.56\times10^{-5}$ | $9.5\times10^{-11}$ |
+| 20 | 0.2 | schwarzschild_exact | 0.5572759 | 0.490874 | 1.13527 | 0 | $1.4\times10^{-12}$ |
+| 50 | 0.2 | acoustic_flow | 0.2060760 | 0.196350 | 1.04954 | $-4.17\times10^{-5}$ | $6.1\times10^{-11}$ |
+| 50 | 0.2 | schwarzschild_exact | 0.2060846 | 0.196350 | 1.04958 | 0 | $4.1\times10^{-13}$ |
+| 100 | 0.2 | acoustic_flow | 0.1005375 | 0.098175 | 1.02407 | $-5.29\times10^{-5}$ | $5.4\times10^{-12}$ |
+| 100 | 0.2 | schwarzschild_exact | 0.1005428 | 0.098175 | 1.02412 | 0 | $9.7\times10^{-14}$ |
+| 20 | 0.5 | acoustic_flow | 0.7438913 | 0.628319 | 1.18394 | $-3.62\times10^{-5}$ | $1.1\times10^{-10}$ |
+| 20 | 0.5 | schwarzschild_exact | 0.7439182 | 0.628319 | 1.18398 | 0 | $1.7\times10^{-11}$ |
+| 50 | 0.5 | acoustic_flow | 0.2677357 | 0.251327 | 1.06529 | $-3.92\times10^{-5}$ | $4.5\times10^{-10}$ |
+| 50 | 0.5 | schwarzschild_exact | 0.2677461 | 0.251327 | 1.06533 | 0 | $3.2\times10^{-12}$ |
+| 100 | 0.5 | acoustic_flow | 0.1296155 | 0.125664 | 1.03145 | $-4.91\times10^{-5}$ | $3.4\times10^{-11}$ |
+| 100 | 0.5 | schwarzschild_exact | 0.1296218 | 0.125664 | 1.03150 | 0 | $7.1\times10^{-13}$ |
+
+* Newtonian: closed ellipse ($|\Delta\phi|\lesssim10^{-7}$ per orbit).
+* The flow-metric geodesic reproduces the exact Schwarzschild precession to $3.6$–$5.3\times10^{-5}$ (the
+  residual is the G03 flow vs $1/r$ difference): the Einstein precession is **emergent** from the flow.
+* The first-order formula $3\pi r_s/[a(1-e^2)]$ is exceeded by the exact second-order correction
+  ($O(r_s/p)$): ratio 1.135 at $a=20,e=0.2$ ($p=19.2$) down to 1.024 at $a=100$ ($p=96$) — the
+  $1/[a(1-e^2)]$ scaling holds in the weak-field limit, the deviation is the expected $r_s/p$ term.
+* $E$ conserved to $\le 2\times10^{-9}$, $L$ exact by construction.
+
+**Task 2 — two-body orbits** ($d=20\,r_s$, 10 orbits, $G=1$; superposition potential of G02 = Newtonian
+pair force):
+
+| case | mode | $T$ measured | $T$ Kepler | COM drift | $\Delta E$ | $\Delta L$ | $a_0\to a_{\rm end}$ | $da/a$/orbit | $F_t/F_r$ |
+|---|---|---|---|---|---|---|---|---|---|
+| equal | instantaneous | 794.7671 | 794.7671 | 0 | $-2.7\times10^{-14}$ | $-3.4\times10^{-12}$ | 20 → 20.000000 | $-0.0$ | 0 |
+| equal | retarded | 1817.72 | 794.7671 | 0 | $+1.223\times10^{-3}$ | $+0.4341$ | 20 → 92.097 | $+0.360$ | $+0.0653$ |
+| asymmetric | instantaneous | 794.7671 | 794.7671 | $2.3\times10^{-13}$ | $-9.6\times10^{-15}$ | $-1.2\times10^{-12}$ | 20 → 20.000000 | $-0.0$ | 0 |
+| asymmetric | retarded | 1040.57 | 794.7671 | **6.268** | $+3.654\times10^{-4}$ | $+0.1000$ | 20 → 56.993 | $+0.185$ | $+0.1310$ |
+
+* Instantaneous superposition: Kepler III holds to $<10^{-6}$, COM drift $\le2.3\times10^{-13}$, $E$
+  conserved to $3\times10^{-14}$, $L$ to $3\times10^{-12}$, no semi-major-axis drift.
+* Naive retarded force ($c_{\rm flux}=c$, no aberration cancellation): strong **outspiral** —
+  $a:20\to92$ over 10 orbits ($+36\%$/orbit, equal masses) and $20\to57$ ($+18\%$/orbit, asymmetric);
+  energy and angular momentum **increase** ($F_t/F_r=+0.065$/$+0.131$, tangential force along the
+  motion); for unequal masses the COM **drifts** by 6.27 because the retarded pair force violates
+  momentum conservation.
+* Why it fails: the retarded position lags in azimuth by $\omega\Delta=\omega d/c\approx0.158=v_{\rm rel}/c$;
+  the force toward the lagging position acquires $F_t\approx(v/c)F_r$, doing positive work and positive
+  torque. Scaled to a planet ($v/c\sim10^{-4}$) the fractional drift per orbit is $\sim2\pi v/c\sim10^{-3}$,
+  against the observed $\sim10^{-10}$ stability — a naive retarded 1/0 flux violates solar-system
+  stability unless the velocity/aberration cancellation (as in GR's 1PN/quadrupole sector) is supplied.
+
 ### Carried over from the EmergentGravity prototype (commits bba3a1a1, 65392e4f)
 
 | finding | measurement |
@@ -420,7 +475,7 @@ inward.
    $r_{\rm ph}$, $b_c$ and the deflection.
 2. **The Poisson source charge $Q=4\pi GM$ is put in by hand** as a point charge on one cell. The
    mass→flux coupling is not derived, and the linear equation itself is postulated, not obtained from
-   a discrete action. → G07.
+   a discrete action. → G08.
 3. **Self-gravity of the field energy needs a new length scale $r_0$ and a coupling $\lambda$
    (G02, G04).** For a point source no continuum limit exists (amplification $\propto\lambda/h$,
    no fixed point for $\lambda/h\gtrsim3$). With a regularized uniform sphere of radius $r_0$ the
@@ -438,14 +493,14 @@ inward.
    is no longer simply postulated. But the acoustic construction still assumes a constant local signal
    speed $c$, an irrotational radial flow $\mathbf v=-v(r)\hat r$, and that the same flowing medium is
    the one in which the waves propagate. An optical metric built directly from the graph conductances
-   (no medium interpretation) → G08.
+   (no medium interpretation) → G09.
 6. **Multi-body non-linearity is still model-level.** G02 shows the discrete Poisson equation is
    exactly linear (superposition residual $2.7\times10^{-14}$); the only nonlinear term tested (the
    field energy) leaves the $1/r$ law intact while rescaling the mass, and requires the
    regularisation $r_0$ of item 3.
 7. **Rotation is phenomenological (G06).** The tangential flow is put in by hand (irrotational vortex
    v_phi = L/r or the Kerr-matched v_phi = r omega_Kerr); it is not derived from the graph conductances.
-   A discrete twist current from the graph primitives is open. → G11.
+   A discrete twist current from the graph primitives is open. → G12.
 8. **No discrete action / actualization rule** connecting the graph to AT's Difference–Actualization–
    Spectrum primitives; the "update step" of the discrete dynamics is not derived either.
 9. **One-way light-speed asymmetry is coordinate-level.** In the GP river — and in the acoustic
@@ -468,3 +523,13 @@ inward.
     $r_+$ shrinks), the equatorial ergosphere lies outside $r_s$ and grows with spin (Kerr: at $r_s$), and
     the prograde photon sphere is displaced outward (up to $+54\%$ in $r_{\rm ph+}$ at $\chi=0.9$). The
     rotation sector is therefore phenomenological, not derived from the graph primitives.
+12. **The two-body sector is Newtonian and a naive retarded flux is unstable (G07).** The flow-metric
+    test-particle precession equals exact Schwarzschild to $<5.3\times10^{-5}$ and the $1/[a(1-e^2)]$
+    scaling holds asymptotically, but the two-body force is the *instantaneous linear superposition*
+    (Newtonian): Kepler III, COM and $E$, $L$ conservation hold, yet there is no 1PN/self-gravity
+    dynamics (G02/G04 showed the field-energy term needs a new scale $r_0$). Replacing the instantaneous
+    position by the retarded one ($c_{\rm flux}=c$, no aberration cancellation) produces an outspiral
+    ($a:20\to92\,r_s$ in 10 orbits), energy/angular-momentum growth and — for unequal masses — a COM
+    drift (6.27), i.e. it violates momentum conservation and solar-system stability. A viable
+    emergent gravity needs the velocity-dependent momentum coupling that cancels the $O(v/c)$ tangential
+    force; none of the surviving AT/Gflux primitives supplies it.

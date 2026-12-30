@@ -328,6 +328,33 @@ foreach (var x in g06.Photons)
     Console.WriteLine($"   photons {x.Profile,-12} chi = {F(x.Chi, 2)}: b_c+ = {F(x.BcPrograde, 5)} (Kerr {F(x.KerrBcPrograde, 5)}), r_ph+ = {F(x.RphPrograde, 5)} (Kerr {F(x.KerrRphPrograde, 5)}), b_c- = {F(x.BcRetrograde, 6)} (Kerr {F(x.KerrBcRetrograde, 6)}), r_ph- = {F(x.RphRetrograde, 5)} (Kerr {F(x.KerrRphRetrograde, 5)})");
 Console.WriteLine($"   vorticity: max |omega_z| vortex = {E(g06.VortexVorticityMax)}, Kerr-matched omega_z(r=2) = {E(g06.KerrProfileVorticityAt2)}; Omega_vortex/omega_Kerr at r=10/20: {F(g06.OmegaRatioAt10, 4)} / {F(g06.OmegaRatioAt20, 4)}; static b_c = {F(g06.StaticBcPrograde, 6)}, r_ph = {F(g06.StaticRphPrograde, 6)}");
 
+// =====================================================================================================
+// 12. G07: two-body dynamics (perihelion precession, Kepler orbits, naive retardation)
+// =====================================================================================================
+var g07 = Gflux.Core.Experiments.G07_TwoBodyDynamics.Run();
+
+WriteCsv("g07_perihelion.csv",
+    "a_over_rs,eccentricity,p_over_rs,model,specific_L,energy,precession_per_orbit,weak_einstein,ratio_to_weak,rel_to_exact_gr,energy_drift,perilhelia",
+    g07.Precession.Select(x =>
+        $"{F(x.A, 1)},{F(x.Ecc, 1)},{F(x.P, 4)},{x.Model},{F(x.SpecificL, 8)},{F(x.Energy, 10)},{F(x.PrecessionPerOrbit, 9)},{F(x.WeakEinstein, 9)},{F(x.RatioToWeak, 7)},{E(x.RelativeToExactGr, 3)},{E(x.EnergyDrift, 3)},{x.Perilhelia}"));
+
+WriteCsv("g07_two_body.csv",
+    "case,m1,m2,separation,period_measured,period_kepler,com_drift,energy0,energy_change,angular_momentum_change,semimajor_start,semimajor_end,semimajor_rel_drift_per_orbit,orbits,steps",
+    g07.TwoBody.Where(x => x.Mode == "instantaneous").Select(x =>
+        $"{x.Case},{F(x.M1, 3)},{F(x.M2, 3)},{F(x.Separation, 3)},{F(x.PeriodMeasured, 6)},{F(x.PeriodKepler, 6)},{E(x.ComDrift, 3)},{F(x.Energy0, 10)},{E(x.EnergyChange, 3)},{E(x.AngularMomentumChange, 3)},{F(x.SemiMajorStart, 6)},{F(x.SemiMajorEnd, 6)},{E(x.SemiMajorRelDriftPerOrbit, 3)},{x.Orbits},{x.Steps}"));
+
+WriteCsv("g07_retardation.csv",
+    "case,m1,m2,separation,period_measured,period_kepler,tangential_over_radial,energy_change,angular_momentum_change,semimajor_start,semimajor_end,semimajor_rel_drift_per_orbit,orbits,steps",
+    g07.TwoBody.Where(x => x.Mode == "retarded").Select(x =>
+        $"{x.Case},{F(x.M1, 3)},{F(x.M2, 3)},{F(x.Separation, 3)},{F(x.PeriodMeasured, 6)},{F(x.PeriodKepler, 6)},{F(x.TangentialOverRadial, 6)},{E(x.EnergyChange, 3)},{E(x.AngularMomentumChange, 3)},{F(x.SemiMajorStart, 6)},{F(x.SemiMajorEnd, 6)},{F(x.SemiMajorRelDriftPerOrbit, 6)},{x.Orbits},{x.Steps}"));
+
+Console.WriteLine();
+Console.WriteLine("G07_TwoBodyDynamics — perihelion precession (10 orbits, r_s = 2GM/c^2 = 1)");
+foreach (var x in g07.Precession)
+    Console.WriteLine($"   a = {F(x.A, 1),5} e = {F(x.Ecc, 1)} {x.Model,-19}: dphi/orbit = {F(x.PrecessionPerOrbit, 7)}   weak 3pi/[a(1-e^2)] = {F(x.WeakEinstein, 7)}   ratio {F(x.RatioToWeak, 5)}   vs exact GR {E(x.RelativeToExactGr)}   |dE|/E = {E(x.EnergyDrift)}");
+foreach (var x in g07.TwoBody)
+    Console.WriteLine($"   two-body {x.Case,-10} {x.Mode,-13}: T = {F(x.PeriodMeasured, 4)} (Kepler {F(x.PeriodKepler, 4)}), COM drift {E(x.ComDrift)}, dE = {E(x.EnergyChange)}, dL = {E(x.AngularMomentumChange)}, a {F(x.SemiMajorStart, 5)} -> {F(x.SemiMajorEnd, 6)} (da/a/orbit {F(x.SemiMajorRelDriftPerOrbit, 6)}), Ft/Fr = {F(x.TangentialOverRadial, 5)}");
+
 Console.WriteLine();
 Console.WriteLine("CSV files written to " + diag);
 Console.WriteLine("Done.");
