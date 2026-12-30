@@ -568,4 +568,135 @@ public sealed class BenchmarkTests
         // 6. numerical stability: closed cavity conserves the discrete energy
         Assert.True(r.StabilityDrift < 1e-6, $"closed-cavity energy drift {r.StabilityDrift}");
     }
+
+    // =====================================================================================================
+    // 12. G06_SpinAndVortexFlow  (rotating acoustic draining-bathtub flow vs Kerr)
+    // =====================================================================================================
+    private static readonly Lazy<Gflux.Core.Experiments.G06Result> G06Shared =
+        new(() => Gflux.Core.Experiments.G06_SpinAndVortexFlow.Run());
+
+    [Fact]
+    public void G06_SpinAndVortexFlow()
+    {
+        var r = G06Shared.Value;
+
+        var sb = new System.Text.StringBuilder();
+        sb.AppendLine("G06_SpinAndVortexFlow  (equatorial flow v = -v_r r-hat + v_phi phi-hat, r_s = 2M = 1, M = 0.5; c = 1)");
+        sb.AppendLine("   profile / frame dragging (chi = 0.5):");
+        sb.AppendLine("     profile        r      v_r      v_phi     Omega_flow   omega_Kerr   Omega/omega_K   vorticity    dtau/dt");
+        foreach (var x in r.Profiles.Where(x => Math.Abs(x.Chi - 0.5) < 1e-12))
+            sb.AppendLine($"     {x.Profile,-12} {F(x.R, 4),5}  {F(x.Vr, 6)}  {F(x.Vphi, 7)}  {F(x.OmegaFlow, 8)}  {F(x.OmegaKerr, 8)}  {F(x.RatioOmega, 9),9}   {E(x.Vorticity, 3),10}  {F(x.DtauDt, 6)}");
+        sb.AppendLine("   horizon (v_r = c) and ergosphere (|v| = c) vs Kerr:");
+        sb.AppendLine("     profile      chi    r_h        r_erg      Kerr r_+    Kerr r_erg(eq)");
+        foreach (var x in r.Ergosphere)
+            sb.AppendLine($"     {x.Profile,-12} {F(x.Chi, 2),4}   {F(x.HorizonRadius, 6)}   {F(x.ErgosphereRadius, 6)}   {F(x.KerrHorizon, 6)}    {F(x.KerrErgosphereEquatorial, 6)}");
+        sb.AppendLine("   Sagnac loop  Delta t = t_retro - t_pro  (Kerr exact 8 pi M a / [r (1 - 2M/r)]):");
+        sb.AppendLine("     profile      chi    r/r_s   t_pro     t_retro    Delta t    Kerr      rel.err");
+        foreach (var x in r.Sagnac)
+            sb.AppendLine($"     {x.Profile,-12} {F(x.Chi, 2),4}   {F(x.R, 4),5}   {F(x.TPrograde, 6)}   {F(x.TRetrograde, 7)}   {F(x.DeltaT, 8)}  {F(x.DeltaTKerr, 8)}  {E(x.RelErr, 3)}");
+        sb.AppendLine("   prograde / retrograde photon spheres and critical impact parameters (r_s units; Kerr = 0.5 x M units):");
+        sb.AppendLine("     profile      chi    b_c+      r_ph+     b_c-      r_ph-     Kerr b_c+  Kerr r_ph+  Kerr b_c-  Kerr r_ph-");
+        foreach (var x in r.Photons)
+            sb.AppendLine($"     {x.Profile,-12} {F(x.Chi, 2),4}   {F(x.BcPrograde, 6)}   {F(x.RphPrograde, 6)}   {F(x.BcRetrograde, 7)}   {F(x.RphRetrograde, 6)}   {F(x.KerrBcPrograde, 6)}    {F(x.KerrRphPrograde, 6)}    {F(x.KerrBcRetrograde, 7)}   {F(x.KerrRphRetrograde, 6)}");
+        sb.AppendLine($"   static check (v_phi = 0): b_c = {F(r.StaticBcPrograde, 6)} (exact 2.598076), r_ph = {F(r.StaticRphPrograde, 6)} (exact 1.5)");
+        sb.AppendLine($"   vorticity: max |omega_z| of the vortex profile = {E(r.VortexVorticityMax)}; Kerr-matched omega_z(r=2) = {E(r.KerrProfileVorticityAt2)}");
+        sb.AppendLine($"   Omega_vortex / omega_Kerr at r = 10 / 20 r_s (chi = 0.5): {F(r.OmegaRatioAt10, 4)} / {F(r.OmegaRatioAt20, 4)}");
+        _output.WriteLine(sb.ToString());
+
+        Gflux.Core.Experiments.G06ProfileRow Prof(string name, double chi, double rr) =>
+            r.Profiles.First(x => x.Profile == name && Math.Abs(x.Chi - chi) < 1e-12 && Math.Abs(x.R - rr) < 1e-9);
+        Gflux.Core.Experiments.G06ErgosphereRow Erg(string name, double chi) =>
+            r.Ergosphere.First(x => x.Profile == name && Math.Abs(x.Chi - chi) < 1e-12);
+        Gflux.Core.Experiments.G06SagnacRow Sag(string name, double chi, double rr) =>
+            r.Sagnac.First(x => x.Profile == name && Math.Abs(x.Chi - chi) < 1e-12 && Math.Abs(x.R - rr) < 1e-9);
+        Gflux.Core.Experiments.G06PhotonRow Pho(string name, double chi) =>
+            r.Photons.First(x => x.Profile == name && Math.Abs(x.Chi - chi) < 1e-12);
+
+        // 1. static check (chi = 0 reproduces the known Schwarzschild / G01 values)
+        Assert.True(Math.Abs(r.StaticBcPrograde - 2.598076) < 1e-3, $"static b_c {r.StaticBcPrograde}");
+        Assert.True(Math.Abs(r.StaticRphPrograde - 1.5) < 0.02, $"static r_ph {r.StaticRphPrograde}");
+
+        // 2. Kerr-matched profile reproduces omega_Kerr by construction; the vortex does not
+        foreach (double rr in new[] { 2.0, 5.0, 10.0, 20.0 })
+        {
+            var k = Prof("kerr_matched", 0.5, rr);
+            Assert.True(Math.Abs(k.RatioOmega - 1.0) < 1e-12, $"kerr-matched Omega/omega_Kerr at r={rr}: {k.RatioOmega}");
+        }
+        // vortex: Omega ~ 1/r^2 vs omega_Kerr ~ 1/r^3 -> the ratio grows proportional to r
+        Assert.InRange(r.OmegaRatioAt10, 9.0, 11.0);
+        Assert.True(Math.Abs(r.OmegaRatioAt10 / r.OmegaRatioAt20 - 0.5) < 0.02,
+            $"vortex ratio scaling: {r.OmegaRatioAt10} / {r.OmegaRatioAt20}");
+
+        // 3. vorticity: the 1/r vortex is irrotational; the Kerr-matched flow necessarily has vorticity
+        Assert.True(r.VortexVorticityMax < 1e-12, $"vortex vorticity {r.VortexVorticityMax}");
+        Assert.True(Math.Abs(r.KerrProfileVorticityAt2) > 1e-3, $"Kerr-matched vorticity {r.KerrProfileVorticityAt2}");
+
+        // 4. horizon (v_r = c) is spin-independent at r_s; the acoustic ergosphere lies outside it
+        foreach (double chi in new[] { 0.0, 0.25, 0.5, 0.9 })
+        {
+            foreach (double rr in new[] { 1.01, 1.5, 2.0, 5.0, 10.0 })
+            {
+                var p = Prof("vortex", chi, rr);
+                Assert.True(Math.Abs(p.Vr - Math.Sqrt(1.0 / rr)) < 1e-12);
+            }
+            var ev = Erg("vortex", chi); var ek = Erg("kerr_matched", chi);
+            Assert.True(Math.Abs(ev.HorizonRadius - 1.0) < 1e-6, $"horizon {ev.HorizonRadius}");
+            Assert.True(Math.Abs(ek.HorizonRadius - 1.0) < 1e-6);
+            if (chi == 0.0)
+            {
+                Assert.True(Math.Abs(ev.ErgosphereRadius - 1.0) < 1e-6);
+                Assert.True(Math.Abs(ek.ErgosphereRadius - 1.0) < 1e-6);
+            }
+            else
+            {
+                Assert.True(ev.ErgosphereRadius > 1.001, $"chi={chi}: vortex ergosphere {ev.ErgosphereRadius}");
+                Assert.True(ek.ErgosphereRadius > 1.001, $"chi={chi}: kerr-matched ergosphere {ek.ErgosphereRadius}");
+                Assert.True(ev.KerrHorizon < ev.HorizonRadius, $"chi={chi}: Kerr horizon {ev.KerrHorizon} vs acoustic {ev.HorizonRadius}");
+                Assert.True(ev.KerrErgosphereEquatorial < ev.ErgosphereRadius - 1e-3,
+                    $"chi={chi}: Kerr equatorial ergosphere {ev.KerrErgosphereEquatorial} vs acoustic {ev.ErgosphereRadius}");
+            }
+        }
+
+        // 5. Sagnac: chi = 0 -> zero; Kerr-matched matches Kerr to < 1 %; the vortex is off by ~ r/(2M)
+        Assert.True(Math.Abs(Sag("vortex", 0.0, 10.0).DeltaT) < 1e-12);
+        Assert.True(Math.Abs(Sag("kerr_matched", 0.0, 10.0).DeltaT) < 1e-12);
+        var sk10 = Sag("kerr_matched", 0.5, 10.0);
+        var sk5 = Sag("kerr_matched", 0.5, 5.0);
+        Assert.True(Math.Abs(sk10.RelErr) < 0.01, $"kerr-matched Sagnac r=10: {sk10.RelErr}");
+        Assert.True(Math.Abs(sk5.RelErr) < 0.01, $"kerr-matched Sagnac r=5: {sk5.RelErr}");
+        var sv10 = Sag("vortex", 0.5, 10.0);
+        var sv5 = Sag("vortex", 0.5, 5.0);
+        Assert.True(sv10.RelErr > 5.0, $"vortex Sagnac r=10 rel err {sv10.RelErr}");
+        Assert.True(sv5.RelErr > 3.0, $"vortex Sagnac r=5 rel err {sv5.RelErr}");
+        // the vortex overestimate scales with r: Delta t_vortex / Delta t_Kerr ~ r / (2M) = r / r_s
+        double ratio10 = sv10.DeltaT / sv10.DeltaTKerr;
+        double ratio5 = sv5.DeltaT / sv5.DeltaTKerr;
+        Assert.InRange(ratio10, 9.0, 11.0);
+        Assert.InRange(ratio5, 4.5, 5.5);
+        Assert.True(Math.Abs(ratio10 / ratio5 - 2.0) < 0.05,
+            $"vortex Sagnac scaling: {ratio10} vs {ratio5}");
+
+        // 6. photon spheres / critical impact parameters (chi = 0.5)
+        var pv = Pho("vortex", 0.5); var pk = Pho("kerr_matched", 0.5);
+        Assert.True(Math.Abs(pk.BcPrograde - pk.KerrBcPrograde) / pk.KerrBcPrograde < 0.05,
+            $"kerr-matched b_c+ {pk.BcPrograde} vs Kerr {pk.KerrBcPrograde}");
+        Assert.True(Math.Abs(pk.BcRetrograde - pk.KerrBcRetrograde) / Math.Abs(pk.KerrBcRetrograde) < 0.03,
+            $"kerr-matched b_c- {pk.BcRetrograde} vs Kerr {pk.KerrBcRetrograde}");
+        Assert.True(Math.Abs(pk.RphPrograde - pk.KerrRphPrograde) / pk.KerrRphPrograde < 0.10,
+            $"kerr-matched r_ph+ {pk.RphPrograde} vs Kerr {pk.KerrRphPrograde}");
+        Assert.True(Math.Abs(pk.RphRetrograde - pk.KerrRphRetrograde) / pk.KerrRphRetrograde < 0.03,
+            $"kerr-matched r_ph- {pk.RphRetrograde} vs Kerr {pk.KerrRphRetrograde}");
+        Assert.True(Math.Abs(pv.BcPrograde - pv.KerrBcPrograde) / pv.KerrBcPrograde < 0.10,
+            $"vortex b_c+ {pv.BcPrograde} vs Kerr {pv.KerrBcPrograde}");
+        Assert.True(Math.Abs(pv.BcRetrograde - pv.KerrBcRetrograde) / Math.Abs(pv.KerrBcRetrograde) < 0.15,
+            $"vortex b_c- {pv.BcRetrograde} vs Kerr {pv.KerrBcRetrograde}");
+        // rotating: the prograde critical b is always smaller than the retrograde one
+        Assert.True(pk.BcPrograde < -pk.BcRetrograde);
+        Assert.True(pv.BcPrograde < -pv.BcRetrograde);
+
+        // 7. chi = 0: prograde = retrograde = static values (b_c- is stored signed negative)
+        var z = Pho("vortex", 0.0);
+        Assert.True(Math.Abs(z.BcPrograde + z.BcRetrograde) < 1e-6);
+        Assert.True(Math.Abs(z.BcPrograde - 2.598076) < 1e-3);
+    }
 }

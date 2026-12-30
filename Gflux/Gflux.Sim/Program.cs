@@ -296,6 +296,38 @@ foreach (var h in g05.Horizonless)
     Console.WriteLine($"   horizonless r0 = 2 r_s, l={h.Ell}: GR peak {F(h.GrMainTime, 2)} / {F(h.GrMainAmp, 4)}; core peak {F(h.CoreMainTime, 2)} / {F(h.CoreMainAmp, 4)} (ratio {F(h.AmplitudeRatio, 4)}); tail@120 core {F(h.CoreTailAt120, 5)} vs GR {F(h.GrTailAt120, 5)}");
 Console.WriteLine($"   tortoise difference {F(g05.TortoiseDiffMeasured, 3)} vs analytic {F(g05.TortoiseDiffAnalytic, 3)}; log-divergence slope {F(g05.LogSlopeMeasured, 4)} (analytic -2); closed-cavity energy drift {E(g05.StabilityDrift)}");
 
+// =====================================================================================================
+// 11. G06: spin and vortex flow (rotating acoustic draining bathtub vs Kerr)
+// =====================================================================================================
+var g06 = Gflux.Core.Experiments.G06_SpinAndVortexFlow.Run();
+
+WriteCsv("g06_vortex_profiles.csv",
+    "profile,chi,r_over_rs,v_r,v_phi,omega_flow,omega_kerr,ratio_omega,vorticity,dtau_dt",
+    g06.Profiles.Select(x =>
+        $"{x.Profile},{F(x.Chi, 2)},{F(x.R, 4)},{F(x.Vr, 8)},{F(x.Vphi, 8)},{F(x.OmegaFlow, 8)},{F(x.OmegaKerr, 8)},{F(x.RatioOmega, 8)},{E(x.Vorticity, 4)},{F(x.DtauDt, 8)}"));
+
+WriteCsv("g06_ergosphere_sagnac.csv",
+    "kind,profile,chi,r_over_rs,horizon,ergosphere,kerr_horizon,kerr_ergosphere_eq,t_pro,t_retro,delta_t,delta_t_kerr,sagnac_rel_err",
+    g06.Ergosphere.Select(x =>
+            $"ergosphere,{x.Profile},{F(x.Chi, 2)},,,{F(x.HorizonRadius, 6)},{F(x.ErgosphereRadius, 6)},{F(x.KerrHorizon, 6)},{F(x.KerrErgosphereEquatorial, 4)},,,,,")
+        .Concat(g06.Sagnac.Select(x =>
+            $"sagnac,{x.Profile},{F(x.Chi, 2)},{F(x.R, 4)},,,,,,{F(x.TPrograde, 8)},{F(x.TRetrograde, 8)},{F(x.DeltaT, 8)},{F(x.DeltaTKerr, 8)},{E(x.RelErr, 3)}")));
+
+WriteCsv("g06_kerr_orbits.csv",
+    "profile,chi,b_c_prograde,r_ph_prograde,b_c_retrograde,r_ph_retrograde,kerr_b_c_prograde,kerr_r_ph_prograde,kerr_b_c_retrograde,kerr_r_ph_retrograde,rel_bc_pro,rel_rph_pro,rel_bc_retro,rel_rph_retro",
+    g06.Photons.Select(x =>
+        $"{x.Profile},{F(x.Chi, 2)},{F(x.BcPrograde, 6)},{F(x.RphPrograde, 6)},{F(x.BcRetrograde, 6)},{F(x.RphRetrograde, 6)},{F(x.KerrBcPrograde, 6)},{F(x.KerrRphPrograde, 6)},{F(x.KerrBcRetrograde, 6)},{F(x.KerrRphRetrograde, 6)},{E(Math.Abs(x.BcPrograde - x.KerrBcPrograde) / Math.Abs(x.KerrBcPrograde), 3)},{E(Math.Abs(x.RphPrograde - x.KerrRphPrograde) / x.KerrRphPrograde, 3)},{E(Math.Abs(x.BcRetrograde - x.KerrBcRetrograde) / Math.Abs(x.KerrBcRetrograde), 3)},{E(Math.Abs(x.RphRetrograde - x.KerrRphRetrograde) / x.KerrRphRetrograde, 3)}"));
+
+Console.WriteLine();
+Console.WriteLine("G06_SpinAndVortexFlow (equatorial acoustic flow v = -v_r r-hat + v_phi phi-hat, r_s = 2M = 1, M = 0.5, c = 1)");
+foreach (var x in g06.Ergosphere)
+    Console.WriteLine($"   {x.Profile,-12} chi = {F(x.Chi, 2)}: horizon r_h = {F(x.HorizonRadius, 6)} (Kerr r_+ = {F(x.KerrHorizon, 6)}); ergosphere r_erg = {F(x.ErgosphereRadius, 6)} (Kerr equatorial {F(x.KerrErgosphereEquatorial, 4)})");
+foreach (var x in g06.Sagnac)
+    Console.WriteLine($"   Sagnac {x.Profile,-12} chi = {F(x.Chi, 2)} r = {F(x.R, 4)} r_s: t_pro = {F(x.TPrograde, 6)}, t_retro = {F(x.TRetrograde, 6)}, Delta t = {F(x.DeltaT, 8)} vs Kerr {F(x.DeltaTKerr, 8)} (rel {E(x.RelErr)})");
+foreach (var x in g06.Photons)
+    Console.WriteLine($"   photons {x.Profile,-12} chi = {F(x.Chi, 2)}: b_c+ = {F(x.BcPrograde, 5)} (Kerr {F(x.KerrBcPrograde, 5)}), r_ph+ = {F(x.RphPrograde, 5)} (Kerr {F(x.KerrRphPrograde, 5)}), b_c- = {F(x.BcRetrograde, 6)} (Kerr {F(x.KerrBcRetrograde, 6)}), r_ph- = {F(x.RphRetrograde, 5)} (Kerr {F(x.KerrRphRetrograde, 5)})");
+Console.WriteLine($"   vorticity: max |omega_z| vortex = {E(g06.VortexVorticityMax)}, Kerr-matched omega_z(r=2) = {E(g06.KerrProfileVorticityAt2)}; Omega_vortex/omega_Kerr at r=10/20: {F(g06.OmegaRatioAt10, 4)} / {F(g06.OmegaRatioAt20, 4)}; static b_c = {F(g06.StaticBcPrograde, 6)}, r_ph = {F(g06.StaticRphPrograde, 6)}");
+
 Console.WriteLine();
 Console.WriteLine("CSV files written to " + diag);
 Console.WriteLine("Done.");

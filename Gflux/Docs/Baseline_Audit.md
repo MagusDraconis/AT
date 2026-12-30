@@ -314,6 +314,89 @@ require an extra reflecting surface (the mirror model above).
 The wave passes into the regular core and re-emerges as a **prompt reflected pulse** (no absorption:
 1.58× the GR ringdown for $\ell=2$, 3.77× for $\ell=0$), with no delayed echo train (tail matches GR).
 
+### G06_SpinAndVortexFlow
+
+**Setup.** Equatorial acoustic flow $\mathbf v=-v_r\hat r+v_\varphi\hat\varphi$ with $v_r^2=1/r$
+($r_s=2M=1$, $M=0.5$, $c=1$; the G03/G04 radial flow) and two tangential profiles:
+* **vortex** (irrotational): $v_\varphi=L/r$ with the circulation $L=a=\chi M$ ($\Gamma=2\pi L$);
+* **kerr_matched**: $v_\varphi(r)=r\,\omega_{\rm Kerr}(r)=2Mar/(r^3+a^2r+2Ma^2)$, so that the fluid
+  angular velocity equals Kerr's shift $\omega_{\rm Kerr}=2Ma/[r^3+a^2(r+2M)]$.
+
+Acoustic metric: $ds^2=-(1-v^2)dt^2+2v_r\,dr\,dt-2v_\varphi r\,d\varphi\,dt+dr^2+r^2d\varphi^2$. Its null
+cone is the update rule $\dot{\mathbf x}=\mathbf v+c\hat n$ (prograde $\dot\varphi=(v_\varphi+\sqrt{1-v_r^2})/r$,
+retrograde $(v_\varphi-\sqrt{1-v_r^2})/r$). ZAMO angular velocity $\Omega=-g_{t\varphi}/g_{\varphi\varphi}=v_\varphi/r$.
+Rays are the null geodesics integrated as a Hamiltonian system in $(r,\varphi,t,P)$ with conserved $E$,
+$p_\varphi=L$ (adaptive RK4); `Kerr.cs` is used only for the benchmark values.
+
+**Frame dragging and vorticity ($\chi=0.5$):**
+
+| $r/r_s$ | vortex $\Omega/\omega_{\rm Kerr}$ | kerr $\Omega/\omega_{\rm Kerr}$ | vortex $\omega_z$ | kerr $\omega_z$ |
+|---|---|---|---|---|
+| 1.01 | 1.133 | 1.000000000 | 0 | $-1.58\times10^{-1}$ |
+| 1.5 | 1.569 | 1.0 | 0 | $-6.33\times10^{-2}$ |
+| 2 | 2.047 | 1.0 | 0 | $-2.89\times10^{-2}$ |
+| 5 | 5.015 | 1.0 | 0 | $-1.98\times10^{-3}$ |
+| 10 | 10.007 | 1.0 | 0 | $-2.50\times10^{-4}$ |
+| 20 | 20.003 | 1.0 | 0 | $-3.12\times10^{-5}$ |
+
+The irrotational vortex gives $\Omega=L/r^2$ vs $\omega_{\rm Kerr}\sim2Ma/r^3$: the ratio grows as
+$r/(2M)=r/r_s$ (10.007 at $r=10$, 20.003 at $r=20$). The Kerr-matched flow has $\Omega\equiv\omega_{\rm Kerr}$
+by construction but $\omega_z=(1/r)\,d(rv_\varphi)/dr\propto-2Ma/r^3\ne0$: **an irrotational vortex cannot
+reproduce Kerr's frame dragging**.
+
+**Horizon ($|v_r|=c$) and ergosphere ($|\mathbf v|=c$):**
+
+| $\chi$ | $r_h$ acoustic (both) | Kerr $r_+$ | $r_{\rm erg}$ vortex | $r_{\rm erg}$ kerr-matched | Kerr $r_{\rm erg}$ (equatorial) |
+|---|---|---|---|---|---|
+| 0 | 1.000000 | 1.000000 | 1.000000 | 1.000000 | 1.000000 |
+| 0.25 | 1.000000 | 0.984123 | 1.015388 | 1.014117 | 1.000000 |
+| 0.5 | 1.000000 | 0.933013 | 1.059017 | 1.044359 | 1.000000 |
+| 0.9 | 1.000000 | 0.717945 | 1.172681 | 1.088973 | 1.000000 |
+
+The acoustic horizon ($v_r=c$) is spin-independent at $r_s$ while Kerr's $r_+$ shrinks with spin; the
+acoustic ergosphere moves outward with spin while Kerr's equatorial ergosphere stays at $2M=r_s$.
+
+**Sagnac loop $\Delta t=t_{\rm retro}-t_{\rm pro}=4\pi r v_\varphi/(1-v^2)$** (exact for the kinematic
+circular loop of the update rule):
+
+| $\chi$ | $r/r_s$ | vortex $\Delta t$ | kerr-matched $\Delta t$ | Kerr exact $\frac{8\pi Ma}{r(1-2M/r)}$ | vortex rel. | kerr rel. |
+|---|---|---|---|---|---|---|
+| 0 | 10, 5 | 0 | 0 | 0 | 0 | 0 |
+| 0.25 | 10 (20M) | 1.745632 | 0.174503 | 0.174533 | $+900\%$ | $-0.017\%$ |
+| 0.25 | 5 (10M) | 1.965031 | 0.392417 | 0.392699 | $+400\%$ | $-0.072\%$ |
+| 0.5 | 10 (20M) | 3.493084 | 0.348828 | 0.349066 | $+901\%$ | $-0.068\%$ |
+| 0.5 | 5 (10M) | 3.939301 | 0.783146 | 0.785398 | $+402\%$ | $-0.287\%$ |
+| 0.9 | 10 | 6.297354 | 0.626936 | 0.628319 | $+902\%$ | $-0.220\%$ |
+| 0.9 | 5 | 7.140885 | 1.400664 | 1.413717 | $+405\%$ | $-0.923\%$ |
+
+The vortex overestimates $\Delta t$ by $\Delta t_{\rm vortex}/\Delta t_{\rm Kerr}=10.0$ at $r=10\,r_s$ and
+$5.0$ at $r=5\,r_s$ (the ratio scales as $r$: $1/r^2$ vs $1/r^3$). The Kerr-matched profile reproduces
+Kerr's Sagnac to $<0.1\%$ at $20M$ and $<0.3\%$ at $10M$ for $\chi=0.5$ ($<1\%$ up to $\chi=0.9$).
+
+**Photon spheres and critical impact parameters** (ray tracing; $\chi=0$ sanity: $b_c=\pm2.598076$,
+$r_{\rm ph}=1.4984\approx1.5$):
+
+| $\chi$ | profile | $b_{c+}$ | $r_{\rm ph+}$ | $b_{c-}$ | $r_{\rm ph-}$ |
+|---|---|---|---|---|---|
+| 0.5 | vortex | 1.930205 | 1.26843 | $-3.408992$ | 1.83544 |
+| 0.5 | kerr_matched | 2.095313 | 1.25956 | $-3.040242$ | 1.76293 |
+| 0.5 | Kerr ($\times M$) | 2.048133 | 1.173648 | $-3.069078$ | 1.766044 |
+| 0.9 | vortex | 1.527561 | 1.16207 | $-4.119062$ | 2.15678 |
+| 0.9 | kerr_matched | 1.827307 | 1.19657 | $-3.312862$ | 1.92012 |
+| 0.9 | Kerr | 1.422211 | 0.778927 | $-3.416160$ | 1.955134 |
+
+At $\chi=0.5$ kerr-matched: $b_{c+}$ $+2.3\%$, $r_{\rm ph+}$ $+7.3\%$, $b_{c-}$ $-0.94\%$, $r_{\rm ph-}$ $-0.18\%$;
+vortex: $b_{c+}$ $-5.8\%$, $r_{\rm ph+}$ $+8.1\%$, $b_{c-}$ $+11.1\%$, $r_{\rm ph-}$ $+3.9\%$. At $\chi=0.9$
+kerr-matched: $b_{c+}$ $+28.5\%$, $r_{\rm ph+}$ $+53.6\%$, $b_{c-}$ $-3.0\%$, $r_{\rm ph-}$ $-1.8\%$.
+
+**Where the draining bathtub disagrees with Kerr:** (i) $v_\varphi\propto1/r$ vs Kerr's $\sim2Ma/r^2$ →
+frame dragging $1/r^2$ vs $1/r^3$, Sagnac overestimated $\propto r$; (ii) matching Kerr's frame dragging
+needs vorticity $\nabla\times\mathbf v\ne0$; (iii) the acoustic horizon stays at $r_s$ while Kerr's $r_+$
+shrinks; (iv) the acoustic equatorial ergosphere lies outside $r_s$ and grows with spin, while Kerr's is
+at $r_s$; (v) the retrograde photon sphere is close but the prograde one is displaced outward — strongly
+so at high spin ($\chi=0.9$: $r_{\rm ph+}=1.197$ vs $0.779$), because the acoustic horizon cannot move
+inward.
+
 ### Carried over from the EmergentGravity prototype (commits bba3a1a1, 65392e4f)
 
 | finding | measurement |
@@ -337,7 +420,7 @@ The wave passes into the regular core and re-emerges as a **prompt reflected pul
    $r_{\rm ph}$, $b_c$ and the deflection.
 2. **The Poisson source charge $Q=4\pi GM$ is put in by hand** as a point charge on one cell. The
    mass→flux coupling is not derived, and the linear equation itself is postulated, not obtained from
-   a discrete action. → G06.
+   a discrete action. → G07.
 3. **Self-gravity of the field energy needs a new length scale $r_0$ and a coupling $\lambda$
    (G02, G04).** For a point source no continuum limit exists (amplification $\propto\lambda/h$,
    no fixed point for $\lambda/h\gtrsim3$). With a regularized uniform sphere of radius $r_0$ the
@@ -355,13 +438,14 @@ The wave passes into the regular core and re-emerges as a **prompt reflected pul
    is no longer simply postulated. But the acoustic construction still assumes a constant local signal
    speed $c$, an irrotational radial flow $\mathbf v=-v(r)\hat r$, and that the same flowing medium is
    the one in which the waves propagate. An optical metric built directly from the graph conductances
-   (no medium interpretation) → G07.
+   (no medium interpretation) → G08.
 6. **Multi-body non-linearity is still model-level.** G02 shows the discrete Poisson equation is
    exactly linear (superposition residual $2.7\times10^{-14}$); the only nonlinear term tested (the
    field energy) leaves the $1/r$ law intact while rescaling the mass, and requires the
    regularisation $r_0$ of item 3.
-7. **No rotation / twist in the discrete picture.** The Kerr Sagnac baseline is exact GR only;
-   discrete twist is open. → G09.
+7. **Rotation is phenomenological (G06).** The tangential flow is put in by hand (irrotational vortex
+   v_phi = L/r or the Kerr-matched v_phi = r omega_Kerr); it is not derived from the graph conductances.
+   A discrete twist current from the graph primitives is open. → G11.
 8. **No discrete action / actualization rule** connecting the graph to AT's Difference–Actualization–
    Spectrum primitives; the "update step" of the discrete dynamics is not derived either.
 9. **One-way light-speed asymmetry is coordinate-level.** In the GP river — and in the acoustic
@@ -376,3 +460,11 @@ The wave passes into the regular core and re-emerges as a **prompt reflected pul
     $2\int_{r_0}^{r_{\rm ph}}dr/(1-v^2)$ with a constant Wigner offset $\sim1$–$2$ (differences across
     $r_0$ match to 3 %, log-divergence slope $-2.17$ vs $-2$), amplitude ratio $\sim0.60$ ($\ell=2$).
     The horizonless $r_0=2\,r_s$ core reflects the wave promptly (1.58×/3.77× the GR ringdown, no echoes).
+11. **The rotating acoustic vortex is not Kerr (G06).** An irrotational vortex $v_\varphi\propto1/r$ gives
+    frame dragging $\Omega=L/r^2$ vs Kerr's $\omega\sim2Ma/r^3$ (ratio $=r/r_s$: 10.0 at $10\,r_s$) and
+    overestimates the Sagnac delay by the same factor; matching Kerr's frame dragging requires vorticity
+    ($\omega_z\propto-2Ma/r^3\ne0$). The Kerr-matched profile reproduces $\omega_{\rm Kerr}$ exactly and
+    the Sagnac delay to $<0.3\%$ at $10M$ ($\chi=0.5$), but the acoustic horizon stays at $r_s$ (Kerr's
+    $r_+$ shrinks), the equatorial ergosphere lies outside $r_s$ and grows with spin (Kerr: at $r_s$), and
+    the prograde photon sphere is displaced outward (up to $+54\%$ in $r_{\rm ph+}$ at $\chi=0.9$). The
+    rotation sector is therefore phenomenological, not derived from the graph primitives.
