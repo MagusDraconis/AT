@@ -252,6 +252,68 @@ replaces the point mass. Non-linear self-gravity on the axisymmetric mesh:
   match GR to $\sim10^{-4}$, while $b=2.5\,r_s$ (captured in GR) now turns inside the core
   ($r\approx1.6\,r_s$) and escapes with $\alpha=2.7214$.
 
+### G05_HorizonEchoes
+
+**Setup.** 1D time-domain scalar wave on the G04 effective backgrounds. The flow $v(r)$ ($c=1$) defines the
+static metric $ds^2=-(1-v^2)dt^2+dr^2/(1-v^2)+r^2d\Omega^2$, tortoise coordinate $dr_*=dr/(1-v^2)$ and the
+Regge–Wheeler-type potential $V_\ell(r)=(1-v^2)\,[\ell(\ell+1)/r^2+\tfrac{d}{dr}(1-v^2)/r]$. Outside every
+core ($r\ge r_0$) $v^2=1/r$ so $V_\ell$ is Schwarzschild and $r_*(r)=r+\ln(r-1)$; inside the uniform G04
+core $v^2=3M/r_0-Mr^2/r_0^3$. Leapfrog $\psi_{tt}=\psi_{xx}-V\psi$ on a uniform $x=r_*$ grid
+($h=0.05$, $dt=0.02$, CFL 0.4); Gaussian pulse $\sigma=1$ launched inward at $r_{\rm init}=8\,r_s$;
+$\psi(t)$ recorded at $r_{\rm obs}=30\,r_s$; upwind absorbing outer boundary at $x=100$; echo
+diagnostics from $D(t)=\psi_{\rm core}(t)-\psi_{\rm GR}(t)$ and its Hilbert envelope.
+
+Models: **GrHorizon** (ingoing at $r_s$); **ReflectingCore** (Dirichlet mirror at $r=r_0$ — the echo-cavity
+model); **AsIsCore** (the G04 core as it is: for $r_0<1.5\,r_s$ it still contains a horizon at
+$r_h=r_0\sqrt{3-2r_0}$, ingoing; the core-interior potential $r_h<r<r_0$ included); **HorizonlessCore**
+($r_0=2\,r_s$, regular centre $r=0$, Dirichlet $\psi=0$).
+
+**Baseline.** GR $\ell=2$: main ringdown peak $t=43.66$, envelope $0.4414$. Closed cavity
+(Dirichlet–Dirichlet): discrete energy drift $1.1\times10^{-14}$ over 10 000 steps.
+
+**Reflecting core (echo cavity, $\ell=2$):**
+
+| $r_0/r_s$ | $t_{\rm main}$ | $t_{\rm echo}$ | $\Delta t_{\rm echo}$ | $2\int_{r_0}^{r_{\rm ph}}\frac{dr}{1-v^2}$ | rel. err. | $A_{\rm echo}/A_{\rm main}$ | pre-echo $\max|D|$ | env$(D)$ at $t=80$ | GR env at 80 |
+|---|---|---|---|---|---|---|---|---|---|
+| 1.001 | 43.66 | 58.90 | 15.24 | 13.43 | 13.5 % | 0.598 | $5.2\times10^{-5}$ | 0.0760 | 0.00090 |
+| 1.05 | 43.66 | 50.74 | 7.08 | 5.51 | 28.6 % | 0.595 | $3.0\times10^{-5}$ | 0.0110 | 0.00090 |
+| 1.2 | 43.66 | 47.12 | 3.46 | 2.43 | 42.2 % | 0.613 | $2.6\times10^{-6}$ | 0.00059 | 0.00090 |
+| 1.5 | 43.66 | 44.22 | 0.56 | 0.00 | — | 0.765 | $4.8\times10^{-7}$ | 0.00059 | 0.00090 |
+
+* The initial ringdown is identical to GR (before the echo arrives $\max|D|<5.2\times10^{-5}$).
+* Echoes: amplitude ratio $\approx0.60$ ($\ell=2$); the tail re-brightens — at $t=80$ the mirror waveform
+  envelope is $0.0760$ vs the GR $0.00090$ (85×).
+* The measured delay exceeds the bare tortoise round trip by a nearly constant offset $\approx1$–$2$ (the
+  Wigner delay of the $\ell=2$ barrier); the **differences** match the tortoise integral:
+  $t_{\rm echo}(1.001)-t_{\rm echo}(1.05)=8.16$ vs $7.92$ analytic (3.0 %), and the logarithmic divergence
+  fit of $t_{\rm echo}$ against $x(r_0)=r_0+\ln(r_0-1)$ gives slope $-2.1745$ (tortoise $-2$).
+* $\ell=0$ mirror at $1.001\,r_s$: delay 10.88 vs 13.43 (19 %), amplitude ratio 2.86 (the weak
+  $\ell=0$ barrier passes most of the wave).
+
+**The G04 core as it is (no added mirror):**
+
+| $r_0/r_s$ | echo? | $A_{\rm echo}/A_{\rm main}$ | pre-echo $\max|D|$ |
+|---|---|---|---|
+| 1.001 | no | 0.0000 | $6.0\times10^{-9}$ |
+| 1.05 | no | 0.0005 | $1.0\times10^{-5}$ |
+| 1.2 | no | 0.0079 | $7.1\times10^{-4}$ |
+| 1.5 | no | 0.076 | $2.0\times10^{-2}$ |
+
+No echo train: the G04 uniform-density core keeps a horizon inside the core for $r_0<1.5\,r_s$ (G04), so a
+classical wave is absorbed exactly as in GR; only the core-interior potential ($r_h<r<r_0$) produces a
+small prompt reflection (≤ 7.6 % at $r_0=1.5$). Echoes are **not** a prediction of the G04 core — they
+require an extra reflecting surface (the mirror model above).
+
+**Horizonless regular core $r_0=2\,r_s$** (tortoise depth to the centre $x(2)-x(0)=\pi$):
+
+| $\ell$ | GR peak $t$ / amp | core peak $t$ / amp | $A_{\rm core}/A_{\rm GR}$ | core env at 120 | GR env at 120 |
+|---|---|---|---|---|---|
+| 2 | 43.66 / 0.4414 | 45.64 / 0.6958 | 1.577 | 0.00013 | 0.00013 |
+| 0 | 45.00 / 0.2606 | 45.88 / 0.9833 | 3.774 | 0.00681 | 0.00689 |
+
+The wave passes into the regular core and re-emerges as a **prompt reflected pulse** (no absorption:
+1.58× the GR ringdown for $\ell=2$, 3.77× for $\ell=0$), with no delayed echo train (tail matches GR).
+
 ### Carried over from the EmergentGravity prototype (commits bba3a1a1, 65392e4f)
 
 | finding | measurement |
@@ -275,7 +337,7 @@ replaces the point mass. Non-linear self-gravity on the axisymmetric mesh:
    $r_{\rm ph}$, $b_c$ and the deflection.
 2. **The Poisson source charge $Q=4\pi GM$ is put in by hand** as a point charge on one cell. The
    mass→flux coupling is not derived, and the linear equation itself is postulated, not obtained from
-   a discrete action. → G05.
+   a discrete action. → G06.
 3. **Self-gravity of the field energy needs a new length scale $r_0$ and a coupling $\lambda$
    (G02, G04).** For a point source no continuum limit exists (amplification $\propto\lambda/h$,
    no fixed point for $\lambda/h\gtrsim3$). With a regularized uniform sphere of radius $r_0$ the
@@ -293,13 +355,13 @@ replaces the point mass. Non-linear self-gravity on the axisymmetric mesh:
    is no longer simply postulated. But the acoustic construction still assumes a constant local signal
    speed $c$, an irrotational radial flow $\mathbf v=-v(r)\hat r$, and that the same flowing medium is
    the one in which the waves propagate. An optical metric built directly from the graph conductances
-   (no medium interpretation) → G06.
+   (no medium interpretation) → G07.
 6. **Multi-body non-linearity is still model-level.** G02 shows the discrete Poisson equation is
    exactly linear (superposition residual $2.7\times10^{-14}$); the only nonlinear term tested (the
    field energy) leaves the $1/r$ law intact while rescaling the mass, and requires the
    regularisation $r_0$ of item 3.
 7. **No rotation / twist in the discrete picture.** The Kerr Sagnac baseline is exact GR only;
-   discrete twist is open. → G08.
+   discrete twist is open. → G09.
 8. **No discrete action / actualization rule** connecting the graph to AT's Difference–Actualization–
    Spectrum primitives; the "update step" of the discrete dynamics is not derived either.
 9. **One-way light-speed asymmetry is coordinate-level.** In the GP river — and in the acoustic
@@ -307,3 +369,10 @@ replaces the point mass. Non-linear self-gravity on the axisymmetric mesh:
    every sampled radius, horizon at $0.999973\,r_s$) — the local one-way speeds differ, but the round
    trip is exactly $c$; no synchronization-independent one-way asymmetry exists in this construction
    (consistent with the AT G_123 audit: one-way is COORDINATE, round trip symmetric).
+10. **Echoes are not a prediction of the G04 core (G05).** For $r_0<1.5\,r_s$ the G04 core keeps a
+    horizon inside the core (G04), so the time-domain wave is absorbed as in GR — no echo train
+    ($\max|D|=6.0\times10^{-9}$ for $r_0=1.001$). Echoes appear only if an extra reflecting surface is
+    assumed at $r_0$; then the echo delay tracks the tortoise round trip
+    $2\int_{r_0}^{r_{\rm ph}}dr/(1-v^2)$ with a constant Wigner offset $\sim1$–$2$ (differences across
+    $r_0$ match to 3 %, log-divergence slope $-2.17$ vs $-2$), amplitude ratio $\sim0.60$ ($\ell=2$).
+    The horizonless $r_0=2\,r_s$ core reflects the wave promptly (1.58×/3.77× the GR ringdown, no echoes).

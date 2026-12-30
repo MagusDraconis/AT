@@ -488,4 +488,84 @@ public sealed class BenchmarkTests
         Assert.True(Math.Abs(big.DeflectionAt10 - big.GrDeflectionAt10) / big.GrDeflectionAt10 < 1e-3);
         Assert.True(Math.Abs(big.DeflectionAt100 - big.GrDeflectionAt100) / big.GrDeflectionAt100 < 1e-3);
     }
+
+    // =====================================================================================================
+    // 11. G05_HorizonEchoes  (time-domain scalar waves: ringdown vs echoes)
+    // =====================================================================================================
+    private static readonly Lazy<Gflux.Core.Experiments.G05Result> G05Shared =
+        new(() => Gflux.Core.Experiments.G05_HorizonEchoes.Run());
+
+    [Fact]
+    public void G05_HorizonEchoes()
+    {
+        var r = G05Shared.Value;
+
+        var sb = new System.Text.StringBuilder();
+        sb.AppendLine($"G05_HorizonEchoes  (leapfrog scalar wave, h = {F(r.H, 3)}, dt = {F(r.Dt, 3)}, sigma = {F(r.Sigma, 2)}, r_init = {F(r.RInit, 1)}, r_obs = {F(r.RObs, 1)}, x_init = {F(r.XInit, 4)}, x_obs = {F(r.XObs, 4)})");
+        sb.AppendLine($"   GR (ell = 2) main ringdown peak: t = {F(r.MainPeakTimeGrL2, 3)}, envelope = {F(r.MainPeakAmpGrL2, 4)}");
+        sb.AppendLine("   case                 r0      l  boundary                       echo?  t_main   t_echo   delay   2 int dr/f  rel.err   A_echo/A_main  pre-echo |D|   env(D)@80  env(GR)@80");
+        foreach (var x in r.Rows)
+            sb.AppendLine($"   {x.Case,-19} {F(x.CoreRadius, 3),5}  {x.Ell}  {x.InnerBoundary,-27} {x.EchoDetected,-6} {F(x.MainPeakTime, 2),6}  {F(x.EchoPeakTime, 2),6}  {F(x.EchoDelay, 3),6}  {F(x.AnalyticRoundTrip, 3),6}   {E(x.DelayRelError),8}   {F(x.EchoAmplitudeRatio, 4),8}    {E(x.PreEchoDeviation),9}   {F(x.TailEnvelopeAt80, 5),8}  {F(x.GrTailEnvelopeAt80, 5),8}");
+        sb.AppendLine("   horizonless regular core r0 = 2 r_s:");
+        sb.AppendLine("     ell   GR peak t/amp        core peak t/amp       A_core/A_GR   core env@120  GR env@120   x(2)-x(0)");
+        foreach (var h in r.Horizonless)
+            sb.AppendLine($"      {h.Ell}    {F(h.GrMainTime, 2),5} / {F(h.GrMainAmp, 4),6}     {F(h.CoreMainTime, 2),5} / {F(h.CoreMainAmp, 4),6}      {F(h.AmplitudeRatio, 4),8}     {F(h.CoreTailAt120, 5),9}     {F(h.GrTailAt120, 5),8}     {F(h.TortoiseToCentre, 4)}");
+        sb.AppendLine($"   tortoise delay difference t_echo(1.001) - t_echo(1.05) = {F(r.TortoiseDiffMeasured, 3)}  vs analytic {F(r.TortoiseDiffAnalytic, 3)}");
+        sb.AppendLine($"   log-divergence fit: slope of t_echo vs x(r0) = {F(r.LogSlopeMeasured, 4)}  (tortoise -2.0000)");
+        sb.AppendLine($"   closed-cavity energy drift over {r.StabilitySteps} steps: {E(r.StabilityDrift)}");
+        _output.WriteLine(sb.ToString());
+
+        Gflux.Core.Experiments.G05EchoRow Row(string c, double r0, int ell) =>
+            r.Rows.First(x => x.Case == c && Math.Abs(x.CoreRadius - r0) < 1e-9 && x.Ell == ell);
+
+        // 1. GR baseline ringdown
+        Assert.InRange(r.MainPeakTimeGrL2, 42.5, 45.0);
+        Assert.InRange(r.MainPeakAmpGrL2, 0.35, 0.55);
+
+        // 2. reflecting core: echoes appear; pre-echo signal equals GR; delay tracks the tortoise round trip
+        var e1 = Row("reflecting_core", 1.001, 2);
+        Assert.True(e1.EchoDetected, "r0 = 1.001 mirror: echo expected");
+        Assert.True(e1.PreEchoDeviation < 1e-4, $"r0=1.001 pre-echo |D| = {e1.PreEchoDeviation}");
+        Assert.True(e1.DelayRelError < 0.30, $"r0=1.001 echo delay rel err {e1.DelayRelError}");
+        Assert.True(e1.EchoAmplitudeRatio > 0.3, $"echo amplitude ratio {e1.EchoAmplitudeRatio}");
+        Assert.True(e1.TailEnvelopeAt80 > 20.0 * e1.GrTailEnvelopeAt80,
+            $"tail re-brightening: {e1.TailEnvelopeAt80} vs GR {e1.GrTailEnvelopeAt80}");
+
+        var e2 = Row("reflecting_core", 1.05, 2);
+        Assert.True(e2.EchoDetected);
+        Assert.True(e2.DelayRelError < 0.45, $"r0=1.05 echo delay rel err {e2.DelayRelError}");
+        Assert.True(e2.EchoAmplitudeRatio > 0.3);
+        Assert.True(e2.TailEnvelopeAt80 > 5.0 * e2.GrTailEnvelopeAt80);
+
+        // delay shrinks monotonically as the mirror moves out to the photon sphere
+        var e3 = Row("reflecting_core", 1.2, 2);
+        var e4 = Row("reflecting_core", 1.5, 2);
+        Assert.True(e1.EchoDelay > e2.EchoDelay && e2.EchoDelay > e3.EchoDelay && e3.EchoDelay > e4.EchoDelay);
+        Assert.True(e4.EchoDelay < 2.0, $"r0=1.5 (mirror at photon sphere) echo delay {e4.EchoDelay}");
+
+        // 3. tortoise differences match; log divergence slope close to -2
+        Assert.True(Math.Abs(r.TortoiseDiffMeasured - r.TortoiseDiffAnalytic) / r.TortoiseDiffAnalytic < 0.10,
+            $"tortoise difference {r.TortoiseDiffMeasured} vs {r.TortoiseDiffAnalytic}");
+        Assert.True(Math.Abs(r.LogSlopeMeasured + 2.0) < 0.35, $"log slope {r.LogSlopeMeasured}");
+
+        // 4. the G04 core as it is (horizon inside the core for r0 < 1.5): no echo train
+        foreach (double r0 in new[] { 1.001, 1.05, 1.2, 1.5 })
+        {
+            var a = Row("G04_core_as_is", r0, 2);
+            Assert.False(a.EchoDetected, $"r0={r0}: the as-is G04 core should not show echoes (ratio {a.EchoAmplitudeRatio})");
+            Assert.True(a.EchoAmplitudeRatio < 0.12, $"r0={r0}: as-is ratio {a.EchoAmplitudeRatio}");
+        }
+
+        // 5. horizonless regular core r0 = 2 r_s: prompt reflected pulse, no horizon, no echo train
+        var h2 = r.Horizonless.First(x => x.Ell == 2);
+        var h0 = r.Horizonless.First(x => x.Ell == 0);
+        Assert.True(h0.AmplitudeRatio > 2.0, $"ell=0 horizonless amplitude ratio {h0.AmplitudeRatio}");
+        Assert.True(h2.AmplitudeRatio > 1.0, $"ell=2 horizonless amplitude ratio {h2.AmplitudeRatio}");
+        Assert.True(Math.Abs(h0.CoreMainTime - h0.GrMainTime) < 4.0, $"ell=0 prompt reflection time {h0.CoreMainTime}");
+        Assert.True(h0.CoreTailAt120 < 3.0 * h0.GrTailAt120 + 1e-3, $"ell=0 tail {h0.CoreTailAt120} vs GR {h0.GrTailAt120}");
+        Assert.True(h2.CoreTailAt120 < 3.0 * h2.GrTailAt120 + 1e-3, $"ell=2 tail {h2.CoreTailAt120} vs GR {h2.GrTailAt120}");
+
+        // 6. numerical stability: closed cavity conserves the discrete energy
+        Assert.True(r.StabilityDrift < 1e-6, $"closed-cavity energy drift {r.StabilityDrift}");
+    }
 }

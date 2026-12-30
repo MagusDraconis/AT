@@ -266,6 +266,36 @@ foreach (var x in g04.Coupling)
 foreach (var x in g04.CoreStructure)
     Console.WriteLine($"   core r0 = {F(x.CoreRadius, 2)}: horizon {(x.HasHorizon ? F(x.HorizonRadius, 6) : "none")}  v^2(0.01) = {F(x.V2Inner, 5)}  r_ph = {F(x.PhotonSphere, 5)}  b_c = {F(x.CriticalB, 6)}  defl 2.5/3/10/100 = {F(x.DeflectionAt2p5, 5)} / {F(x.DeflectionAt3, 6)} / {F(x.DeflectionAt10, 7)} / {F(x.DeflectionAt100, 7)}");
 
+// =====================================================================================================
+// 10. G05: horizon echoes (time-domain scalar waves)
+// =====================================================================================================
+var g05 = Gflux.Core.Experiments.G05_HorizonEchoes.Run();
+
+WriteCsv("g05_echo_summary.csv",
+    "case,core_radius,ell,inner_boundary,echo_detected,main_peak_time,main_peak_envelope,pre_echo_deviation,echo_peak_time,echo_delay,analytic_roundtrip,delay_rel_error,echo_amplitude_ratio,tail_envelope_80,gr_tail_envelope_80,steps,energy_drift",
+    g05.Rows.Select(x =>
+        $"{x.Case},{F(x.CoreRadius, 4)},{x.Ell},\"{x.InnerBoundary}\",{x.EchoDetected},{F(x.MainPeakTime, 4)},{F(x.MainPeakEnvelope, 6)},{E(x.PreEchoDeviation, 3)},{F(x.EchoPeakTime, 4)},{F(x.EchoDelay, 4)},{F(x.AnalyticRoundTrip, 4)},{E(x.DelayRelError, 3)},{F(x.EchoAmplitudeRatio, 5)},{F(x.TailEnvelopeAt80, 6)},{F(x.GrTailEnvelopeAt80, 6)},{x.Steps},{E(x.EnergyDrift, 3)}")
+        .Concat(g05.Horizonless.Select(h =>
+            $"horizonless_core,{F(2.0, 4)},{h.Ell},Dirichlet,False,{F(h.CoreMainTime, 4)},{F(h.CoreMainAmp, 6)},,{F(h.GrMainTime, 4)},,{F(h.TortoiseToCentre, 4)},,{F(h.AmplitudeRatio, 5)},{F(h.CoreTailAt120, 6)},{F(h.GrTailAt120, 6)},,")));
+
+int sub = g05.Subsample;
+WriteCsv("g05_waveforms.csv",
+    "t,psi_gr_l2,psi_mirror_1001_l2,psi_mirror_105_l2,psi_mirror_120_l2,psi_mirror_150_l2,psi_asis_1001_l2,psi_horizonless_l2,psi_gr_l0,psi_mirror_1001_l0,psi_horizonless_l0",
+    Enumerable.Range(0, (g05.Time.Length + sub - 1) / sub).Select(k =>
+    {
+        int i = k * sub;
+        return $"{F(g05.Time[i], 3)},{F(g05.PsiGrL2[i], 6)},{F(g05.PsiMirror1001[i], 6)},{F(g05.PsiMirror105[i], 6)},{F(g05.PsiMirror120[i], 6)},{F(g05.PsiMirror150[i], 6)},{F(g05.PsiAsIs1001[i], 6)},{F(g05.PsiHorizonlessL2[i], 6)},{F(g05.PsiGrL0[i], 6)},{F(g05.PsiMirror1001L0[i], 6)},{F(g05.PsiHorizonlessL0[i], 6)}";
+    }));
+
+Console.WriteLine();
+Console.WriteLine("G05_HorizonEchoes (leapfrog scalar wave: ringdown vs echoes)");
+Console.WriteLine($"   GR (ell=2) main peak t = {F(g05.MainPeakTimeGrL2, 3)}, envelope = {F(g05.MainPeakAmpGrL2, 4)}");
+foreach (var x in g05.Rows)
+    Console.WriteLine($"   {x.Case,-17} r0 = {F(x.CoreRadius, 3),5} l={x.Ell} {x.InnerBoundary,-27} echo = {x.EchoDetected,-5}  delay {F(x.EchoDelay, 3),6} vs 2int {F(x.AnalyticRoundTrip, 3),6} (rel {E(x.DelayRelError)})  A_echo/A_main = {F(x.EchoAmplitudeRatio, 4)}  pre-echo |D| = {E(x.PreEchoDeviation)}  env(D)@80 = {F(x.TailEnvelopeAt80, 5)} vs GR {F(x.GrTailEnvelopeAt80, 5)}");
+foreach (var h in g05.Horizonless)
+    Console.WriteLine($"   horizonless r0 = 2 r_s, l={h.Ell}: GR peak {F(h.GrMainTime, 2)} / {F(h.GrMainAmp, 4)}; core peak {F(h.CoreMainTime, 2)} / {F(h.CoreMainAmp, 4)} (ratio {F(h.AmplitudeRatio, 4)}); tail@120 core {F(h.CoreTailAt120, 5)} vs GR {F(h.GrTailAt120, 5)}");
+Console.WriteLine($"   tortoise difference {F(g05.TortoiseDiffMeasured, 3)} vs analytic {F(g05.TortoiseDiffAnalytic, 3)}; log-divergence slope {F(g05.LogSlopeMeasured, 4)} (analytic -2); closed-cavity energy drift {E(g05.StabilityDrift)}");
+
 Console.WriteLine();
 Console.WriteLine("CSV files written to " + diag);
 Console.WriteLine("Done.");

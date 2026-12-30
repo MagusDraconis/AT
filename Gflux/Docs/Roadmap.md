@@ -39,11 +39,12 @@ Geometric units throughout: $c = G = 1$, $r_s = 2M = 1$ unless a test states oth
 | **G02** | **Two-body and self-gravity** — linear two-body saddle $z^*=d/(1+\sqrt{M_2/M_1})$ on the axisymmetric finite-volume mesh (81:1 and 1:1), superposition check; non-linear field-energy source $\lambda|\nabla\Phi|^2/(8\pi)$ iterated to a fixed point, saddle/potential/slope shifts, coupling–cutoff table | **done** |
 | **G03** | **Kinetic-energy closure** — integrate $dW/dr=2\,d\Phi/dr$ inward from $W(r_{\max})=0$ using only the solved $\Phi$ gradient (no $\sqrt{2\Phi}$): $W/(2\Phi)\to1$, $m$-exponent, deflection; boundary study $W(r_{\max})=c_0$ | **done** |
 | **G04** | **River metric and cutoff** — Unruh acoustic metric derived from the G03 solved flow (no hard-coded GP ansatz): $c\pm v$ null cone, $d\tau/dt=\sqrt{1-v^2}$, local $c/(1\mp u)$, round trip $c$, horizon $r_h$, Shapiro delay vs exact GR; regularized core of radius $r_0$ for the non-linear self-gravity: grid convergence, analytic $1/(1-\lambda M/2r_0)$, runaway threshold, interior horizon/photon sphere/deflection | **done** |
-| G05 | Discrete action: show the Poisson equation is the stationarity condition of a discrete action $\tfrac12\sum c_{ij}(\Phi_i-\Phi_j)^2-Q\Phi_0$ so the rule is derived, not postulated | next |
-| G06 | Derive the optical/effective metric ($h_{rr}$, $h_{\varphi\varphi}$) from the graph conductances instead of the acoustic-medium interpretation | open |
-| G07 | Time-dependent discrete Poisson (discrete wave equation) → dynamical $v(r,t)$ | open |
-| G08 | Rotation: discrete twist current $v_\varphi$, Kerr-like frame dragging, Sagnac from the graph | open |
-| G09 | Multi-body non-linear solver with regularized cores (G02 two-body + G04 core) | open |
+| **G05** | **Horizon echoes** — 1D leapfrog scalar wave ($\ell=0,2$) on the G04 backgrounds: GR ringdown vs reflecting-core cavity echoes (delay vs $2\int_{r_0}^{r_{\rm ph}}dr/(1-v^2)$, amplitude ratio, log divergence), the G04 core as it is (no echoes for $r_0<1.5\,r_s$), horizonless $r_0=2\,r_s$ prompt reflection, closed-cavity energy conservation | **done** |
+| G06 | Discrete action: show the Poisson equation is the stationarity condition of a discrete action $\tfrac12\sum c_{ij}(\Phi_i-\Phi_j)^2-Q\Phi_0$ so the rule is derived, not postulated | next |
+| G07 | Derive the optical/effective metric ($h_{rr}$, $h_{\varphi\varphi}$) from the graph conductances instead of the acoustic-medium interpretation | open |
+| G08 | Time-dependent discrete Poisson (discrete wave equation) → dynamical $v(r,t)$ | open |
+| G09 | Rotation: discrete twist current $v_\varphi$, Kerr-like frame dragging, Sagnac from the graph | open |
+| G10 | Multi-body non-linear solver with regularized cores (G02 two-body + G04 core) | open |
 
 ## How to run
 
