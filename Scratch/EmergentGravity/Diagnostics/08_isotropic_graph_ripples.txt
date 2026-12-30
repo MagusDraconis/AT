@@ -1,0 +1,26 @@
+T08 (Phase 2 / Test 2)  ISOTROPIC GRAPHS vs THE CUBIC LATTICE (shells 5..25, Rmax = 40)
+   point counts: cubic 267730, Fibonacci 268079, Poisson 267730
+   cone solid-angle fractions (14 cones): 0.0678, 0.0678, 0.0678, 0.0678, 0.0678, 0.0678, 0.0742, 0.0742, 0.0742, 0.0742, 0.0742, 0.0742, 0.0742, 0.0742
+
+   graph                         N/V_shell mean   sd      [min, max]      cone aniso  shot-noise  systematic  shell slope  accel slope
+   cubic lattice (T03 baseline) ratio mean 0.9966 sd 3.83% [0.883, 1.076]  cone aniso 3.97%  shot 8.93%  systematic 1.84%  shell slope 2.00312  accel slope -2.00312
+   Fibonacci spherical shells   ratio mean 1.0000 sd 0.01% [1.000, 1.000]  cone aniso 1.36%  shot 8.91%  systematic 0.37%  shell slope 1.99871  accel slope -1.99871
+   Poisson random geometric graph ratio mean 1.0002 sd 2.07% [0.949, 1.038]  cone aniso 7.64%  shot 8.91%  systematic 1.70%  shell slope 1.99568  accel slope -1.99568
+
+   same three graphs, wide window 5..35 (radial slope comparison at equal window):
+   cubic lattice (T03 baseline) ratio mean 0.9974 sd 3.35% [0.883, 1.076]  cone aniso 3.12%  shot 7.59%  systematic 1.48%  shell slope 2.00325  accel slope -2.00325
+   Fibonacci spherical shells   ratio mean 1.0000 sd 0.01% [1.000, 1.000]  cone aniso 1.03%  shot 7.57%  systematic 0.27%  shell slope 1.99904  accel slope -1.99904
+   Poisson random geometric graph ratio mean 0.9990 sd 1.75% [0.949, 1.038]  cone aniso 6.28%  shot 7.57%  systematic 1.10%  shell slope 1.99531  accel slope -1.99531
+
+   T03 baseline for reference (cubic lattice, 4 pi R^2 denominator, window 5..60):
+     N/(4 pi R^2): R=5 1.305, R=10 1.081, R=20 1.048, R=40 1.014, R=60 1.025;
+     log-log slope of the lattice acceleration 1/N(R): -1.947952 (ripple-limited).
+
+   - cubic: the shell count ripples about the sphere volume (Gauss-sphere fluctuation, ~few %) when the
+     abscissa is the shell centre R+0.5; the T03 slope -1.947952 used the inner radius R, and the 1+1/R
+     factor of the shell volume accounts for most of that offset.
+     and the 14 cones carry a SYSTEMATIC directional contrast (axis vs diagonal of the cube).
+   - Fibonacci: the shell count equals sigma*V_shell to rounding; the cone anisotropy is small and
+     purely quasi-uniform (low-discrepancy) with no systematic axis/diagonal bias.
+   - Poisson: the shell count has Poisson noise 1/sqrt(N); the cone anisotropy equals the shot-noise
+     level (no systematic component); its measured value is higher only because of finite sampling.

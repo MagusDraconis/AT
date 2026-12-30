@@ -399,4 +399,183 @@ public sealed class EmergentGravityTests
         Assert.True(kerr.RelErrExact < 1e-12);
         Assert.True(Math.Abs(ph.RPrograde - 2.3472963553) < 1e-8);
     }
+
+    // =====================================================================================================
+    // 8. PHASE 2 / TEST 1: DOES m = 1 EMERGE FROM LOCAL CONSERVATION? (3D conserved-flux random walk)
+    // =====================================================================================================
+    [Fact]
+    public void T07_EmergentFlowExponent()
+    {
+        var sb = new StringBuilder();
+        sb.AppendLine("T07 (Phase 2 / Test 1)  EMERGENT FLOW EXPONENT FROM A 3D CONSERVED-FLUX RANDOM WALK");
+        sb.AppendLine();
+        sb.AppendLine("RULE: a central source injects 1 quantum per step; every quantum hops to a neighbour with");
+        sb.AppendLine("      p(+-x) = 1/6 +- (d/2) r_hat_x  (same y, z);  absorbed at r >= Rmax; Q = 1 per step.");
+        sb.AppendLine("      v_eff(R) = J(R) / rho(R),  J = net outward flux / area / step,  rho = quanta / volume.");
+        sb.AppendLine("      No 1/r^2 force law and no hard-coded v(r) appears in the stepper; d(r) is the closure.");
+        sb.AppendLine();
+        sb.AppendLine("A. 3D Monte Carlo walk (Rmax = 30..60, 10-24k steps):");
+
+        // ---- Monte Carlo walks ----
+        var plans = new (FluxClosure C, int RMax, int Burn, int Steps, double Lo, double Hi)[]
+        {
+            (FluxClosure.Diffusion, 40, 6000, 16000, 2.0, 6.0),
+            (FluxClosure.ConstantSpeed, 30, 2000, 8000, 3.0, 12.0),
+            (FluxClosure.Energy, 60, 3000, 16000, 4.0, 25.0),
+        };
+        var mcRows = new List<string> { "rule,r_over_rs,density,flux_density,v_eff,v_eff_squared" };
+        var summary = new List<(FluxClosure C, double M, double Residual, double Lo, double Hi)>();
+        foreach (var p in plans)
+        {
+            var prof = FluxWalk.RunWalk(p.C, p.RMax, p.Burn, p.Steps);
+            var (m, sRho, sV) = FluxWalk.Fit(prof, p.Lo, p.Hi);
+            summary.Add((p.C, m, prof.MaxFluxResidual, p.Lo, p.Hi));
+            sb.AppendLine($"   --- {FluxWalk.NameOf(p.C)}");
+            sb.AppendLine(FluxWalk.Output(prof, p.Lo, p.Hi));
+            foreach (var r in prof.R)
+            {
+                int i = Array.IndexOf(prof.R, r);
+                mcRows.Add($"{FluxWalk.NameOf(p.C)},{F(r, 1)},{E(prof.Density[i], 6)},{E(prof.FluxDensity[i], 6)},{E(prof.VEff[i], 6)},{E(prof.VEff[i] * prof.VEff[i], 6)}");
+            }
+        }
+
+        // ---- deterministic radial transport (the continuum limit of the same walk, large Rmax) ----
+        sb.AppendLine();
+        sb.AppendLine("B. Deterministic radial transport (continuum limit of the same walk, Rmax = 1e6):");
+        var det = new (FluxClosure C, int RMax, double Lo, double Hi)[]
+        {
+            (FluxClosure.Diffusion, 1000000, 1000, 10000),
+            (FluxClosure.ConstantSpeed, 1000000, 1000, 10000),
+            (FluxClosure.ConstantDensity, 1000000, 8, 18),
+            (FluxClosure.Energy, 1000000, 1000, 10000),
+        };
+        var detRows = new List<string> { "rule,r_over_rs,density,flux_density,v_eff" };
+        foreach (var p in det)
+        {
+            var prof = FluxWalk.SolveRadial(p.C, p.RMax);
+            var (m, sRho, sV) = FluxWalk.Fit(prof, p.Lo, p.Hi);
+            summary.Add((p.C, m, 0.0, -p.Lo, -p.Hi));
+            sb.AppendLine($"   {FluxWalk.NameOf(p.C),-62} window [{F(p.Lo, 0),5}, {F(p.Hi, 0),5}]:  m = {F(m, 4),8}   (rho slope {F(sRho, 4)})");
+            foreach (var r in prof.R)
+            {
+                if (r < 2 || r > 60) continue;
+                int i = Array.IndexOf(prof.R, r);
+                detRows.Add($"{FluxWalk.NameOf(p.C)},{F(r, 1)},{E(prof.Density[i], 6)},{E(prof.FluxDensity[i], 6)},{E(prof.VEff[i], 6)}");
+            }
+        }
+
+        // ---- the discrete potential from the same flux: what makes the energy closure m = 1 ----
+        sb.AppendLine();
+        sb.AppendLine("C. The local coupling rule: v^2 = 2 Phi(r), Phi(R) = sum_{R'>=R} 1/R'^2 (discrete flux potential)");
+        double phi1 = FluxWalk.Phi(1.0), phi10 = FluxWalk.Phi(10.0), phi100 = FluxWalk.Phi(100.0), phi1000 = FluxWalk.Phi(1000.0);
+        double slopePhi = FlowModel.LogLogSlope(new[] { 10.0, 100.0, 1000.0 }, new[] { phi10, phi100, phi1000 });
+        sb.AppendLine($"   Phi(1) = {F(phi1, 6)},  Phi(10) = {F(phi10, 6)},  Phi(100) = {F(phi100, 7)},  Phi(1000) = {F(phi1000, 8)}");
+        sb.AppendLine($"   slope log Phi vs log r over [10, 100, 1000] = {F(slopePhi, 5)}  (the continuum limit is -1)");
+        sb.AppendLine("   The potential 1/r (hence v^2 = 2 Phi ~ 1/r, m = 1) follows from the flux sum; BUT the identification");
+        sb.AppendLine("   'kinetic energy = potential' (v^2 = 2 Phi) is an extra local rule. Without it: unbiased hopping");
+        sb.AppendLine("   gives m = 2; constant density gives m = 4; constant speed gives m = 0.");
+        Report("07_emergent_flow_exponent", sb.ToString());
+        Diagnostics.Csv("07_emergent_flow_exponent.csv", mcRows[0], mcRows.Skip(1));
+        Diagnostics.Csv("07_emergent_radial.csv", detRows[0], detRows.Skip(1));
+
+        // ---- assertions ----
+        // conservation: the net flux through every shell equals Q = 1 (within the Monte Carlo noise)
+        Assert.All(summary.Where(s => s.Lo > 0), s => Assert.True(s.Residual < 0.08, $"{s.C}: flux residual {s.Residual}"));
+        // Monte Carlo exponents: diffusion ~ 2, energy < diffusion (towards 1), constant speed ~ 0
+        var mc = summary.Where(s => s.Lo > 0).ToDictionary(s => s.C, s => s.M);
+        Assert.InRange(mc[FluxClosure.Diffusion], 1.6, 2.15);
+        Assert.InRange(mc[FluxClosure.ConstantSpeed], -0.25, 0.25);
+        Assert.InRange(mc[FluxClosure.Energy], 0.85, 1.5);
+        Assert.True(mc[FluxClosure.Energy] < mc[FluxClosure.Diffusion] - 0.3, "the energy closure must beat diffusion towards m=1");
+        // deterministic radial transport: asymptotic exponents
+        var dt = summary.Where(s => s.Lo < 0).ToDictionary(s => s.C, s => s.M);
+        Assert.InRange(dt[FluxClosure.Diffusion], 1.95, 2.02);
+        Assert.InRange(dt[FluxClosure.Energy], 0.98, 1.05);
+        Assert.InRange(dt[FluxClosure.ConstantDensity], 3.8, 4.1);
+        Assert.InRange(dt[FluxClosure.ConstantSpeed], -0.02, 0.02);
+        // the discrete potential from the flux has slope -1
+        Assert.InRange(slopePhi, -1.02, -0.99);
+        // and the energy closure IS v^2 = 2 Phi: the drift ratio equals the sqrt potential ratio
+        double d1 = FluxWalk.Drift(FluxClosure.Energy, 1.0), d25 = FluxWalk.Drift(FluxClosure.Energy, 25.0);
+        double expected = Math.Sqrt(FluxWalk.PhiNormalised(25.0));
+        Assert.Equal(expected, d25 / d1, 6);
+    }
+
+    // =====================================================================================================
+    // 9. PHASE 2 / TEST 2: ISOTROPIC GRAPHS — REMOVING THE CUBIC RIPPLES
+    // =====================================================================================================
+    [Fact]
+    public void T08_IsotropicGraphRipples()
+    {
+        int rMax = 40;
+        var cubic = IsotropicGraphs.CubicBall(rMax);
+        var fib = IsotropicGraphs.FibonacciShells(rMax, 1.0);
+        var pois = IsotropicGraphs.PoissonBall(rMax, cubic.Count, 987654321);
+
+        var rows = new[]
+        {
+            IsotropicGraphs.Analyse("cubic lattice (T03 baseline)", cubic, rMax, 5, 25),
+            IsotropicGraphs.Analyse("Fibonacci spherical shells", fib, rMax, 5, 25),
+            IsotropicGraphs.Analyse("Poisson random geometric graph", pois, rMax, 5, 25),
+        };
+        var wide = new[]
+        {
+            IsotropicGraphs.Analyse("cubic lattice (T03 baseline)", cubic, rMax, 5, 35),
+            IsotropicGraphs.Analyse("Fibonacci spherical shells", fib, rMax, 5, 35),
+            IsotropicGraphs.Analyse("Poisson random geometric graph", pois, rMax, 5, 35),
+        };
+
+        var sb = new StringBuilder();
+        sb.AppendLine("T08 (Phase 2 / Test 2)  ISOTROPIC GRAPHS vs THE CUBIC LATTICE (shells 5..25, Rmax = 40)");
+        sb.AppendLine($"   point counts: cubic {cubic.Count}, Fibonacci {fib.Count}, Poisson {pois.Count}");
+        sb.AppendLine("   cone solid-angle fractions (14 cones): " + string.Join(", ", IsotropicGraphs.ConeFractions().Select(p => p.ToString("F4", CultureInfo.InvariantCulture))));
+        sb.AppendLine();
+        sb.AppendLine("   graph                         N/V_shell mean   sd      [min, max]      cone aniso  shot-noise  systematic  shell slope  accel slope");
+        foreach (var r in rows) sb.AppendLine(IsotropicGraphs.Output(r));
+        sb.AppendLine();
+        sb.AppendLine("   same three graphs, wide window 5..35 (radial slope comparison at equal window):");
+        foreach (var r in wide) sb.AppendLine(IsotropicGraphs.Output(r));
+        sb.AppendLine();
+        sb.AppendLine("   T03 baseline for reference (cubic lattice, 4 pi R^2 denominator, window 5..60):");
+        sb.AppendLine("     N/(4 pi R^2): R=5 1.305, R=10 1.081, R=20 1.048, R=40 1.014, R=60 1.025;");
+        sb.AppendLine("     log-log slope of the lattice acceleration 1/N(R): -1.947952 (ripple-limited).");
+        sb.AppendLine();
+        sb.AppendLine("   - cubic: the shell count ripples about the sphere volume (Gauss-sphere fluctuation, ~few %) when the" + Environment.NewLine + "     abscissa is the shell centre R+0.5; the T03 slope -1.947952 used the inner radius R, and the 1+1/R" + Environment.NewLine + "     factor of the shell volume accounts for most of that offset.");
+        sb.AppendLine("     and the 14 cones carry a SYSTEMATIC directional contrast (axis vs diagonal of the cube).");
+        sb.AppendLine("   - Fibonacci: the shell count equals sigma*V_shell to rounding; the cone anisotropy is small and");
+        sb.AppendLine("     purely quasi-uniform (low-discrepancy) with no systematic axis/diagonal bias.");
+        sb.AppendLine("   - Poisson: the shell count has Poisson noise 1/sqrt(N); the cone anisotropy equals the shot-noise");
+        sb.AppendLine("     level (no systematic component); its measured value is higher only because of finite sampling.");
+        Report("08_isotropic_graph_ripples", sb.ToString());
+
+        var csv = new List<string> { "graph,points,mean_ratio,sd_ratio,min_ratio,max_ratio,cone_anisotropy,shot_noise,systematic_anisotropy,shell_slope,acceleration_slope" };
+        foreach (var r in rows)
+        {
+            int nPts = r.Graph.StartsWith("cubic", StringComparison.Ordinal) ? cubic.Count
+                     : r.Graph.StartsWith("Fib", StringComparison.Ordinal) ? fib.Count : pois.Count;
+            csv.Add($"{r.Graph},{nPts},{F(r.MeanRatio, 6)},{E(r.SdRatio, 3)},{F(r.MinRatio, 5)},{F(r.MaxRatio, 5)}," +
+                    $"{E(r.ConeAnisotropy, 3)},{E(r.ShotNoise, 3)},{E(r.SystematicAnisotropy, 3)},{F(r.ShellSlope, 5)},{F(r.AccelerationSlope, 5)}");
+        }
+        Diagnostics.Csv("08_isotropic_graph_ripples.csv", csv[0], csv.Skip(1));
+
+        var cubicRow = rows[0]; var fibRow = rows[1]; var poisRow = rows[2];
+        // the cubic lattice has a systematic anisotropy well above the Fibonacci one
+        Assert.True(cubicRow.ConeAnisotropy > fibRow.ConeAnisotropy * 1.5,
+            $"cubic anisotropy {cubicRow.ConeAnisotropy} vs Fibonacci {fibRow.ConeAnisotropy}");
+        Assert.True(cubicRow.SystematicAnisotropy > fibRow.SystematicAnisotropy * 2.0,
+            $"cubic systematic {cubicRow.SystematicAnisotropy} vs Fibonacci {fibRow.SystematicAnisotropy}");
+        // Fibonacci shells follow the shell volume law closely (rounding only)
+        Assert.InRange(fibRow.SdRatio, 0.0, 0.02);
+        Assert.InRange(fibRow.MeanRatio, 0.99, 1.01);
+        // Poisson anisotropy is at the shot-noise level (no systematic bias)
+        Assert.InRange(poisRow.ConeAnisotropy, 0.6 * poisRow.ShotNoise, 1.5 * poisRow.ShotNoise);
+        Assert.True(poisRow.SystematicAnisotropy < 0.5 * poisRow.ConeAnisotropy);
+        // the shell-count slope is 2 in all graphs, and the cubic acceleration slope is the T03 value
+        Assert.InRange(fibRow.ShellSlope, 1.995, 2.005);
+        Assert.InRange(fibRow.AccelerationSlope, -2.005, -1.995);
+        Assert.InRange(poisRow.ShellSlope, 1.9, 2.1);
+        Assert.InRange(cubicRow.AccelerationSlope, -2.1, -1.8);
+        // wide-window comparison: the Fibonacci slope is closer to -2 than the cubic one
+        Assert.True(Math.Abs(wide[1].AccelerationSlope + 2.0) < Math.Abs(wide[0].AccelerationSlope + 2.0));
+    }
 }

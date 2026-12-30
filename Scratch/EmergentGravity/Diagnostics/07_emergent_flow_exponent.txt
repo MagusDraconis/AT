@@ -1,0 +1,78 @@
+T07 (Phase 2 / Test 1)  EMERGENT FLOW EXPONENT FROM A 3D CONSERVED-FLUX RANDOM WALK
+
+RULE: a central source injects 1 quantum per step; every quantum hops to a neighbour with
+      p(+-x) = 1/6 +- (d/2) r_hat_x  (same y, z);  absorbed at r >= Rmax; Q = 1 per step.
+      v_eff(R) = J(R) / rho(R),  J = net outward flux / area / step,  rho = quanta / volume.
+      No 1/r^2 force law and no hard-coded v(r) appears in the stepper; d(r) is the closure.
+
+A. 3D Monte Carlo walk (Rmax = 30..60, 10-24k steps):
+   --- diffusion (unbiased hopping, conservation only)
+   rule: diffusion (unbiased hopping, conservation only)   Rmax = 40
+   conservation: max |Phi_net(R) - Q| over the shells = 2.250E-003
+   window r in [2.0, 6.0]:  slope log v_eff = -0.97792  ->  m = 1.9558   (slope log rho = -1.0229)
+   R      rho(R)       J(R)          v_eff(R)
+     2   2.121E-001  1.989E-002    9.3799E-002
+     3   1.440E-001  8.839E-003    6.1398E-002
+     4   1.093E-001  4.972E-003    4.5475E-002
+     5   8.465E-002  3.182E-003    3.7588E-002
+     6   6.852E-002  2.208E-003    3.2218E-002
+     7   5.521E-002  1.621E-003    2.9368E-002
+     8   4.891E-002  1.242E-003    2.5394E-002
+     9   4.136E-002  9.821E-004    2.3744E-002
+    10   3.646E-002  7.951E-004    2.1808E-002
+    11   3.114E-002  6.578E-004    2.1125E-002
+    12   2.793E-002  5.529E-004    1.9794E-002
+    13   2.550E-002  4.709E-004    1.8464E-002
+    14   2.232E-002  4.067E-004    1.8224E-002
+
+   --- constant speed (constant bias)
+   rule: constant speed (constant bias)   Rmax = 30
+   conservation: max |Phi_net(R) - Q| over the shells = 8.750E-004
+   window r in [3.0, 12.0]:  slope log v_eff = -0.06816  ->  m = 0.1363   (slope log rho = -1.9318)
+   R      rho(R)       J(R)          v_eff(R)
+     2   3.372E-002  1.990E-002    5.9014E-001
+     3   2.199E-002  8.842E-003    4.0213E-001
+     4   1.310E-002  4.973E-003    3.7974E-001
+     5   8.464E-003  3.184E-003    3.7620E-001
+     6   6.015E-003  2.211E-003    3.6751E-001
+     7   4.254E-003  1.625E-003    3.8193E-001
+     8   3.447E-003  1.244E-003    3.6090E-001
+     9   2.703E-003  9.826E-004    3.6348E-001
+    10   2.240E-003  7.961E-004    3.5533E-001
+    11   1.801E-003  6.577E-004    3.6513E-001
+    12   1.521E-003  5.525E-004    3.6314E-001
+    13   1.348E-003  4.708E-004    3.4932E-001
+    14   1.154E-003  4.061E-004    3.5187E-001
+
+   --- energy conservation (v^2 = 2 Phi, discrete flux potential)
+   rule: energy conservation (v^2 = 2 Phi, discrete flux potential)   Rmax = 60
+   conservation: max |Phi_net(R) - Q| over the shells = 1.313E-003
+   window r in [4.0, 25.0]:  slope log v_eff = -0.61002  ->  m = 1.2200   (slope log rho = -1.3904)
+   R      rho(R)       J(R)          v_eff(R)
+     2   5.058E-002  1.990E-002    3.9339E-001
+     3   3.808E-002  8.842E-003    2.3221E-001
+     4   2.630E-002  4.975E-003    1.8915E-001
+     5   1.940E-002  3.185E-003    1.6413E-001
+     6   1.524E-002  2.210E-003    1.4508E-001
+     7   1.194E-002  1.624E-003    1.3602E-001
+     8   1.037E-002  1.243E-003    1.1991E-001
+     9   8.672E-003  9.826E-004    1.1331E-001
+    10   7.615E-003  7.957E-004    1.0449E-001
+    11   6.431E-003  6.577E-004    1.0227E-001
+    12   5.710E-003  5.526E-004    9.6785E-002
+    13   5.200E-003  4.708E-004    9.0538E-002
+    14   4.619E-003  4.058E-004    8.7859E-002
+
+
+B. Deterministic radial transport (continuum limit of the same walk, Rmax = 1e6):
+   diffusion (unbiased hopping, conservation only)                window [ 1000, 10000]:  m =   1.9911   (rho slope -1.0044)
+   constant speed (constant bias)                                 window [ 1000, 10000]:  m =  -0.0000   (rho slope -2.0000)
+   constant density (v ~ 1/r^2)                                   window [    8,    18]:  m =   3.9622   (rho slope -0.0189)
+   energy conservation (v^2 = 2 Phi, discrete flux potential)     window [ 1000, 10000]:  m =   1.0154   (rho slope -1.4923)
+
+C. The local coupling rule: v^2 = 2 Phi(r), Phi(R) = sum_{R'>=R} 1/R'^2 (discrete flux potential)
+   Phi(1) = 1.644934,  Phi(10) = 0.105166,  Phi(100) = 0.0100501,  Phi(1000) = 0.00100050
+   slope log Phi vs log r over [10, 100, 1000] = -1.01083  (the continuum limit is -1)
+   The potential 1/r (hence v^2 = 2 Phi ~ 1/r, m = 1) follows from the flux sum; BUT the identification
+   'kinetic energy = potential' (v^2 = 2 Phi) is an extra local rule. Without it: unbiased hopping
+   gives m = 2; constant density gives m = 4; constant speed gives m = 0.

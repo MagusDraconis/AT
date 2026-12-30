@@ -1,0 +1,125 @@
+rule,r_over_rs,density,flux_density,v_eff,v_eff_squared
+diffusion (unbiased hopping, conservation only),2.0,2.120698E-001,1.989188E-002,9.379876E-002,8.798207E-003
+diffusion (unbiased hopping, conservation only),3.0,1.439562E-001,8.838626E-003,6.139801E-002,3.769715E-003
+diffusion (unbiased hopping, conservation only),4.0,1.093288E-001,4.971727E-003,4.547498E-002,2.067974E-003
+diffusion (unbiased hopping, conservation only),5.0,8.465156E-002,3.181905E-003,3.758826E-002,1.412878E-003
+diffusion (unbiased hopping, conservation only),6.0,6.851921E-002,2.207584E-003,3.221847E-002,1.038030E-003
+diffusion (unbiased hopping, conservation only),7.0,5.521303E-002,1.621492E-003,2.936793E-002,8.624753E-004
+diffusion (unbiased hopping, conservation only),8.0,4.890958E-002,1.241999E-003,2.539378E-002,6.448442E-004
+diffusion (unbiased hopping, conservation only),9.0,4.136139E-002,9.820695E-004,2.374363E-002,5.637600E-004
+diffusion (unbiased hopping, conservation only),10.0,3.645732E-002,7.950784E-004,2.180847E-002,4.756094E-004
+diffusion (unbiased hopping, conservation only),11.0,3.113937E-002,6.578295E-004,2.112533E-002,4.462796E-004
+diffusion (unbiased hopping, conservation only),12.0,2.793452E-002,5.529322E-004,1.979386E-002,3.917971E-004
+diffusion (unbiased hopping, conservation only),13.0,2.550200E-002,4.708726E-004,1.846415E-002,3.409247E-004
+diffusion (unbiased hopping, conservation only),14.0,2.231599E-002,4.066926E-004,1.822427E-002,3.321241E-004
+diffusion (unbiased hopping, conservation only),15.0,1.985582E-002,3.542524E-004,1.784123E-002,3.183096E-004
+diffusion (unbiased hopping, conservation only),16.0,1.806493E-002,3.111603E-004,1.722455E-002,2.966852E-004
+diffusion (unbiased hopping, conservation only),17.0,1.633583E-002,2.757160E-004,1.687799E-002,2.848666E-004
+diffusion (unbiased hopping, conservation only),18.0,1.495373E-002,2.460546E-004,1.645440E-002,2.707474E-004
+diffusion (unbiased hopping, conservation only),19.0,1.340864E-002,2.208220E-004,1.646863E-002,2.712157E-004
+diffusion (unbiased hopping, conservation only),20.0,1.220270E-002,1.992048E-004,1.632466E-002,2.664944E-004
+diffusion (unbiased hopping, conservation only),21.0,1.093162E-002,1.806959E-004,1.652965E-002,2.732294E-004
+diffusion (unbiased hopping, conservation only),22.0,9.862028E-003,1.646629E-004,1.669666E-002,2.787783E-004
+diffusion (unbiased hopping, conservation only),23.0,8.991255E-003,1.506745E-004,1.675789E-002,2.808269E-004
+diffusion (unbiased hopping, conservation only),24.0,8.048808E-003,1.384230E-004,1.719795E-002,2.957695E-004
+diffusion (unbiased hopping, conservation only),25.0,7.288076E-003,1.276104E-004,1.750948E-002,3.065820E-004
+diffusion (unbiased hopping, conservation only),26.0,6.617021E-003,1.179315E-004,1.782245E-002,3.176396E-004
+diffusion (unbiased hopping, conservation only),27.0,5.906460E-003,1.093030E-004,1.850568E-002,3.424601E-004
+diffusion (unbiased hopping, conservation only),28.0,5.206917E-003,1.016351E-004,1.951925E-002,3.810010E-004
+diffusion (unbiased hopping, conservation only),29.0,4.603795E-003,9.464610E-005,2.055828E-002,4.226427E-004
+diffusion (unbiased hopping, conservation only),30.0,4.078383E-003,8.835310E-005,2.166376E-002,4.693184E-004
+diffusion (unbiased hopping, conservation only),31.0,3.551411E-003,8.277589E-005,2.330789E-002,5.432577E-004
+diffusion (unbiased hopping, conservation only),32.0,3.109985E-003,7.764438E-005,2.496616E-002,6.233089E-004
+diffusion (unbiased hopping, conservation only),33.0,2.633975E-003,7.295972E-005,2.769947E-002,7.672609E-004
+diffusion (unbiased hopping, conservation only),34.0,2.227909E-003,6.879132E-005,3.087708E-002,9.533941E-004
+diffusion (unbiased hopping, conservation only),35.0,1.821801E-003,6.489218E-005,3.561979E-002,1.268769E-003
+diffusion (unbiased hopping, conservation only),36.0,1.434486E-003,6.133329E-005,4.275627E-002,1.828099E-003
+diffusion (unbiased hopping, conservation only),37.0,1.062206E-003,5.807731E-005,5.467615E-002,2.989482E-003
+diffusion (unbiased hopping, conservation only),38.0,7.229815E-004,5.506083E-005,7.615801E-002,5.800043E-003
+diffusion (unbiased hopping, conservation only),39.0,4.063600E-004,5.227994E-005,1.286543E-001,1.655192E-002
+constant speed (constant bias),2.0,3.371546E-002,1.989685E-002,5.901405E-001,3.482658E-001
+constant speed (constant bias),3.0,2.198773E-002,8.841941E-003,4.021308E-001,1.617092E-001
+constant speed (constant bias),4.0,1.309579E-002,4.972970E-003,3.797380E-001,1.442009E-001
+constant speed (constant bias),5.0,8.464287E-003,3.184293E-003,3.762033E-001,1.415289E-001
+constant speed (constant bias),6.0,6.015465E-003,2.210762E-003,3.675130E-001,1.350658E-001
+constant speed (constant bias),7.0,4.254259E-003,1.624842E-003,3.819331E-001,1.458729E-001
+constant speed (constant bias),8.0,3.446610E-003,1.243864E-003,3.608950E-001,1.302452E-001
+constant speed (constant bias),9.0,2.703173E-003,9.825607E-004,3.634842E-001,1.321207E-001
+constant speed (constant bias),10.0,2.240363E-003,7.960731E-004,3.553322E-001,1.262610E-001
+constant speed (constant bias),11.0,1.801382E-003,6.577473E-004,3.651349E-001,1.333235E-001
+constant speed (constant bias),12.0,1.521420E-003,5.524832E-004,3.631366E-001,1.318682E-001
+constant speed (constant bias),13.0,1.347622E-003,4.707549E-004,3.493226E-001,1.220263E-001
+constant speed (constant bias),14.0,1.154140E-003,4.061090E-004,3.518717E-001,1.238137E-001
+constant speed (constant bias),15.0,9.883316E-004,3.535892E-004,3.577638E-001,1.279949E-001
+constant speed (constant bias),16.0,8.744401E-004,3.108106E-004,3.554396E-001,1.263373E-001
+constant speed (constant bias),17.0,7.851956E-004,2.754578E-004,3.508143E-001,1.230707E-001
+constant speed (constant bias),18.0,7.127881E-004,2.455481E-004,3.444896E-001,1.186731E-001
+constant speed (constant bias),19.0,6.313567E-004,2.204087E-004,3.491032E-001,1.218730E-001
+constant speed (constant bias),20.0,5.712995E-004,1.988939E-004,3.481430E-001,1.212036E-001
+constant speed (constant bias),21.0,5.194999E-004,1.803801E-004,3.472188E-001,1.205609E-001
+constant speed (constant bias),22.0,4.721539E-004,1.643752E-004,3.481390E-001,1.212007E-001
+constant speed (constant bias),23.0,4.340237E-004,1.502984E-004,3.462907E-001,1.199172E-001
+constant speed (constant bias),24.0,3.971693E-004,1.380690E-004,3.476326E-001,1.208484E-001
+constant speed (constant bias),25.0,3.667504E-004,1.272762E-004,3.470376E-001,1.204351E-001
+constant speed (constant bias),26.0,3.446717E-004,1.176887E-004,3.414516E-001,1.165892E-001
+constant speed (constant bias),27.0,3.222729E-004,1.091052E-004,3.385490E-001,1.146154E-001
+constant speed (constant bias),28.0,2.955091E-004,1.015146E-004,3.435244E-001,1.180090E-001
+constant speed (constant bias),29.0,2.549478E-004,9.463427E-005,3.711907E-001,1.377825E-001
+energy conservation (v^2 = 2 Phi, discrete flux potential),2.0,5.058104E-002,1.989810E-002,3.933905E-001,1.547561E-001
+energy conservation (v^2 = 2 Phi, discrete flux potential),3.0,3.807682E-002,8.841941E-003,2.322132E-001,5.392298E-002
+energy conservation (v^2 = 2 Phi, discrete flux potential),4.0,2.629971E-002,4.974525E-003,1.891475E-001,3.577678E-002
+energy conservation (v^2 = 2 Phi, discrete flux potential),5.0,1.940355E-002,3.184690E-003,1.641292E-001,2.693841E-002
+energy conservation (v^2 = 2 Phi, discrete flux potential),6.0,1.523545E-002,2.210347E-003,1.450792E-001,2.104798E-002
+energy conservation (v^2 = 2 Phi, discrete flux potential),7.0,1.193779E-002,1.623726E-003,1.360156E-001,1.850024E-002
+energy conservation (v^2 = 2 Phi, discrete flux potential),8.0,1.036991E-002,1.243476E-003,1.199119E-001,1.437885E-002
+energy conservation (v^2 = 2 Phi, discrete flux potential),9.0,8.671652E-003,9.825607E-004,1.133072E-001,1.283853E-002
+energy conservation (v^2 = 2 Phi, discrete flux potential),10.0,7.615081E-003,7.956752E-004,1.044868E-001,1.091749E-002
+energy conservation (v^2 = 2 Phi, discrete flux potential),11.0,6.430889E-003,6.577062E-004,1.022730E-001,1.045976E-002
+energy conservation (v^2 = 2 Phi, discrete flux potential),12.0,5.709765E-003,5.526213E-004,9.678531E-002,9.367396E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),13.0,5.200497E-003,4.708432E-004,9.053811E-002,8.197150E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),14.0,4.619094E-003,4.058299E-004,8.785919E-002,7.719237E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),15.0,4.194402E-003,3.534566E-004,8.426865E-002,7.101205E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),16.0,3.852912E-003,3.107329E-004,8.064885E-002,6.504237E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),17.0,3.522374E-003,2.752513E-004,7.814369E-002,6.106436E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),18.0,3.288264E-003,2.454867E-004,7.465541E-002,5.573431E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),19.0,3.031934E-003,2.203122E-004,7.266393E-002,5.280046E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),20.0,2.851138E-003,1.988939E-004,6.975950E-002,4.866388E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),21.0,2.645033E-003,1.804252E-004,6.821284E-002,4.652992E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),22.0,2.473718E-003,1.643752E-004,6.644862E-002,4.415420E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),23.0,2.349975E-003,1.503454E-004,6.397745E-002,4.093114E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),24.0,2.194805E-003,1.380776E-004,6.291112E-002,3.957809E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),25.0,2.071886E-003,1.272921E-004,6.143779E-002,3.774603E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),26.0,1.964646E-003,1.177402E-004,5.992950E-002,3.591545E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),27.0,1.848815E-003,1.091939E-004,5.906156E-002,3.488268E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),28.0,1.731110E-003,1.015653E-004,5.867063E-002,3.442242E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),29.0,1.643007E-003,9.465201E-005,5.760902E-002,3.318800E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),30.0,1.573902E-003,8.843047E-005,5.618548E-002,3.156809E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),31.0,1.503826E-003,8.278624E-005,5.505042E-002,3.030549E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),32.0,1.447125E-003,7.772695E-005,5.371128E-002,2.884902E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),33.0,1.376534E-003,7.311043E-005,5.311196E-002,2.820880E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),34.0,1.327372E-003,6.886016E-005,5.187707E-002,2.691230E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),35.0,1.271355E-003,6.500586E-005,5.113116E-002,2.614396E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),36.0,1.226156E-003,6.141005E-005,5.008340E-002,2.508347E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),37.0,1.174951E-003,5.811001E-005,4.945739E-002,2.446033E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),38.0,1.134377E-003,5.511594E-005,4.858699E-002,2.360695E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),39.0,1.102440E-003,5.227994E-005,4.742201E-002,2.248847E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),40.0,1.058757E-003,4.972349E-005,4.696402E-002,2.205620E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),41.0,1.016975E-003,4.728019E-005,4.649103E-002,2.161416E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),42.0,9.798869E-004,4.505274E-005,4.597749E-002,2.113929E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),43.0,9.440826E-004,4.298432E-005,4.553025E-002,2.073004E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),44.0,9.078143E-004,4.105269E-005,4.522146E-002,2.044980E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),45.0,8.717440E-004,3.924839E-005,4.502285E-002,2.027057E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),46.0,8.349508E-004,3.756519E-005,4.499091E-002,2.024182E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),47.0,8.007373E-004,3.598593E-005,4.494099E-002,2.019693E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),48.0,7.670572E-004,3.452372E-005,4.500802E-002,2.025722E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),49.0,7.278082E-004,3.313311E-005,4.552451E-002,2.072481E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),50.0,6.884580E-004,3.181507E-005,4.621207E-002,2.135556E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),51.0,6.504761E-004,3.057774E-005,4.700825E-002,2.209775E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),52.0,6.098968E-004,2.939091E-005,4.818998E-002,2.322274E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),53.0,5.663887E-004,2.829760E-005,4.996144E-002,2.496146E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),54.0,5.175049E-004,2.725924E-005,5.267436E-002,2.774589E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),55.0,4.639617E-004,2.628358E-005,5.665033E-002,3.209260E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),56.0,4.050182E-004,2.536120E-005,6.261742E-002,3.920942E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),57.0,3.303804E-004,2.448679E-005,7.411695E-002,5.493323E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),58.0,2.480427E-004,2.365709E-005,9.537508E-002,9.096406E-003
+energy conservation (v^2 = 2 Phi, discrete flux potential),59.0,1.518225E-004,2.286624E-005,1.506116E-001,2.268386E-002

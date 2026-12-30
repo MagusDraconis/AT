@@ -1,0 +1,4 @@
+graph,points,mean_ratio,sd_ratio,min_ratio,max_ratio,cone_anisotropy,shot_noise,systematic_anisotropy,shell_slope,acceleration_slope
+cubic lattice (T03 baseline),267730,0.996593,3.835E-002,0.88350,1.07561,3.973E-002,8.929E-002,1.839E-002,2.00312,-2.00312
+Fibonacci spherical shells,268079,0.999956,1.472E-004,0.99953,1.00023,1.363E-002,8.907E-002,3.678E-003,1.99871,-1.99871
+Poisson random geometric graph,267730,1.000192,2.066E-002,0.94933,1.03827,7.638E-002,8.907E-002,1.702E-002,1.99568,-1.99568
