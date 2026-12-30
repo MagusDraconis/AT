@@ -414,6 +414,45 @@ Console.WriteLine($"   v/c slopes Ft/Fr: flat naive {F(g08b.SlopeFtNaiveFlat, 3)
 Console.WriteLine($"   v/c slopes da/a : flat naive {F(g08b.SlopeDrNaiveFlat, 3)} linear {F(g08b.SlopeDrLinearFlat, 3)} accel {F(g08b.SlopeDrAccelFlat, 3)} | asym naive {F(g08b.SlopeDrNaiveAsym, 3)} linear {F(g08b.SlopeDrLinearAsym, 3)} accel {F(g08b.SlopeDrAccelAsym, 3)}");
 Console.WriteLine($"   delay fraction slope dln(frac)/dln(eps) = {F(g08b.SlopeDelayFractionAsym, 4)}");
 
+// =====================================================================================================
+// 15. G09: tensor field / 1PN EIH two-body dynamics
+// =====================================================================================================
+var g09 = Gflux.Core.Experiments.G09_TensorFieldAnd1PN.Run();
+
+WriteCsv("g09_eih_orbits.csv",
+    "case,initial_condition,m1,m2,separation,period_measured,period_kepler,semimajor_start,semimajor_after_1orbit,semimajor_end,da_over_a_per_orbit1,da_over_a_per_orbit_final,com_drift,com_drift_max,momentum0,momentum_drift,energy0,energy_change,energy_relative,angular_momentum0,angular_momentum_change,angular_momentum_relative,tangential_over_radial,orbits,steps",
+    g09.Orbits.Select(x =>
+        $"{x.Case},{x.InitialCondition},{F(x.M1, 3)},{F(x.M2, 3)},{F(x.Separation, 3)},{F(x.PeriodMeasured, 6)},{F(x.PeriodKepler, 6)},{F(x.SemiMajorStart, 6)},{F(x.SemiMajorAfter1, 6)},{F(x.SemiMajorEnd, 6)},{E(x.DriftPerOrbit1, 3)},{E(x.DriftPerOrbitFinal, 3)},{E(x.ComDrift, 3)},{E(x.ComDriftMax, 3)},{E(x.Momentum0, 3)},{E(x.MomentumDrift, 3)},{F(x.Energy0, 10)},{E(x.EnergyChange, 3)},{E(x.EnergyRelative, 3)},{F(x.AngularMomentum0, 10)},{E(x.AngularMomentumChange, 3)},{E(x.AngularMomentumRelative, 3)},{E(x.TangentialOverRadial, 3)},{x.Orbits},{x.Steps}"));
+
+WriteCsv("g09_precession.csv",
+    "a_over_rs,eccentricity,m1,m2,a_measured,e_measured,precession_per_orbit,one_pn_formula,ratio_to_1pn,exact_gr,orbits,perilhelia",
+    g09.Precession.Select(x =>
+        $"{F(x.A, 1)},{F(x.Ecc, 2)},{F(x.M1, 3)},{F(x.M2, 3)},{F(x.MeasuredA, 6)},{F(x.MeasuredE, 6)},{F(x.PrecessionMeasured, 9)},{F(x.Precession1Pn, 9)},{F(x.RatioTo1Pn, 6)},{F(x.ExactGr, 9)},{x.Orbits},{x.Perilhelia}"));
+
+WriteCsv("g09_ablation.csv",
+    "variant,precession_per_orbit,precession_1pn,ratio_to_1pn,momentum_violation,energy_violation",
+    g09.Ablation.Select(x =>
+        $"{x.Variant},{F(x.PrecessionPerOrbit, 6)},{F(x.Precession1Pn, 6)},{F(x.RatioTo1Pn, 5)},{E(x.MomentumViolation, 4)},{E(x.EnergyViolation, 4)}"));
+
+WriteCsv("g09_vc_comparison.csv",
+    "separation,epsilon_v_over_c,model,tangential_over_radial,da_over_a_per_orbit1,energy_relative",
+    g09.Scaling.Select(x =>
+        $"{F(x.Separation, 1)},{F(x.Epsilon, 6)},{x.Model},{E(x.TangentialOverRadial, 4)},{E(x.DriftPerOrbit1, 4)},{(double.IsNaN(x.EnergyRelative) ? "" : E(x.EnergyRelative, 4))}"));
+
+Console.WriteLine();
+Console.WriteLine("G09_TensorFieldAnd1PN (EIH 1PN equations of motion, G = c = 1, d = 20 r_s, 10 orbits)");
+foreach (var x in g09.Orbits)
+    Console.WriteLine($"   {x.Case,-11} {x.InitialCondition,-17} T {F(x.PeriodMeasured, 3)} (Kepler {F(x.PeriodKepler, 3)}), a {F(x.SemiMajorStart, 5)} -> {F(x.SemiMajorEnd, 6)} (da/a@1 {E(x.DriftPerOrbit1)}, @10 {E(x.DriftPerOrbitFinal)}), COM {E(x.ComDrift)}, dP {E(x.MomentumDrift)}, dE/E {E(x.EnergyRelative)}, dJ/J {E(x.AngularMomentumRelative)}, Ft/Fr {E(x.TangentialOverRadial)}");
+foreach (var x in g09.Precession)
+    Console.WriteLine($"   precession a = {F(x.A, 0)} e = {F(x.Ecc, 2)}: dphi/orbit {F(x.PrecessionMeasured, 6)} vs 3pi r_s/[a(1-e^2)] {F(x.Precession1Pn, 6)} (ratio {F(x.RatioTo1Pn, 5)}), exact GR {F(x.ExactGr, 6)}");
+foreach (var x in g09.Ablation)
+    Console.WriteLine($"   ablation {x.Variant,-44} dphi {F(x.PrecessionPerOrbit, 6),9} (ratio {F(x.RatioTo1Pn, 5),7}), max|dP/dt| {E(x.MomentumViolation)}, max|dE/dt| {E(x.EnergyViolation)}");
+Console.WriteLine("   v/c scaling (d = 20/40/80/160 r_s): EIH 1pn-circular drift " + string.Join(" / ", g09.Scaling.Where(z => z.Model == "eih_1pn_circular_ic").Select(z => E(z.DriftPerOrbit1)))
+    + "; EIH newtonian-IC drift " + string.Join(" / ", g09.Scaling.Where(z => z.Model == "eih_newtonian_ic").Select(z => E(z.DriftPerOrbit1))));
+Console.WriteLine("   v/c scaling G08 reference: naive " + string.Join(" / ", g09.Scaling.Where(z => z.Model == "g08_RetardedNaive").Select(z => E(z.DriftPerOrbit1)))
+    + "; linear " + string.Join(" / ", g09.Scaling.Where(z => z.Model == "g08_RetardedLinear").Select(z => E(z.DriftPerOrbit1)))
+    + "; accel " + string.Join(" / ", g09.Scaling.Where(z => z.Model == "g08_RetardedAccel").Select(z => E(z.DriftPerOrbit1))));
+
 Console.WriteLine();
 Console.WriteLine("CSV files written to " + diag);
 Console.WriteLine("Done.");

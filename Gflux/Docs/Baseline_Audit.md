@@ -644,6 +644,121 @@ $\times0.85$, light-body residual $\times1.54$–$3.65$, relative drift $\times1
 improves), and leaves the required packet content of G08 unchanged — position + velocity (+ acceleration),
 with the full retarded field needed for $O(\epsilon^5)$.
 
+### G09_TensorFieldAnd1PN
+
+The minimal energy–momentum (tensor) coupling for a self-consistent two-body theory: the Einstein–Infeld–Hoffmann
+1PN equations of motion,
+$$\mathbf a_i=-\frac{Gm_j}{r^2}\mathbf n_{ij}
++\frac{Gm_j}{c^2r^2}\Big[\mathbf n_{ij}\Big(-v_i^2-2v_j^2+4\,\mathbf v_i\!\cdot\!\mathbf v_j
++\tfrac32(\mathbf n_{ij}\!\cdot\!\mathbf v_j)^2+\frac{5Gm_i}{r}+\frac{4Gm_j}{r}\Big)
++(\mathbf v_i-\mathbf v_j)\big(4\,\mathbf n_{ij}\!\cdot\!\mathbf v_i-3\,\mathbf n_{ij}\!\cdot\!\mathbf v_j\big)\Big],$$
+$\mathbf n_{ij}=(\mathbf x_i-\mathbf x_j)/r$. Verified numerically (complex-step derivatives) to be the
+Euler–Lagrange acceleration of the harmonic-coordinate 1PN Lagrangian
+$$L=\tfrac12m_1v_1^2+\tfrac12m_2v_2^2+\frac{Gm_1m_2}{r}
++\frac1{c^2}\Big[\tfrac18(m_1v_1^4+m_2v_2^4)
++\frac{Gm_1m_2}{2r}\big(3(v_1^2+v_2^2)-7\,\mathbf v_1\!\cdot\!\mathbf v_2-(\mathbf n\!\cdot\!\mathbf v_1)(\mathbf n\!\cdot\!\mathbf v_2)\big)
+-\frac{G^2m_1m_2(m_1+m_2)}{2r^2}\Big]$$
+to $10^{-12}$ (for both bodies). Conservation diagnostics are the 1PN Noether charges of that Lagrangian:
+$E=\sum\mathbf v_i\!\cdot\!\mathbf p_i-L$, $\mathbf P=\sum\mathbf p_i$, $J=\sum\mathbf x_i\times\mathbf p_i$,
+$\mathbf p_i=\partial L/\partial\mathbf v_i$.
+
+**Task 1 — orbits, $d=20\,r_s$, 10 orbits, same masses as G08.** Two initial conditions: the G08 data
+("newtonian_ic", Newtonian circular speed) and the 1PN-consistent circular orbit ("1pn_circular_ic": the
+relative speed solved so that $a_{\rm rel}=-v_c^2/d$, velocities in the 1PN frame $\mathbf P=0$).
+
+| case | IC | $T$ meas | $T$ Kep | $a_0$ | $a(1\,{\rm orb})$ | $a_{\rm end}$ | $da/a$ @1 | $da/a$ @10 | COM | $\Delta P$ | $|\Delta E|/E$ | $|\Delta J|/J$ | $F_t/F_r$ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| equal | newtonian_ic | 949.008 | 794.767 | 20.000000 | 20.432061 | 20.08719 | $+2.160\times10^{-2}$ | $+4.360\times10^{-4}$ | 0 | 0 | $4.300\times10^{-3}$ | $1.119\times10^{-3}$ | $3.691\times10^{-3}$ |
+| equal | 1pn_circular_ic | 824.976 | 794.767 | 18.658537 | 18.658537 | 18.658537 | $-2.659\times10^{-12}$ | $-1.484\times10^{-12}$ | 0 | 0 | $1.394\times10^{-11}$ | $6.382\times10^{-12}$ | $-8.512\times10^{-13}$ |
+| asymmetric | newtonian_ic | 959.560 | 794.767 | 20.000000 | 20.526556 | 20.36085 | $+2.633\times10^{-2}$ | $+1.804\times10^{-3}$ | 0.1808 | $3.921\times10^{-5}$ | $5.442\times10^{-3}$ | $1.621\times10^{-3}$ | $3.472\times10^{-3}$ |
+| asymmetric | 1pn_circular_ic | 826.423 | 794.767 | 18.602261 | 18.602260 | 18.60217 | $-3.589\times10^{-8}$ | $-5.025\times10^{-7}$ | 0.0483 | $1.187\times10^{-5}$ | $8.730\times10^{-7}$ | $3.706\times10^{-6}$ | $1.098\times10^{-6}$ |
+
+* **1pn_circular_ic — the 1PN circular orbit is an exact stationary solution**: $a(t)$ constant to
+  $3\times10^{-12}$ (equal) / $5\times10^{-7}$ (asymmetric), $F_t/F_r\le10^{-6}$, $|\Delta E|/E\le9\times10^{-7}$,
+  $|\Delta J|/J\le4\times10^{-6}$, $|\Delta P|\le1.2\times10^{-5}$, COM drift $0$ / $0.048$. The 1PN circular
+  speed is **slower** than Newtonian ($v_c/v_N=0.9635$, $T=824.98$ vs Kepler $794.77$): at $v_N$ the 1PN
+  correction to the radial balance is $(3-\eta)(GM/c^2d)=2.75\times0.025=6.9\%$ in the force, so the
+  Newtonian osculating $a$ of the 1PN circular orbit (radius 20) is $18.66$, not 20.
+* **newtonian_ic — the G08 initial data are 1PN-eccentric**: the Newtonian circular speed in the 1PN dynamics
+  excites $e\approx0.07$ ($r$ oscillates $20\to23.7$), the orbit precesses $0.43$–$0.47$ rad/orbit, and the
+  polar-angle sweep time is $949$–$960$ (not the orbital period). $a(t)$ oscillates ($da/a$@1 orbit
+  $2.2/2.6\times10^{-2}$) but the average per-orbit drift over 10 orbits is 49× (equal) / 15× (asymmetric)
+  smaller — a **bounded oscillation, not a secular drift**.
+* **Conservation level**: $|\Delta P|$, $|\Delta E|/E$, $|\Delta J|/J$ are the $O((v/c)^2)$ truncation residual
+  of the 1PN-truncated Euler–Lagrange system (the 1PN-truncated dynamics is not exactly Hamiltonian with
+  respect to the truncated $L$): with the Newtonian IC it scales as $d^{-3.0}$
+  ($|\Delta E|/E=4.3\times10^{-3}\to5.2\times10^{-4}\to6.4\times10^{-5}\to7.9\times10^{-6}$ for
+  $d=20\to160\,r_s$). The COM drift for unequal masses (0.18) is the same effect: $\mathbf P$ has drifted to
+  $\sim3.5\times10^{-5}$ (2PN level) and the Newtonian centroid moves at $\mathbf P/M$ — 130× smaller than G08's
+  naive 6.26.
+
+**Task 1b — two-body perihelion precession** (equal masses $0.25/0.25$, $e=0.2$, initial condition solved by
+Newton iteration on the turning radii so that the 1PN orbit has the target $(a,e)$: $a_{\rm meas}=20.000/50.000/100.000$,
+$e_{\rm meas}=0.200$):
+
+| $a/r_s$ | $\Delta\phi$ meas | $3\pi r_s/[a(1-e^2)]$ | ratio | exact GR | 2PN+ excess |
+|---|---|---|---|---|---|
+| 20 | 0.485597 | 0.490875 | 0.98925 | 0.557082 | +13.5 % |
+| 50 | 0.196549 | 0.196349 | 1.00102 | 0.206060 | +4.9 % |
+| 100 | 0.098298 | 0.098175 | 1.00125 | 0.100538 | +2.4 % |
+
+The 1PN EIH precession reproduces $3\pi r_s/[a(1-e^2)]$ to 1.1 % at $20\,r_s$ and 0.1 % at $50,100\,r_s$; the
+exact GR value (2PN+ terms) exceeds it by 13.5 % / 4.9 % / 2.4 % — the same ratios as the G07 test-particle
+flow metric (1.135/1.050/1.024) — the 1PN truncation, not the dynamics, is the limitation.
+
+**Task 2 — term ablation** (eccentric equal-mass $a=20\,r_s$, $e=0.2$; charge violations measured on the
+asymmetric $0.45/0.05$ eccentric orbit as $\max|\dot P|$, $\max|\dot E|$ of the 1PN charges):
+
+| variant | $\Delta\phi$/orbit | ratio to 1PN | $\max|\dot P|$ | $\max|\dot E|$ |
+|---|---|---|---|---|
+| full EIH | 0.485597 | 0.98925 | $9.34\times10^{-8}$ | $6.84\times10^{-8}$ |
+| drop $(v_i-v_j)(4\,n\!\cdot\!v_i-3\,n\!\cdot\!v_j)$ | $-0.113063$ | $-0.22279$ | $3.60\times10^{-7}$ | $2.95\times10^{-7}$ |
+| drop $4\,v_i\!\cdot\!v_j$ | 0.287216 | 0.60282 | $1.03\times10^{-7}$ | $1.07\times10^{-7}$ |
+| drop $\tfrac32(n\!\cdot\!v_j)^2$ | 0.485681 | 0.98917 | $1.49\times10^{-7}$ | $6.78\times10^{-8}$ |
+| drop $5Gm_i/r+4Gm_j/r$ | 1.285015 | 2.22095 | $2.23\times10^{-6}$ | $2.01\times10^{-7}$ |
+| Newtonian only | 0.000000 | 0 | $4.38\times10^{-7}$ | $4.17\times10^{-7}$ |
+
+* **The gravitomagnetic (current–current, $g_{0i}$) velocity-difference term is essential**: removing it flips
+  the sign of the apsidal advance ($-0.113$ vs $+0.486$), raises $|\dot P|$ 3.9× and $|\dot E|$ 4.3×. It is
+  what makes the 1PN two-body dynamics momentum-conserving and supplies the vorticity/frame-dragging content
+  that G06's irrotational vortex lacked (the 1PN gravitomagnetic vector potential $A_i\propto\sum m\,v_i/r$ has
+  a nonzero curl).
+* The **$4\,\mathbf v_i\!\cdot\!\mathbf v_j$** current–current part carries ~40 % of the 1PN precession;
+  the **$(n\!\cdot\!v_j)^2$** convective term is negligible for quasi-circular orbits (0.02 %); the **1PN
+  potential** terms $5Gm_i/r+4Gm_j/r$ more than double the precession when removed and raise $|\dot P|$ 24×;
+  Newtonian only gives zero precession.
+
+**Task 2b — $v/c$ scaling sweep** (equal masses, 1 orbit, $d\in\{20,40,80,160\}\,r_s$,
+$\epsilon=\sqrt{M_{\rm tot}/d}$):
+
+| $d/r_s$ | $\epsilon$ | EIH 1pn-circular $da/a$ | EIH Newtonian-IC $da/a$ | G08 naive | G08 linear | G08 accel |
+|---|---|---|---|---|---|---|
+| 20 | 0.15811 | $-2.659\times10^{-12}$ | $+2.160\times10^{-2}$ | $+9.127\times10^{-1}$ | $+7.647\times10^{-3}$ | $-4.110\times10^{-3}$ |
+| 40 | 0.11180 | $-1.784\times10^{-12}$ | $+1.385\times10^{-3}$ | $+6.137\times10^{-1}$ | $+2.814\times10^{-3}$ | $-1.458\times10^{-3}$ |
+| 80 | 0.07906 | $-1.688\times10^{-12}$ | $+8.171\times10^{-5}$ | $+4.320\times10^{-1}$ | $+1.015\times10^{-3}$ | $-5.163\times10^{-4}$ |
+| 160 | 0.05590 | $-1.684\times10^{-12}$ | $+4.900\times10^{-6}$ | $+3.106\times10^{-1}$ | $+3.624\times10^{-4}$ | $-1.827\times10^{-4}$ |
+
+* EIH 1pn-circular: $|da/a|=2.7\times10^{-12}$ and $|F_t/F_r|\le8.5\times10^{-13}$ at every $d$ (integrator
+  tolerance), $|\Delta E|/E\le2\times10^{-12}$ — **the $O(\epsilon)$ and $O(\epsilon^3)$ aberration drifts of
+  G08 vanish completely**; no secular drift at 1PN order.
+* EIH Newtonian-IC: the bounded 1PN-eccentricity oscillation decays as $d^{-4.06}$ ($da/a$) and $d^{-2.03}$
+  ($F_t/F_r$) — a bounded conservative oscillation, not a secular force (at $d=20$ the drift already drops 49×
+  from orbit 1 to the 10-orbit average).
+
+**Which term kills each failure mode of G06–G08b.** (i) G06's missing vorticity/frame-dragging is the
+gravitomagnetic $g_{0i}$ coupling: the $\mathbf v_i\cdot\mathbf v_j$ and $(\mathbf v_i-\mathbf v_j)(\mathbf n\cdot\mathbf v)$
+terms — without the latter the apsidal advance has the wrong sign. (ii) G07/G08's $O(v/c)$ aberration is
+cancelled by the same velocity terms: the coefficient $4\,\mathbf n\!\cdot\!\mathbf v_i-3\,\mathbf n\!\cdot\!\mathbf v_j$
+is the 1PN aberration cancellation, so the 1PN momentum is conserved to 2PN ($|\Delta P|\le4\times10^{-5}$) for
+**unequal masses too** — the COM drift drops from 6.26 (G08 naive) to 0.048 (1PN circular) / 0.18 (Newtonian IC,
+2PN truncation). (iii) G08's $O(\epsilon^3)$ residual and its COM drift are the signature of a
+*position*-extrapolated force; the EIH acceleration is velocity-dependent (and the 1PN Lagrangian contains
+$\mathbf v^4$ and $\mathbf v_i\!\cdot\!\mathbf v_j$ terms), which removes it at $O(\epsilon^3)$. (iv) What the
+1PN EIH still cannot supply is $O(\epsilon^5)$ radiation reaction — that needs a dynamical field equation
+(G11).
+
+See `Docs/Final_Synthesis.md` for the G01–G09 summary.
+
 ### Carried over from the EmergentGravity prototype (commits bba3a1a1, 65392e4f)
 
 | finding | measurement |
@@ -748,3 +863,18 @@ with the full retarded field needed for $O(\epsilon^5)$.
     $p\cdot d\ln(\Delta t/d)/d\ln\epsilon$ ($1.020/2.977/2.991\to1.087/3.169/3.187$) because the
     fractional delay decays with $d$ — so the one-way asymmetry adds only a Shapiro-like timing shift and
     does not repair the missing velocity/acceleration (and field) dependence of G08.
+15. **The 1PN two-body sector is a tensor (velocity-dependent) structure, not a scalar retarded potential
+    (G09).** The EIH 1PN equations of motion (verified to be the Euler–Lagrange acceleration of the harmonic
+    1PN Lagrangian to $10^{-12}$) reproduce the 1PN precession $3\pi r_s/[a(1-e^2)]$ to 1.1 % at $20\,r_s$
+    and 0.1 % at $50$–$100\,r_s$, conserve the 1PN Noether charges to the $O((v/c)^2)$ truncation residual,
+    and remove every $O(\epsilon)$ / $O(\epsilon^3)$ aberration residual of G08 (circular-orbit drift
+    $2.7\times10^{-12}$ vs $0.91$ / $7.6\times10^{-3}$ / $-4.1\times10^{-3}$). The term ablation shows the
+    gravitomagnetic ($g_{0i}$) velocity-difference term $(v_i-v_j)(4\,n\!\cdot\!v_i-3\,n\!\cdot\!v_j)$ is
+    *essential* — without it the apsidal advance changes sign ($-0.113$ vs $+0.486$) and $|\dot P|$ rises 3.9×
+    — and the $4\,\mathbf v_i\!\cdot\!\mathbf v_j$ part carries 40 % of the precession. **But the 1PN sector is
+    assumed, not derived from the Gflux flux primitives**: the EIH/Lagrangian is imported from GR's PN
+    expansion (harmonic gauge, including the $g_{00}$, $g_{0i}$, $g_{ij}$ 1PN terms), the velocity-dependent
+    coupling has no derivation from the graph Laplacian / flux rules, and it still cannot reach the observed
+    $O(\epsilon^5)$ radiation-reaction order — which needs a dynamical field equation (G11). A viable
+    emergent gravity must therefore derive (or at least motivate) the gravitomagnetic $g_{0i}$ sector from its
+    primitives — G13 (vorticity/twist current) and G14 (discrete action) are the open items.

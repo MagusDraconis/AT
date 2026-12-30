@@ -1,0 +1,7 @@
+variant,precession_per_orbit,precession_1pn,ratio_to_1pn,momentum_violation,energy_violation
+full_eih,0.485597,0.490875,0.98925,9.3362E-008,6.8364E-008
+drop_gravitomagnetic_velocity_difference,-0.113063,0.507493,-0.22279,3.6032E-007,2.9535E-007
+drop_current_current_4v1v2,0.287216,0.476458,0.60282,1.0332E-007,1.0733E-007
+drop_convective_nv2sq,0.485681,0.491000,0.98917,1.4926E-007,6.7796E-008
+drop_1pn_potential,1.285015,0.578588,2.22095,2.2288E-006,2.0119E-007
+newtonian_only,0.000000,0.549632,0.00000,4.3797E-007,4.1726E-007

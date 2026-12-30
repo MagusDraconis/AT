@@ -19,6 +19,7 @@ Geometric units throughout: $c = G = 1$, $r_s = 2M = 1$ unless a test states oth
 | `Gflux.Tests/` | xUnit v3 regression tests locking the known GR benchmarks and every milestone |
 | `Gflux.Sim/` | Console runner: executes the experiments, writes CSV diagnostics into `Diagnostics/` |
 | `Docs/Baseline_Audit.md` | Established GR equations, emergent results, open mathematical assumptions |
+| `Docs/Final_Synthesis.md` | Synthesis of the complete G01–G09 arc: what works, what was refuted, what minimal structure a viable emergent gravity must have |
 | `Docs/Roadmap.md` | This file |
 
 ## Ground rules
@@ -44,11 +45,12 @@ Geometric units throughout: $c = G = 1$, $r_s = 2M = 1$ unless a test states oth
 | **G07** | **Two-body dynamics** — perihelion precession of a test particle in the G03/G04 flow metric (Newtonian, acoustic flow, exact Schwarzschild: $3.6$–$5.3\times10^{-5}$ agreement, $1/[a(1-e^2)]$ scaling); two-body orbits under linear superposition (Kepler III, COM, $E$, $L$ conserved) vs naive retarded force $c_{\rm flux}=c$ (outspiral, energy/angular-momentum growth, COM drift for unequal masses) | **done** |
 | **G08** | **Aberration cancellation** — four force-evaluation modes on the G07 two-body orbit (instantaneous, retarded, linear and quadratic position extrapolation): residual $F_t/F_r$ and drift scaling with $v/c$ (naive $\epsilon^1$, linear and quadratic $\epsilon^3$ with coefficients $+1/3$ / $-1/6$), COM conservation, required packet content (position, +velocity, +acceleration, full retarded field) | **done** |
 | **G08b** | **Asymmetric retardation** — replace the flat delay $\Delta t=r/c$ by the Gflux one-way delay $\int ds/(c+\mathbf v_{\rm flow}\cdot\hat{\mathbf s})$ (G04 regularized core $r_0=2\,r_s$, flow evaluated at the moment the ray passes): static delays (equal $+11.9\%$, unequal $-15.1\%$ / $+54.2\%$, $\pm\sqrt d$, log growth for equal masses), the three G08 orbit modes re-run (residual rescaled by $(\Delta t_{\rm asym}/\Delta t_{\rm flat})^p$, $p=1/3$, to $<1\%$; COM drift improves for unequal masses), $v/c$ scaling slopes shifted only by the decaying delay fraction ($1.020/2.977/2.991\to1.087/3.169/3.187$) | **done** |
-| G09 | Discrete action: show the Poisson equation is the stationarity condition of a discrete action $\tfrac12\sum c_{ij}(\Phi_i-\Phi_j)^2-Q\Phi_0$ so the rule is derived, not postulated | next |
-| G10 | Derive the optical/effective metric ($h_{rr}$, $h_{\varphi\varphi}$) from the graph conductances instead of the acoustic-medium interpretation | open |
-| G11 | Time-dependent discrete Poisson (discrete wave equation) → dynamical $v(r,t)$ | open |
+| **G09** | **Tensor field and 1PN** — Einstein–Infeld–Hoffmann 1PN two-body dynamics (verified against the harmonic 1PN Lagrangian): circular 1PN orbit stationary to $3\times10^{-12}$, perihelion precession $0.4856/0.1965/0.0983$ vs $3\pi r_s/[a(1-e^2)]$ (ratios $0.989/1.001/1.001$, exact GR $13.5/4.9/2.4\%$ higher), no $O(\epsilon)$/$O(\epsilon^3)$ drift (EIH circular grid $2.7\times10^{-12}$ vs G08 $0.91/7.6\times10^{-3}/-4.1\times10^{-3}$), 1PN Noether charges conserved to the $O((v/c)^2)$ truncation residual, term ablation (removing the gravitomagnetic velocity-difference term flips the precession sign, removing $4v_i\cdot v_j$ costs 40 %) | **done** |
+| G10 | Optical metric from the graph conductances instead of the acoustic-medium interpretation | open |
+| G11 | Time-dependent discrete Poisson (discrete wave equation) → dynamical $v(r,t)$ and $O((v/c)^5)$ radiation reaction | open |
 | G12 | Multi-body non-linear solver with regularized cores (G02 two-body + G04 core) | open |
-| G13 | Derive rotation (twist current) from the graph conductances instead of the phenomenological vortex profile | open |
+| G13 | Vorticity / twist current from the graph conductances (frame dragging beyond the phenomenological vortex profile) | open |
+| G14 | Discrete action: show the Poisson equation is the stationarity condition of a discrete action $\tfrac12\sum c_{ij}(\Phi_i-\Phi_j)^2-Q\Phi_0$ so the rule is derived, not postulated | next |
 
 ## How to run
 

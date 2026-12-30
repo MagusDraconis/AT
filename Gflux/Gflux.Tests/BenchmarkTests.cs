@@ -1019,4 +1019,141 @@ public sealed class BenchmarkTests
                 $"{x.Case}/{x.Mode}/{x.DelayModel}: dL {x.AngularMomentumChange} vs drift {x.DriftPerOrbit1}");
         }
     }
+
+    // =====================================================================================================
+    // 16. G09_TensorFieldAnd1PN  (EIH 1PN two-body dynamics: Noether charges, precession, term ablation)
+    // =====================================================================================================
+    private static readonly Lazy<Gflux.Core.Experiments.G09Result> G09Shared =
+        new(() => Gflux.Core.Experiments.G09_TensorFieldAnd1PN.Run());
+
+    [Fact]
+    public void G09_TensorFieldAnd1PN()
+    {
+        var r = G09Shared.Value;
+        var g08 = G08Shared.Value;
+
+        var sb = new System.Text.StringBuilder();
+        sb.AppendLine("G09_TensorFieldAnd1PN — Einstein–Infeld–Hoffmann 1PN equations of motion (G = c = 1, r_s = 2 G M_tot = 1)");
+        sb.AppendLine("Task 1: two-body orbits, d = 20 r_s, 10 orbits — Newtonian IC (as G08) and 1PN-circular IC");
+        sb.AppendLine("   case        IC                 T_meas     T_Kep    a0       a(1 orb)   a_end      da/a@1orb    da/a@10orb   COM drift   dP         dE/E        dJ/J        Ft/Fr");
+        foreach (var x in r.Orbits)
+            sb.AppendLine($"   {x.Case,-11} {x.InitialCondition,-17} {F(x.PeriodMeasured, 3),9} {F(x.PeriodKepler, 3),8}  {F(x.SemiMajorStart, 6)} {F(x.SemiMajorAfter1, 9)}  {F(x.SemiMajorEnd, 7)}  {E(x.DriftPerOrbit1),10}  {E(x.DriftPerOrbitFinal),10}  {E(x.ComDrift),10}  {E(x.MomentumDrift),10}  {E(x.EnergyRelative),10}  {E(x.AngularMomentumRelative),10}  {E(x.TangentialOverRadial)}");
+        sb.AppendLine("Task 1b: two-body perihelion precession, equal masses (0.25/0.25), e = 0.2, 1PN-consistent initial condition");
+        sb.AppendLine("   a/r_s   e     a_meas      e_meas      dphi/orbit    1PN 3pi r_s/[a(1-e^2)]   ratio     exact GR      orbits");
+        foreach (var x in r.Precession)
+            sb.AppendLine($"   {F(x.A, 1),5}  {F(x.Ecc, 2)}  {F(x.MeasuredA, 5)}   {F(x.MeasuredE, 5)}   {F(x.PrecessionMeasured, 7)}      {F(x.Precession1Pn, 7)}             {F(x.RatioTo1Pn, 6)}   {F(x.ExactGr, 7)}      {x.Perilhelia}");
+        sb.AppendLine("Task 2: term ablation (eccentric equal-mass a = 20 r_s, e = 0.2; charge violation on the asymmetric 0.45/0.05 pair)");
+        sb.AppendLine("   variant                                        dphi/orbit   ratio to 1PN   max|dP/dt|   max|dE/dt|");
+        foreach (var x in r.Ablation)
+            sb.AppendLine($"   {x.Variant,-44} {F(x.PrecessionPerOrbit, 6),10}   {F(x.RatioTo1Pn, 6),9}     {E(x.MomentumViolation),10}   {E(x.EnergyViolation),10}");
+        sb.AppendLine("Task 2b: v/c scaling sweep (equal masses, 1 orbit) — 1PN EIH vs the G08 retarded-force models");
+        sb.AppendLine("      d/r_s    eps        model                     Ft/Fr          da/a@1orb     dE/E");
+        foreach (var x in r.Scaling)
+            sb.AppendLine($"   {F(x.Separation, 0),6}   {F(x.Epsilon, 5)}   {x.Model,-25} {E(x.TangentialOverRadial),10}  {E(x.DriftPerOrbit1),10}   {(double.IsNaN(x.EnergyRelative) ? "        -" : E(x.EnergyRelative))}");
+        _output.WriteLine(sb.ToString());
+
+        Gflux.Core.Experiments.G09OrbitRow O(string cs, string ic) =>
+            r.Orbits.First(x => x.Case == cs && x.InitialCondition == ic);
+        Gflux.Core.Experiments.G09ScalingRow S(double d, string model) =>
+            r.Scaling.First(x => Math.Abs(x.Separation - d) < 1e-9 && x.Model == model);
+        Gflux.Core.Experiments.G09AblationRow A(string variant) =>
+            r.Ablation.First(x => x.Variant == variant);
+
+        // ---- Task 1: the 1PN-circular orbit is an exact stationary solution of the EIH equations ----
+        foreach (string cs in new[] { "equal", "asymmetric" })
+        {
+            var c = O(cs, "1pn_circular_ic");
+            Assert.True(Math.Abs(c.DriftPerOrbit1) < 1e-5, $"{cs}: circular drift {c.DriftPerOrbit1}");
+            Assert.True(Math.Abs(c.DriftPerOrbitFinal) < 1e-5, $"{cs}: circular final drift {c.DriftPerOrbitFinal}");
+            Assert.True(Math.Abs(c.TangentialOverRadial) < 1e-5, $"{cs}: circular Ft/Fr {c.TangentialOverRadial}");
+            Assert.True(c.EnergyRelative < 1e-5, $"{cs}: circular dE/E {c.EnergyRelative}");
+            Assert.True(c.AngularMomentumRelative < 1e-4, $"{cs}: circular dJ/J {c.AngularMomentumRelative}");
+            Assert.True(c.MomentumDrift < 1e-4, $"{cs}: circular dP {c.MomentumDrift}");
+            // the 1PN circular speed is slower than the Newtonian one: T = 2 pi d / v_c is 3.8-4.0 % longer than Kepler
+            Assert.InRange(c.PeriodMeasured / c.PeriodKepler, 1.03, 1.05);
+            // Newtonian osculating a of the 1PN circular orbit (radius d = 20) is (1 - (3-eta) eps / 2)^2 * ... ~ 18.6
+            Assert.InRange(c.SemiMajorStart, 18.5, 18.7);
+        }
+        // equal masses: the Newtonian centroid is exactly fixed (P = 0 identically)
+        Assert.True(O("equal", "newtonian_ic").ComDrift < 1e-12);
+        Assert.True(O("equal", "1pn_circular_ic").ComDrift < 1e-12);
+
+        // ---- Task 1: Newtonian IC (the G08 initial data): bounded 1PN eccentricity oscillation, no secular drift ----
+        foreach (string cs in new[] { "equal", "asymmetric" })
+        {
+            var n = O(cs, "newtonian_ic");
+            Assert.True(n.DriftPerOrbit1 > 0.0, $"{cs}: Newtonian-IC drift {n.DriftPerOrbit1}");
+            Assert.True(Math.Abs(n.DriftPerOrbitFinal) < 0.1 * n.DriftPerOrbit1,
+                $"{cs}: Newtonian-IC drift must be bounded: @1 {n.DriftPerOrbit1}, @10 {n.DriftPerOrbitFinal}");
+            // 1PN energy / angular momentum are conserved up to the O((v/c)^2) truncation residual of the EIH system
+            Assert.True(n.EnergyRelative < 1e-2, $"{cs}: Newtonian-IC dE/E {n.EnergyRelative}");
+            Assert.True(n.AngularMomentumRelative < 1e-2, $"{cs}: Newtonian-IC dJ/J {n.AngularMomentumRelative}");
+            Assert.True(n.MomentumDrift < 1e-4, $"{cs}: Newtonian-IC dP {n.MomentumDrift}");
+            Assert.True(n.ComDrift < 0.25, $"{cs}: Newtonian-IC COM drift {n.ComDrift}");
+            // the 1PN eccentricity is large at d = 20 r_s: the period of the angle sweep is far from Kepler
+            Assert.True(n.PeriodMeasured > 1.15 * n.PeriodKepler, $"{cs}: Newtonian-IC T {n.PeriodMeasured}");
+        }
+
+        // ---- Task 1b: perihelion precession matches 3 pi r_s / [a (1 - e^2)] ----
+        Assert.Equal(3, r.Precession.Length);
+        foreach (var x in r.Precession)
+        {
+            Assert.True(Math.Abs(x.MeasuredA - x.A) < 1e-3, $"a_meas {x.MeasuredA} vs {x.A}");
+            Assert.True(Math.Abs(x.MeasuredE - x.Ecc) < 1e-3, $"e_meas {x.MeasuredE} vs {x.Ecc}");
+            Assert.True(Math.Abs(x.RatioTo1Pn - 1.0) < 0.015, $"a={x.A}: precession ratio {x.RatioTo1Pn}");
+            // the exact GR precession exceeds the 1PN one (2PN terms are positive and decay with a)
+            Assert.True(x.ExactGr > x.PrecessionMeasured * 0.99);
+        }
+        // 2PN correction shrinks with a: (exact - 1PN)/1PN = 13.5 % at 20 r_s, 4.9 % at 50 r_s, 2.4 % at 100 r_s
+        Assert.InRange(r.Precession[0].ExactGr / r.Precession[0].Precession1Pn - 1.0, 0.10, 0.17);
+        Assert.InRange(r.Precession[1].ExactGr / r.Precession[1].Precession1Pn - 1.0, 0.035, 0.065);
+        Assert.InRange(r.Precession[2].ExactGr / r.Precession[2].Precession1Pn - 1.0, 0.015, 0.035);
+
+        // ---- Task 2: term ablation — what each piece of the EIH equation does ----
+        var full = A("full_eih");
+        var noGm = A("drop_gravitomagnetic_velocity_difference");
+        var noV1V2 = A("drop_current_current_4v1v2");
+        var noNv = A("drop_convective_nv2sq");
+        var noPot = A("drop_1pn_potential");
+        var newt = A("newtonian_only");
+        Assert.True(Math.Abs(full.RatioTo1Pn - 1.0) < 0.015, $"full ratio {full.RatioTo1Pn}");
+        // the gravitomagnetic (current-current g_0i) velocity-difference term is essential: without it the
+        // apsidal advance changes sign
+        Assert.True(noGm.PrecessionPerOrbit < 0.0, $"drop velocity-difference: dphi {noGm.PrecessionPerOrbit}");
+        Assert.True(Math.Abs(noGm.RatioTo1Pn) > 0.15 && noGm.RatioTo1Pn < 0.0);
+        // the 4 v1.v2 current-current part carries ~40 % of the 1PN precession
+        Assert.True(noV1V2.RatioTo1Pn > 0.5 && noV1V2.RatioTo1Pn < 0.7, $"drop 4v1v2 ratio {noV1V2.RatioTo1Pn}");
+        // the (n.v)^2 convective term is negligible for this orbit
+        Assert.True(Math.Abs(noNv.PrecessionPerOrbit - full.PrecessionPerOrbit) < 1e-3);
+        // the 1PN potential terms more than double the precession when removed
+        Assert.True(noPot.RatioTo1Pn > 2.0, $"drop 1PN potential ratio {noPot.RatioTo1Pn}");
+        // Newtonian only: no precession at all
+        Assert.True(Math.Abs(newt.PrecessionPerOrbit) < 1e-6, $"Newtonian precession {newt.PrecessionPerOrbit}");
+        // charge violation: the full EIH conserves the 1PN charges to the 2PN truncation residual; removing
+        // the velocity-difference or the potential terms breaks it
+        Assert.True(full.MomentumViolation < 2e-7, $"full |dP/dt| {full.MomentumViolation}");
+        Assert.True(noGm.MomentumViolation > 2.0 * full.MomentumViolation, $"drop velocity-diff |dP/dt| {noGm.MomentumViolation}");
+        Assert.True(noPot.MomentumViolation > 10.0 * full.MomentumViolation, $"drop potential |dP/dt| {noPot.MomentumViolation}");
+        Assert.True(noPot.EnergyViolation > 2.0 * full.EnergyViolation, $"drop potential |dE/dt| {noPot.EnergyViolation}");
+
+        // ---- Task 2: the 1PN EIH has no aberration drift at all: orders eps^1 and eps^3 are gone ----
+        foreach (double d in new[] { 20.0, 40.0, 80.0, 160.0 })
+        {
+            var e1 = S(d, "eih_1pn_circular_ic");
+            var e2 = S(d, "eih_newtonian_ic");
+            var naive = S(d, "g08_RetardedNaive");
+            var lin = S(d, "g08_RetardedLinear");
+            var acc = S(d, "g08_RetardedAccel");
+            // 1PN circular: drift at integrator tolerance (vs G08 O(eps) 0.31..0.91 and O(eps^3) 4e-4..8e-3)
+            Assert.True(Math.Abs(e1.DriftPerOrbit1) < 1e-9, $"d={d}: EIH circular drift {e1.DriftPerOrbit1}");
+            Assert.True(Math.Abs(e1.TangentialOverRadial) < 1e-9, $"d={d}: EIH circular Ft/Fr {e1.TangentialOverRadial}");
+            Assert.True(e1.EnergyRelative < 1e-9, $"d={d}: EIH circular dE/E {e1.EnergyRelative}");
+            Assert.True(Math.Abs(naive.DriftPerOrbit1) > 1e5 * Math.Abs(e1.DriftPerOrbit1),
+                $"d={d}: G08 naive drift {naive.DriftPerOrbit1} vs EIH {e1.DriftPerOrbit1}");
+            Assert.True(Math.Abs(lin.DriftPerOrbit1) > 1e3 * Math.Abs(e1.DriftPerOrbit1));
+            Assert.True(Math.Abs(acc.DriftPerOrbit1) > 1e3 * Math.Abs(e1.DriftPerOrbit1));
+            // with the Newtonian initial data the orbit is 1PN-eccentric: the drift is a bounded O(eps^4) oscillation
+            Assert.True(Math.Abs(e2.DriftPerOrbit1) < 0.1 * naive.DriftPerOrbit1, $"d={d}: EIH newtonian-IC drift {e2.DriftPerOrbit1}");
+        }
+    }
 }
