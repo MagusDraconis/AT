@@ -138,49 +138,61 @@ public static class G01_DiscreteLaplacianClosure
         return Math.Abs(s * r - 1.0);
     }
 
-    /// <summary>Find the maximum of f(r) = (1 - v^2(r)) / r^2 for the solved flow: photon sphere and b_c.</summary>
+    /// <summary>Photon sphere and critical impact parameter for the solved (1D radial) flow.</summary>
     public static (double PhotonSphere, double CriticalB) PhotonSphereAndCriticalB(PoissonSolution sol)
+        => PhotonSphereAndCriticalB(r => sol.V2AndDerivative(r).V2);
+
+    /// <summary>
+    /// Find the maximum of f(r) = (1 - v^2(r)) / r^2 for a flow v^2(r): the photon sphere r_ph and
+    /// b_c = 1 / sqrt(max f). Only the flow table is used (no analytic formula enters).
+    /// </summary>
+    public static (double PhotonSphere, double CriticalB) PhotonSphereAndCriticalB(Func<double, double> v2At,
+        double lo = 1.0005, double hi = 8.0)
     {
         double bestR = 1.5, bestF = -1.0;
         int n = 40000;
-        double lo = 1.0005, hi = 8.0;
         for (int i = 0; i <= n; i++)
         {
             double r = lo * Math.Pow(hi / lo, (double)i / n);
-            double f = (1.0 - sol.V2AndDerivative(r).V2) / (r * r);
+            double f = (1.0 - v2At(r)) / (r * r);
             if (f > bestF) { bestF = f; bestR = r; }
         }
-        // refine by golden-section search around the bracket
+        // bracket the maximum around the best sample and refine by golden-section search
         double a = bestR * 0.99, c = bestR * 1.01;
         double gr = 0.5 * (Math.Sqrt(5.0) - 1.0);
         double x1 = c - gr * (c - a), x2 = a + gr * (c - a);
-        double f1 = (1.0 - sol.V2AndDerivative(x1).V2) / (x1 * x1);
-        double f2 = (1.0 - sol.V2AndDerivative(x2).V2) / (x2 * x2);
+        double f1 = (1.0 - v2At(x1)) / (x1 * x1);
+        double f2 = (1.0 - v2At(x2)) / (x2 * x2);
         for (int i = 0; i < 100; i++)
         {
             if (f1 < f2)
             {
                 a = x1; x1 = x2; f1 = f2; x2 = a + gr * (c - a);
-                f2 = (1.0 - sol.V2AndDerivative(x2).V2) / (x2 * x2);
+                f2 = (1.0 - v2At(x2)) / (x2 * x2);
             }
             else
             {
                 c = x2; x2 = x1; f2 = f1; x1 = c - gr * (c - a);
-                f1 = (1.0 - sol.V2AndDerivative(x1).V2) / (x1 * x1);
+                f1 = (1.0 - v2At(x1)) / (x1 * x1);
             }
         }
         double rPh = 0.5 * (a + c);
-        double fMax = (1.0 - sol.V2AndDerivative(rPh).V2) / (rPh * rPh);
+        double fMax = (1.0 - v2At(rPh)) / (rPh * rPh);
         return (rPh, 1.0 / Math.Sqrt(fMax));
     }
 
-    /// <summary>
-    /// Ray tracing with the solved flow: the general GP null orbit equation
-    ///     u'' = -u (1 - v^2(1/u)) - (1/2) dv^2/dr
-    /// integrated with the adaptive RK4 stepper.
-    /// </summary>
+    /// <summary>Ray tracing with the solved flow (v^2 table from the discrete Poisson solution).</summary>
     public static (double Alpha, double RMin, bool Captured) DeflectSolved(PoissonSolution sol, double b,
         double tolerance = 1e-12, int maxSteps = 2_000_000)
+        => DeflectFlow(r => sol.V2AndDerivative(r), b, tolerance, maxSteps);
+
+    /// <summary>
+    /// Ray tracing with any flow v^2(r): the general GP null orbit equation
+    ///     u'' = -u (1 - v^2(1/u)) - (1/2) dv^2/dr
+    /// integrated with the adaptive RK4 stepper. <paramref name="flow"/> returns (v^2, dv^2/dr).
+    /// </summary>
+    public static (double Alpha, double RMin, bool Captured) DeflectFlow(Func<double, (double V2, double DV2Dr)> flow,
+        double b, double tolerance = 1e-12, int maxSteps = 2_000_000)
     {
         double u = 0.0, w = 1.0 / b, phi = 0.0, uMax = 0.0;
         double h = 1e-3;
@@ -189,7 +201,7 @@ public static class G01_DiscreteLaplacianClosure
         {
             if (uu <= 0.0) return (ww, 0.0);
             double r = 1.0 / uu;
-            var (v2, dv2) = sol.V2AndDerivative(r);
+            var (v2, dv2) = flow(r);
             return (ww, -uu * (1.0 - v2) - 0.5 * dv2);
         }
 

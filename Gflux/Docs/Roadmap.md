@@ -36,12 +36,13 @@ Geometric units throughout: $c = G = 1$, $r_s = 2M = 1$ unless a test states oth
 | id | milestone | status |
 |---|---|---|
 | **G01** | **Discrete Laplacian closure** — replace the hard-coded radial sum $\Phi(R)=\sum 1/R'^2$ by a discrete graph-Laplacian Poisson solve ($\Delta\Phi=-\rho$) on the graded isotropic Fibonacci-shell graph, couple $v^2=2\Phi$, measure the $m$-exponent, photon sphere and deflection coefficient against exact GR | **done** |
-| G02 | Discrete action: show the Poisson equation is the stationarity condition of a discrete action $(1/2)\sum c_{ij}(\Phi_i-\Phi_j)^2-Q\Phi_0$ so the rule is derived, not postulated | next |
-| G03 | Derive the kinetic-energy closure $\tfrac12 v^2=\Phi$ from a local conservation law on the flux (the open bottleneck of T07) | open |
-| G04 | Derive the optical/effective metric ($h_{rr}$, $h_{\varphi\varphi}$) from the graph conductances instead of assuming the GP river form | open |
-| G05 | Time-dependent discrete Poisson (discrete wave equation) → dynamical $v(r,t)$ | open |
-| G06 | Self-gravity: multiple sources, superposition violation, nonlinear backreaction | open |
+| **G02** | **Two-body and self-gravity** — linear two-body saddle $z^*=d/(1+\sqrt{M_2/M_1})$ on the axisymmetric finite-volume mesh (81:1 and 1:1), superposition check; non-linear field-energy source $\lambda|\nabla\Phi|^2/(8\pi)$ iterated to a fixed point, saddle/potential/slope shifts, coupling–cutoff table | **done** |
+| **G03** | **Kinetic-energy closure** — integrate $dW/dr=2\,d\Phi/dr$ inward from $W(r_{\max})=0$ using only the solved $\Phi$ gradient (no $\sqrt{2\Phi}$): $W/(2\Phi)\to1$, $m$-exponent, deflection; boundary study $W(r_{\max})=c_0$ | **done** |
+| G04 | Discrete action: show the Poisson equation is the stationarity condition of a discrete action $\tfrac12\sum c_{ij}(\Phi_i-\Phi_j)^2-Q\Phi_0$ so the rule is derived, not postulated | next |
+| G05 | Derive the optical/effective metric ($h_{rr}$, $h_{\varphi\varphi}$) from the graph conductances instead of assuming the GP river form | open |
+| G06 | Time-dependent discrete Poisson (discrete wave equation) → dynamical $v(r,t)$ | open |
 | G07 | Rotation: discrete twist current $v_\varphi$, Kerr-like frame dragging, Sagnac from the graph | open |
+| G08 | Regularised self-gravity: finite source radius $r_0$ (the new scale G02 exposed) and a multi-body nonlinear solver | open |
 
 ## How to run
 

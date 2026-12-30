@@ -1,0 +1,10 @@
+quantity,value,reference,rel_err
+max_ratio_deviation_W_over_2phi,3.873E-007,0,3.873E-007
+ratio_at_r10,1.000000012116,1,1.212E-008
+ratio_at_r100,0.999999887038,1,1.130E-007
+m_exponent_dynamic,1.00006036,1,6.036E-005
+m_exponent_potential,1.00006026,1,6.026E-005
+photon_sphere,1.49995889,1.50000000,2.741E-005
+critical_impact_parameter,2.59800394,2.59807621,2.782E-005
+deflection_b100,0.0202980814,0.0202999662,9.285E-005
+leading_deflection_coefficient,2.00035571,2,1.779E-004

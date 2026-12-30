@@ -157,6 +157,74 @@ foreach (var row in g01.DeflectionRows)
     Console.WriteLine($"   deflection b={F(row.B, 0),4}: alpha_solved = {F(row.AlphaSolved, 8)}  alpha_GR = {F(row.AlphaGr, 8)}  rel.err = {E(row.RelativeError)}");
 Console.WriteLine($"   potential error r=10 : graph {E(g01.GraphRelErrorAt10)} vs old sum {E(g01.HardCodedSumRelErrorAt10)}");
 Console.WriteLine($"   potential error r=100: graph {E(g01.GraphRelErrorAt100)} vs old sum {E(g01.HardCodedSumRelErrorAt100)}");
+// =====================================================================================================
+// 7. G02: two-body saddle and non-linear self-gravity
+// =====================================================================================================
+var g02 = Gflux.Core.Experiments.G02_TwoBodyAndSelfGravity.Run();
+
+WriteCsv("g02_two_body.csv",
+    "case,m1,m2,d,ratio,saddle_measured,saddle_analytic,saddle_rel_err,phi_measured,phi_analytic,phi_rel_err,grad_at_analytic_saddle,cg_iterations,cg_residual",
+    new[] { g02.EarthMoon, g02.EqualMass }.Select(x =>
+        $"{x.Case},{F(x.M1, 8)},{F(x.M2, 8)},{F(x.D, 3)},{F(x.Ratio, 3)},{F(x.SaddleMeasured, 8)},{F(x.SaddleAnalytic, 8)},{E(x.SaddleRelError, 3)},{F(x.PotentialMeasured, 10)},{F(x.PotentialAnalytic, 10)},{E(x.PotentialRelError, 3)},{E(x.GradientAtAnalyticSaddle, 3)},{x.Iterations},{E(x.Residual, 3)}"));
+
+WriteCsv("g02_nonlinear_shift.csv",
+    "kind,lambda,h,domain_radius,converged,iterations,residual,field_mass,mass_amplification,saddle_linear,saddle_nonlinear,saddle_shift,potential_linear,potential_nonlinear,potential_rel_shift,slope_linear,slope_nonlinear",
+    g02.TwoBodyNonlinear.Select(x =>
+        $"two_body,{F(x.Lambda, 3)},{F(x.H, 3)},{F(40.0, 1)},{x.Converged},{x.Iterations},{E(x.Residual, 3)},{E(x.FieldMass, 4)},{F(x.MassAmplification, 6)},{F(x.SaddleLinear, 6)},{F(x.SaddleNonlinear, 6)},{F(x.SaddleShift, 6)},{F(x.PotentialLinear, 8)},{F(x.PotentialNonlinear, 8)},{F(x.PotentialRelShift, 6)},nan,nan")
+        .Concat(g02.SelfGravity.Select(x =>
+            $"single,{F(x.Lambda, 3)},{F(x.H, 3)},{F(x.DomainRadius, 1)},{x.Converged},{x.Iterations},{E(x.Residual, 3)},{E(x.FieldMass, 4)},{F(x.MassAmplification, 6)},nan,nan,nan,{F(x.PotentialLinear, 8)},{F(x.PotentialNonlinear, 8)},{F(x.PotentialRelShift, 6)},{F(x.SlopeLinear, 6)},{F(x.SlopeNonlinear, 6)}")));
+
+Console.WriteLine();
+Console.WriteLine("G02_TwoBodyAndSelfGravity (axisymmetric finite-volume mesh, WeightedGraph Laplacian)");
+foreach (var row in new[] { g02.EarthMoon, g02.EqualMass })
+    Console.WriteLine($"   {row.Case,-18} z* = {F(row.SaddleMeasured, 5)} (analytic {F(row.SaddleAnalytic, 5)}, rel.err {E(row.SaddleRelError)})  Phi(z*) = {F(row.PotentialMeasured, 8)} (analytic {F(row.PotentialAnalytic, 8)})");
+Console.WriteLine($"   linear superposition residual = {E(g02.SuperpositionResidual)}");
+foreach (var row in g02.TwoBodyNonlinear)
+    Console.WriteLine($"   non-linear lambda = {F(row.Lambda, 2)} (h = {F(row.H, 1)}): converged = {row.Converged} in {row.Iterations} iters (res {E(row.Residual)}), M_eff/M = {F(row.MassAmplification, 4)}, z* {F(row.SaddleLinear, 4)} -> {F(row.SaddleNonlinear, 4)} (shift {F(row.SaddleShift, 4)}), Phi {F(row.PotentialLinear, 6)} -> {F(row.PotentialNonlinear, 6)} ({F(row.PotentialRelShift * 100.0, 2)} %)");
+foreach (var row in g02.SelfGravity)
+    Console.WriteLine($"   single source {row.Case,-4} h = {F(row.H, 2)} lambda = {F(row.Lambda, 3)}: converged = {row.Converged,-5} iters = {row.Iterations,3}  M_eff/M = {F(row.MassAmplification, 4)}  slope {F(row.SlopeLinear, 5)} -> {F(row.SlopeNonlinear, 5)}");
+
+// =====================================================================================================
+// 8. G03: kinetic-energy closure integrated from the local gradient
+// =====================================================================================================
+var g03 = Gflux.Core.Experiments.G03_KineticEnergyClosure.Run();
+
+WriteCsv("g03_kinetic_closure.csv", "r_over_rs,phi,two_phi,v2_dynamic_W,ratio_W_over_2phi",
+    Enumerable.Range(0, g03.Graph.Shells + 1).Where(k => g03.R[k] >= 1.0 && g03.R[k] <= 310.0)
+        .Select(k =>
+        {
+            double ratio = g03.TwoPhi[k] > 1e-12 ? g03.W[k] / g03.TwoPhi[k] : double.NaN;
+            return $"{F(g03.R[k], 7)},{E(g03.Phi[k], 8)},{E(g03.TwoPhi[k], 8)},{E(g03.W[k], 8)},{F(ratio, 12)}";
+        }));
+
+WriteCsv("g03_summary.csv", "quantity,value,reference,rel_err",
+    new[]
+    {
+        $"max_ratio_deviation_W_over_2phi,{E(g03.MaxRatioDeviation, 3)},0,{E(g03.MaxRatioDeviation, 3)}",
+        $"ratio_at_r10,{F(g03.RatioAt10, 12)},1,{E(Math.Abs(g03.RatioAt10 - 1.0), 3)}",
+        $"ratio_at_r100,{F(g03.RatioAt100, 12)},1,{E(Math.Abs(g03.RatioAt100 - 1.0), 3)}",
+        $"m_exponent_dynamic,{F(g03.MExponentDynamic, 8)},1,{E(Math.Abs(g03.MExponentDynamic - 1.0), 3)}",
+        $"m_exponent_potential,{F(g03.MExponentPotential, 8)},1,{E(Math.Abs(g03.MExponentPotential - 1.0), 3)}",
+        $"photon_sphere,{F(g03.PhotonSphere, 8)},{F(g03.GrPhotonSphere, 8)},{E(Math.Abs(g03.PhotonSphere - g03.GrPhotonSphere) / g03.GrPhotonSphere, 3)}",
+        $"critical_impact_parameter,{F(g03.CriticalB, 8)},{F(g03.GrCriticalB, 8)},{E(Math.Abs(g03.CriticalB - g03.GrCriticalB) / g03.GrCriticalB, 3)}",
+        $"deflection_b100,{F(g03.DeflectionAt100, 10)},{F(g03.DeflectionGrAt100, 10)},{E(g03.DeflectionRelError, 3)}",
+        $"leading_deflection_coefficient,{F(g03.LeadingCoefficient, 8)},2,{E(Math.Abs(g03.LeadingCoefficient - 2.0) / 2.0, 3)}",
+    });
+
+WriteCsv("g03_boundary.csv",
+    "v_inf_squared,has_horizon,horizon_radius,photon_sphere,critical_b,deflection_b100,background_sweep,deflection_relative,bc_over_gr",
+    g03.Boundary.Select(x =>
+        $"{F(x.VInfSquared, 4)},{x.HasHorizon},{(x.HasHorizon ? F(x.HorizonRadius, 8) : "nan")},{F(x.PhotonSphere, 8)},{F(x.CriticalB, 8)},{F(x.DeflectionAt100, 10)},{F(x.BackgroundSweep, 10)},{F(x.DeflectionRelative, 10)},{F(x.CriticalB / g03.GrCriticalB, 6)}"));
+
+Console.WriteLine();
+Console.WriteLine("G03_KineticEnergyClosure (W = v^2 integrated from dW/dr = 2 dPhi/dr, W(r_max) = 0; no sqrt(2 Phi))");
+Console.WriteLine($"   max |W/(2 Phi) - 1| over [1.5, 300] : {E(g03.MaxRatioDeviation)}   ratio(10) = {F(g03.RatioAt10, 12)}   ratio(100) = {F(g03.RatioAt100, 12)}");
+Console.WriteLine($"   m exponent: dynamic {F(g03.MExponentDynamic, 6)}  (potential {F(g03.MExponentPotential, 6)})");
+Console.WriteLine($"   photon sphere {F(g03.PhotonSphere, 6)} (GR 1.5)   b_c {F(g03.CriticalB, 6)} (GR {F(g03.GrCriticalB, 6)})");
+Console.WriteLine($"   deflection b=100: {F(g03.DeflectionAt100, 8)} vs GR {F(g03.DeflectionGrAt100, 8)} (rel.err {E(g03.DeflectionRelError)})  leading coeff {F(g03.LeadingCoefficient, 6)}");
+foreach (var row in g03.Boundary)
+    Console.WriteLine($"   boundary c0 = {F(row.VInfSquared, 3)}: horizon {(row.HasHorizon ? F(row.HorizonRadius, 6) : "none")}, r_ph {F(row.PhotonSphere, 6)}, b_c {F(row.CriticalB, 6)}, deflection(100) {F(row.DeflectionAt100, 8)}, relative-to-background {F(row.DeflectionRelative, 8)}");
+
 Console.WriteLine();
 Console.WriteLine("CSV files written to " + diag);
 Console.WriteLine("Done.");

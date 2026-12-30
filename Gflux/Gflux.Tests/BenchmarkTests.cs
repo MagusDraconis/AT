@@ -208,4 +208,137 @@ public sealed class BenchmarkTests
             $"b={row.B}: solved {row.AlphaSolved} vs GR {row.AlphaGr}, rel err {row.RelativeError}"));
         Assert.InRange(r.LeadingDeflectionCoefficient, 1.999, 2.002);
     }
+
+    // =====================================================================================================
+    // 7. G02_TwoBodyAndSelfGravity
+    // =====================================================================================================
+    [Fact]
+    public void G02_TwoBodyAndSelfGravity()
+    {
+        var r = Gflux.Core.Experiments.G02_TwoBodyAndSelfGravity.Run();
+
+        var sb = new System.Text.StringBuilder();
+        sb.AppendLine("G02_TwoBodyAndSelfGravity  (axisymmetric finite-volume mesh, WeightedGraph Laplacian)");
+        sb.AppendLine("linear two-body, h = 0.5 r_s:");
+        foreach (var row in new[] { r.EarthMoon, r.EqualMass })
+        {
+            sb.AppendLine($"  {row.Case,-20} M1/M2 = {F(row.Ratio, 1),6}  d = {F(row.D, 1)}");
+            sb.AppendLine($"    saddle z* measured {F(row.SaddleMeasured, 6)}  analytic d/(1+sqrt(M2/M1)) {F(row.SaddleAnalytic, 6)}  rel.err {E(row.SaddleRelError)}");
+            sb.AppendLine($"    Phi(z*)  measured {F(row.PotentialMeasured, 8)}  analytic M1/z*+M2/(d-z*) {F(row.PotentialAnalytic, 8)}  rel.err {E(row.PotentialRelError)}");
+            sb.AppendLine($"    grad Phi at the analytic saddle {E(row.GradientAtAnalyticSaddle)}  (Phi(z*) != 0)");
+            sb.AppendLine($"    CG {row.Iterations} iterations, residual {E(row.Residual)}");
+        }
+        sb.AppendLine($"  linear superposition residual |Phi12 - (Phi1+Phi2)| / max|Phi| = {E(r.SuperpositionResidual)}");
+        sb.AppendLine();
+        sb.AppendLine($"non-linear self-gravity (field energy source  lambda |grad Phi|^2 / 8pi), two-body h = 1, linear z* = {F(r.LinearH1.SaddleMeasured, 5)}, Phi = {F(r.LinearH1.PotentialMeasured, 8)}:");
+        sb.AppendLine("  lambda  converged  iters    residual   field mass  M_eff/M    z*_linear   z*_nonlin    shift    Phi_linear   Phi_nonlin  rel.shift");
+        foreach (var row in r.TwoBodyNonlinear)
+            sb.AppendLine($"  {F(row.Lambda, 2),5}   {row.Converged,-5}  {row.Iterations,5}   {E(row.Residual),8}  {E(row.FieldMass),9}  {F(row.MassAmplification, 4),8}  {F(row.SaddleLinear, 5),9}  {F(row.SaddleNonlinear, 5),9}  {F(row.SaddleShift, 5),8}  {F(row.PotentialLinear, 6),9}  {F(row.PotentialNonlinear, 6),9}  {F(row.PotentialRelShift, 4),8}");
+        sb.AppendLine();
+        sb.AppendLine("single-source self-gravity: coupling / cutoff dependence (M = 0.5)");
+        sb.AppendLine("   case    h     lambda  lambda/h  converged iters   residual   field mass  M_eff/M    Phi(r=10) lin  nonlin   rel.shift   slope lin     slope nonlin");
+        foreach (var row in r.SelfGravity)
+            sb.AppendLine($"  {row.Case,-5} {F(row.H, 2),4}  {F(row.Lambda, 3),7}  {F(row.Lambda / row.H, 3),7}   {row.Converged,-5}  {row.Iterations,4}  {E(row.Residual),9}  {E(row.FieldMass),9}  {F(row.MassAmplification, 4),7}  {F(row.PotentialLinear, 6),12}  {F(row.PotentialNonlinear, 6),8}  {F(row.PotentialRelShift, 4),8}  {F(row.SlopeLinear, 5),9}  {F(row.SlopeNonlinear, 5),9}");
+        _output.WriteLine(sb.ToString());
+
+        // --- linear two-body: the discrete saddle matches the analytic formula ---
+        Assert.True(r.EarthMoon.SaddleRelError < 1e-3, $"earth-moon saddle rel err {r.EarthMoon.SaddleRelError}");
+        Assert.True(r.EarthMoon.PotentialRelError < 1e-4, $"earth-moon potential rel err {r.EarthMoon.PotentialRelError}");
+        Assert.True(r.EarthMoon.PotentialMeasured > 0.99 * r.EarthMoon.PotentialAnalytic);   // Phi(z*) strictly non-zero
+        Assert.True(Math.Abs(r.EarthMoon.GradientAtAnalyticSaddle) < 1e-6,
+            $"grad Phi at the analytic saddle {r.EarthMoon.GradientAtAnalyticSaddle}");
+        Assert.True(r.EarthMoon.Residual < 1e-10);
+        Assert.True(r.EqualMass.SaddleRelError < 1e-5, $"equal-mass saddle rel err {r.EqualMass.SaddleRelError}");
+        Assert.True(r.EqualMass.PotentialRelError < 1e-4);
+        Assert.True(r.SuperpositionResidual < 1e-9, $"superposition residual {r.SuperpositionResidual}");
+
+        // --- non-linear self-gravity: convergence, mass amplification and saddle shift ---
+        var nl1 = r.TwoBodyNonlinear.Single(x => Math.Abs(x.Lambda - 1.0) < 1e-12);
+        Assert.True(nl1.Converged, "non-linear two-body iteration (lambda = 1) did not converge");
+        Assert.True(nl1.Iterations <= 100, $"iterations {nl1.Iterations}");
+        Assert.True(nl1.Residual < 1e-7, $"convergence residual {nl1.Residual}");
+        Assert.True(nl1.MassAmplification > 1.2, $"mass amplification {nl1.MassAmplification}");
+        Assert.True(nl1.SaddleShift > 0.5, $"saddle shift {nl1.SaddleShift}");            // moves toward the lighter mass
+        Assert.True(nl1.PotentialRelShift > 0.2, $"potential shift {nl1.PotentialRelShift}");
+        // the smallest coupling shifts far less than lambda = 1
+        var nlSmall = r.TwoBodyNonlinear.OrderBy(x => x.Lambda).First();
+        Assert.True(nlSmall.SaddleShift < 0.3 * nl1.SaddleShift);
+        Assert.True(nlSmall.MassAmplification < nl1.MassAmplification);
+
+        // --- single source: the fixed point depends on lambda / h (cutoff), not on lambda alone ---
+        Gflux.Core.Experiments.G02SelfGravityRow Row(double h, double lam) =>
+            r.SelfGravity.First(x => Math.Abs(x.H - h) < 1e-12 && Math.Abs(x.Lambda - lam) < 1e-12);
+        var a = Row(1.0, 0.5);
+        var b = Row(0.5, 0.25);                               // same lambda / h
+        Assert.True(a.Converged && b.Converged);
+        Assert.True(Math.Abs(a.MassAmplification - b.MassAmplification) / a.MassAmplification < 0.01,
+            $"lambda/h scaling: {a.MassAmplification} vs {b.MassAmplification}");
+        var c1 = Row(1.0, 1.0);
+        var c2 = Row(0.5, 1.0);                               // same lambda, halved h
+        Assert.True(c1.Converged && c2.Converged);
+        Assert.True(c2.MassAmplification > 1.5 * c1.MassAmplification,
+            $"cutoff dependence: h=1 -> {c1.MassAmplification}, h=0.5 -> {c2.MassAmplification}");
+        Assert.False(Row(1.0, 3.0).Converged, "lambda/h = 3 should have no fixed point");
+        Assert.False(Row(0.5, 2.0).Converged, "lambda/h = 4 should have no fixed point");
+
+        // --- radial slope: the 1/r law survives, the amplitude is amplified ---
+        var slopeRow = r.SelfGravity.First(x => Math.Abs(x.DomainRadius - 60.0) < 1e-9);
+        Assert.True(Math.Abs(slopeRow.SlopeLinear + 1.0) < 0.005, $"linear slope {slopeRow.SlopeLinear}");
+        Assert.True(Math.Abs(slopeRow.SlopeNonlinear + 1.0) < 0.01, $"non-linear slope {slopeRow.SlopeNonlinear}");
+        Assert.True(slopeRow.PotentialRelShift > 0.3, $"Phi(r=10) shift {slopeRow.PotentialRelShift}");
+    }
+
+    // =====================================================================================================
+    // 8. G03_KineticEnergyClosure
+    // =====================================================================================================
+    [Fact]
+    public void G03_KineticEnergyClosure()
+    {
+        var r = Gflux.Core.Experiments.G03_KineticEnergyClosure.Run();
+
+        var sb = new System.Text.StringBuilder();
+        sb.AppendLine("G03_KineticEnergyClosure  (W = v^2 integrated from dW/dr = 2 dPhi/dr, boundary W(inf) = 0; no sqrt(2 Phi))");
+        sb.AppendLine($"   integration steps: {r.IntegrationSteps} (RK4 in t = ln r, step ds = {F(r.Graph.Ds, 3)})");
+        sb.AppendLine($"   max |W/(2 Phi) - 1| over r in [1.5, 300] : {E(r.MaxRatioDeviation)}");
+        sb.AppendLine($"   ratio at r = 10  : {F(r.RatioAt10, 12)}");
+        sb.AppendLine($"   ratio at r = 100 : {F(r.RatioAt100, 12)}");
+        sb.AppendLine($"   m exponent (slope of v^2 = W)      : {F(r.MExponentDynamic, 6)}");
+        sb.AppendLine($"   m exponent (slope of 2 Phi)        : {F(r.MExponentPotential, 6)}");
+        sb.AppendLine($"   photon sphere                      : {F(r.PhotonSphere, 6)}  (GR 1.5)");
+        sb.AppendLine($"   critical impact parameter          : {F(r.CriticalB, 6)}  (GR {F(r.GrCriticalB, 6)})");
+        sb.AppendLine($"   deflection at b = 100              : {F(r.DeflectionAt100, 8)}  GR {F(r.DeflectionGrAt100, 8)}  rel.err {E(r.DeflectionRelError)}");
+        sb.AppendLine($"   leading deflection coefficient     : {F(r.LeadingCoefficient, 6)}  (GR 2)");
+        sb.AppendLine("   boundary-condition dependence  W(r_max) = v_inf^2 = c0:");
+        sb.AppendLine("     c0      horizon    r_ph      b_c      deflection(100)  background sweep  deflection relative to background");
+        foreach (var row in r.Boundary)
+            sb.AppendLine($"     {F(row.VInfSquared, 3),5}  {(row.HasHorizon ? F(row.HorizonRadius, 6) : "   none"),8}  {F(row.PhotonSphere, 6),7}  {F(row.CriticalB, 6),7}  {F(row.DeflectionAt100, 8),12}  {F(row.BackgroundSweep, 6),16}  {F(row.DeflectionRelative, 8),20}");
+        _output.WriteLine(sb.ToString());
+
+        // 1. the dynamical integration reproduces the kinetic-energy closure
+        Assert.True(r.MaxRatioDeviation < 1e-5, $"max ratio deviation {r.MaxRatioDeviation}");
+        Assert.True(Math.Abs(r.RatioAt10 - 1.0) < 1e-5, $"ratio(10) {r.RatioAt10}");
+        Assert.True(Math.Abs(r.RatioAt100 - 1.0) < 1e-5, $"ratio(100) {r.RatioAt100}");
+
+        // 2. m exponent and optics from the dynamically obtained flow match G01 / GR
+        Assert.InRange(r.MExponentDynamic, 0.998, 1.002);
+        Assert.True(Math.Abs(r.MExponentDynamic - r.MExponentPotential) < 1e-5);
+        Assert.True(Math.Abs(r.PhotonSphere - 1.5) / 1.5 < 1e-3, $"r_ph {r.PhotonSphere}");
+        Assert.True(Math.Abs(r.CriticalB - r.GrCriticalB) / r.GrCriticalB < 1e-3, $"b_c {r.CriticalB}");
+        Assert.True(r.DeflectionRelError < 5e-4, $"deflection rel err {r.DeflectionRelError}");
+        Assert.InRange(r.LeadingCoefficient, 1.999, 2.002);
+
+        // 3. the closure 1/2 v^2 = Phi is equivalent to the boundary condition c0 = 0
+        var b0 = r.Boundary[0];
+        Assert.Equal(0.0, b0.VInfSquared);
+        Assert.True(Math.Abs(b0.CriticalB - r.GrCriticalB) / r.GrCriticalB < 1e-3);
+        Assert.False(b0.HasHorizon);                    // at c0 = 0 the crossing v^2 = 1 lies inside r < r0
+        var b1 = r.Boundary[1];
+        Assert.Equal(0.01, b1.VInfSquared);
+        Assert.True(b1.HasHorizon);
+        Assert.True(Math.Abs(b1.HorizonRadius - 1.0 / 0.99) / (1.0 / 0.99) < 1e-3, $"horizon {b1.HorizonRadius}");
+        Assert.True(b1.CriticalB / b0.CriticalB > 1.005, $"b_c shift {b1.CriticalB / b0.CriticalB}");
+        Assert.True(Math.Abs(b1.CriticalB / b0.CriticalB - Math.Pow(0.99, -1.5)) < 0.01);
+        Assert.True(Math.Abs(b1.DeflectionRelative - b0.DeflectionRelative) / b0.DeflectionRelative > 5e-3,
+            $"relative deflection shift {b1.DeflectionRelative} vs {b0.DeflectionRelative}");
+    }
 }

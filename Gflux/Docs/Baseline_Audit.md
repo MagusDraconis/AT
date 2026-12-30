@@ -74,6 +74,99 @@ $\sim10^{-4}$.
 The remaining $10^{-4}$ is the discretization error of the graded graph (it shrinks with $ds$); it is not
 a solver residual (the CG residual is $10^{-11}$).
 
+### G02_TwoBodyAndSelfGravity
+
+Axisymmetric finite-volume mesh (`AxisymmetricMesh`) in $(R,z)$: cells centred at $R_i=(i+\tfrac12)h$,
+$z_j=z_{\min}+(j+\tfrac12)h$; the flux-form graph Laplacian is a `WeightedGraph` with conductances
+$w_R=(i+1)h$ (radial faces) and $w_z=R_i$ (z-faces), Poisson equation $(L\Phi)_{ij}=b_{ij}$ with
+$b=2M$ for a point mass $M$ in one cell, Dirichlet data $\Phi=\sum_m M_m/r_m$ on the outer ring of cells.
+Grid aligned so both sources sit exactly on cell centres; $M_1+M_2=0.5$ ($r_s=1$), $d=100\,r_s$.
+
+**Linear two-body ($h=0.5\,r_s$, CG 661 iterations, residual $9.7\times10^{-12}$):**
+
+| case | quantity | measured | analytic | rel. err. |
+|---|---|---|---|---|
+| earth–moon 81:1 | saddle $z^*$ | $89.988240$ | $d/(1+\sqrt{M_2/M_1})=90$ | $1.307\times10^{-4}$ |
+| earth–moon 81:1 | $\Phi(z^*)$ | $0.00609758$ | $M_1/z^*+M_2/(d-z^*)=0.00609756$ | $3.02\times10^{-6}$ |
+| earth–moon 81:1 | $|\partial_z\Phi|$ at the analytic saddle | $1.79\times10^{-8}$ | $0$ | — |
+| equal mass 1:1 | saddle $z^*$ | $49.999995$ | $50$ | $1.09\times10^{-7}$ |
+| equal mass 1:1 | $\Phi(z^*)$ | $0.01000008$ | $0.01$ | $7.5\times10^{-6}$ |
+| equal mass 1:1 | $|\partial_z\Phi|$ at the analytic saddle | $3.57\times10^{-10}$ | $0$ | — |
+
+At the zero-gravity point $\partial_z\Phi=0$ while $\Phi(z^*)=0.0061$ (81:1) and $0.0100$ (1:1) is
+strictly non-zero. The discrete Poisson operator is exactly linear: the superposition residual
+$|\Phi_{12}-(\Phi_1+\Phi_2)|/\max|\Phi|=2.65\times10^{-14}$.
+
+**Non-linear self-gravity.** Field-energy source $\rho_{\rm field}=\lambda|\nabla\Phi|^2/(8\pi)$
+($\lambda=1$ is the natural Newtonian coefficient; $G=c=1$), added as $b_{\rm field}=\lambda|\nabla\Phi|^2 R_i h^2/2$
+and iterated (Picard, self-consistent far field carrying the effective mass) to a fixed point.
+Two-body at $h=1\,r_s$ (linear baseline $z^*=89.95023$, $\Phi=0.00609763$):
+
+| $\lambda$ | converged | iters | residual | $M_{\rm eff}/M$ | $z^*_{\rm nonlin}$ | shift | $\Phi(z^*)$ | rel. shift |
+|---|---|---|---|---|---|---|---|---|
+| 0.25 | yes | 6 | $8.5\times10^{-9}$ | $1.0694$ | $90.2219$ | $+0.2716$ | $0.006489$ | $+6.4\%$ |
+| 0.50 | yes | 8 | $5.3\times10^{-9}$ | $1.1508$ | $90.5232$ | $+0.5729$ | $0.006947$ | $+13.9\%$ |
+| 1.00 | yes | 12 | $3.0\times10^{-9}$ | $1.3667$ | $91.2238$ | $+1.2736$ | $0.008163$ | $+33.9\%$ |
+
+The saddle moves **towards the lighter mass** ($z^*$ grows) because the field energy added around the
+heavy source scales as $M_1^2$ and increases the effective mass ratio. The $1/r$ radial slope survives:
+single source $h=1,\lambda=1$ slope $-1.00059$ (linear) $\to$ $-0.99514$ (nonlinear) over $[10,50]\,r_s$,
+while the amplitude $\Phi\cdot r$ grows $0.0500\to0.0684$ ($+36.8\%$).
+
+**Cutoff dependence — the non-linear term is not a universal 1PN prediction.** Single source $M=0.5$:
+
+| $h$ | $\lambda$ | $\lambda/h$ | converged | $M_{\rm eff}/M$ |
+|---|---|---|---|---|
+| 1.0 | 0.25 | 0.25 | yes | 1.0696 |
+| 0.5 | 0.125 | 0.25 | yes | 1.0711 |
+| 1.0 | 0.5 | 0.5 | yes | 1.1511 |
+| 0.5 | 0.25 | 0.5 | yes | 1.1547 |
+| 1.0 | 1.0 | 1.0 | yes | 1.3672 |
+| 0.5 | 0.5 | 1.0 | yes | 1.3772 |
+| 0.5 | 1.0 | 2.0 | yes | 2.4337 |
+| 1.0 | 2.0 | 2.0 | yes | 2.3722 |
+| 0.5 | 2.0 | 4.0 | **no** (no fixed point) | — |
+| 1.0 | 3.0 | 3.0 | **no** (no fixed point) | — |
+
+The amplification is a function of $\lambda/h$ (rows with equal $\lambda/h$ agree to $<0.4\%$), so at fixed
+$\lambda=1$ halving the grid spacing roughly doubles the field mass ($1.37\to2.43$) and above
+$\lambda/h\approx3$ the fixed point disappears. This reproduces analytically: for a spherical source
+$\mu'=\lambda\mu^2/(2r^2)$ gives $M_{\rm eff}=M/(1-\lambda M/(2r_0))$, which diverges as $r_0\to0$ and
+exists only for $\lambda\le2r_0/M$. The continuum limit of a point source does not exist; the non-linear
+self-gravity of a body needs a physical size (regularisation) $r_0$, i.e. a new length scale.
+
+### G03_KineticEnergyClosure
+
+The closure $v^2=2\Phi$ of G01 is replaced by the dynamical energy integral of the local Euler/Newton
+equation $v\,dv/dr=d\Phi/dr$,
+$$dW/dr=2\,d\Phi/dr,\qquad W=v^2,\qquad W(r_{\max})=v_\infty^2,$$
+integrated inward over the 1400 graph shells with RK4 in $t=\ln r$ using only the tabulated solved
+potential $\Phi$ and its interpolation derivative (no $\sqrt{2\Phi}$ in the solver).
+
+| quantity | measured | reference | note |
+|---|---|---|---|
+| $\max|W/(2\Phi)-1|$ over $r\in[1.5,300]$ | $3.873\times10^{-7}$ | 0 | RK4 error |
+| $W/(2\Phi)$ at $r=10$ / $r=100$ | $1.0000000121$ / $0.9999998870$ | 1 | |
+| $m$ exponent from $W$ / from $2\Phi$ | $1.000060$ / $1.000060$ | 1 | identical to G01 |
+| photon sphere | $1.499959$ | 1.5 | rel. err. $2.74\times10^{-5}$ |
+| critical impact parameter $b_c$ | $2.598004$ | $2.598076$ | rel. err. $2.78\times10^{-5}$ |
+| deflection at $b=100\,r_s$ | $0.02029808$ | $0.02029997$ | rel. err. $9.29\times10^{-5}$ |
+| leading deflection coefficient | $2.000356$ | 2 | |
+
+**Boundary-condition study** ($W(r_{\max})=c_0$):
+
+| $c_0=v_\infty^2$ | horizon | $r_{\rm ph}$ | $b_c$ | $b_c/b_c^{\rm GR}$ | deflection(100) | sweep of the mass-free cone | deflection rel. to background |
+|---|---|---|---|---|---|---|---|
+| 0 | none in grid | 1.499959 | 2.598004 | 1.0000 | 0.02029808 | $\pi$ | 0.02029808 |
+| 0.01 | 1.010075 | 1.515110 | 2.637467 | $0.99^{-3/2}=1.01519$ | 0.03654172 | $\pi/\sqrt{0.99}$ | 0.02071496 |
+| 0.05 | 1.052603 | 1.578904 | 2.805785 | $0.95^{-3/2}=1.0800$ | 0.10413150 | $\pi/\sqrt{0.95}$ | 0.02251810 |
+
+Only $c_0=0$ reproduces the GR observables; $c_0\neq0$ shifts the horizon to $1/(1-c_0)$, moves the photon
+sphere to $1.5/(1-c_0)$, rescales $b_c$ by $(1-c_0)^{-3/2}$ and changes the deflection relative to the
+mass-free conical background. The closure $\tfrac12v^2=\Phi$ is therefore **conditional**:
+it follows from the local law $a=\nabla\Phi$ (unit coupling, an identification) **and** the boundary
+condition $v(\infty)=0$ (asymptotic flatness); neither is derived from the primitives.
+
 ### Carried over from the EmergentGravity prototype (commits bba3a1a1, 65392e4f)
 
 | finding | measurement |
@@ -89,27 +182,37 @@ a solver residual (the CG residual is $10^{-11}$).
 
 ## (c) Open mathematical assumptions (what is NOT derived)
 
-1. **The kinetic-energy closure $\tfrac12 v^2=\Phi$ is assumed.** The discrete Poisson solve gives the
-   potential $\Phi$; identifying the flow speed through $v^2=2\Phi$ is an identification, not a
-   consequence of the discrete rule. T07 measured that the exponent $m$ is fixed by this closure.
-   → G03.
-2. **The Poisson source charge $Q=4\pi GM$ is put in by hand** as a point charge at node 0. The
-   mass→flux coupling is not derived. The linear equation itself is postulated, not obtained from an
-   action/actualization rule. → G02.
-3. **The graph discretization is a numerical scaffold.** The exponential shell grading, the Fibonacci
-   point count $N=\mathrm{round}(4\pi r^2/h^2)$ and the conductance $c=Nh$ are discretization choices
-   (as in the AT audit G_103, the ring is classified as a discretization, not physics). The continuum
-   limit is $\Phi(r)=Q/(4\pi r)$.
-4. **The GP river metric ansatz** $ds^2=-dt^2+(dr+v\,dt)^2+r^2d\Omega^2$ with radial $v(r)$ is
-   assumed; G01 only shows that a solved $\Phi$ plugged into this ansatz reproduces the GR
-   observables. → G04.
-5. **No self-gravity / nonlinear backreaction.** Single central source only; superpositions and
-   multi-source nonlinearities untested. → G06.
-6. **No rotation / twist in the discrete picture.** The Kerr Sagnac baseline is exact GR only;
+1. **The kinetic-energy closure $\tfrac12 v^2=\Phi$ is conditional (G03).** It follows from the local
+   Euler/energy law $dW/dr=2\,d\Phi/dr$ — i.e. the identification "flow acceleration equals the
+   gradient of $\Phi$ with unit coupling" — **and** the boundary condition $v(\infty)=0$ (asymptotic
+   flatness). G03 integrates that ODE from the solved $\Phi$ and reproduces $W/(2\Phi)=1$ to
+   $3.9\times10^{-7}$, but the boundary study shows that $v_\infty^2=c_0\neq0$ changes the horizon,
+   $r_{\rm ph}$, $b_c$ and the deflection, and the GP metric has the *assumed* river form.
+2. **The Poisson source charge $Q=4\pi GM$ is put in by hand** as a point charge on one cell. The
+   mass→flux coupling is not derived, and the linear equation itself is postulated, not obtained from
+   a discrete action. → G04.
+3. **Self-gravity of the field energy is cutoff-dependent and not well posed for a point source
+   (G02).** With $\rho_{\rm field}=\lambda|\nabla\Phi|^2/(8\pi)$ a fixed point exists only for
+   $\lambda/h$ below a threshold ($\approx3$), and the mass amplification is a function of
+   $\lambda/h$: at $\lambda=1$, $M_{\rm eff}/M=1.37$ at $h=1\,r_s$ but $2.43$ at $h=0.5\,r_s$. The
+   continuum limit $h\to0$ does not exist (analytically $M_{\rm eff}=M/(1-\lambda M/(2r_0))$); the
+   model needs a physical source size $r_0$ — a new length scale, i.e. an assumption, not a prediction.
+4. **The graph discretization is a numerical scaffold.** The exponential shell grading, the Fibonacci
+   point count $N=\mathrm{round}(4\pi r^2/h^2)$, the conductance $c=Nh$ and the axisymmetric mesh are
+   discretization choices (as in the AT audit G_103, the ring is classified as a discretization, not
+   physics). The continuum limit is $\Phi(r)=Q/(4\pi r)$.
+5. **The GP river metric ansatz** $ds^2=-dt^2+(dr+v\,dt)^2+r^2d\Omega^2$ with radial $v(r)$ is
+   assumed; G01/G03 only show that a solved $\Phi$ plugged into this ansatz reproduces the GR
+   observables. → G05.
+6. **Multi-body non-linearity is still model-level.** G02 shows the discrete Poisson equation is
+   exactly linear (superposition residual $2.7\times10^{-14}$) and that GR's non-linearity is not
+   reproduced: the only nonlinear term tested (the field energy) either leaves the $1/r$ law intact
+   while rescaling the mass, or has no fixed point, and needs the cutoff of item 3.
+7. **No rotation / twist in the discrete picture.** The Kerr Sagnac baseline is exact GR only;
    discrete twist is open. → G07.
-7. **No discrete action / actualization rule** connecting the graph to AT's Difference–Actualization–
+8. **No discrete action / actualization rule** connecting the graph to AT's Difference–Actualization–
    Spectrum primitives; the "update step" of the discrete dynamics is not derived either.
-8. **One-way light-speed asymmetry is coordinate-level.** In the GP river the local one-way speeds
+9. **One-way light-speed asymmetry is coordinate-level.** In the GP river the local one-way speeds
    differ, but the round trip is exactly $c$; no synchronization-independent one-way asymmetry exists
    in this construction (consistent with the AT G_123 audit: one-way is COORDINATE, round trip
    symmetric).
