@@ -1283,4 +1283,110 @@ public sealed class BenchmarkTests
             $"naive-L with fixed core: E0 = {c003.GroundEnergy} vs V(0) = {c003.PotentialAtInner}");
         Assert.True(Math.Abs(c003.GroundEnergy) < 0.25, $"naive-L with fixed core: E0 = {c003.GroundEnergy}");
     }
+
+    // =====================================================================================================
+    // 18. G11_HorizonEntropyAndBackreaction  (area-law cut capacity, entropy, Schrödinger–Newton soliton)
+    // =====================================================================================================
+    private static readonly Lazy<Gflux.Core.Experiments.G11Result> G11Shared =
+        new(() => Gflux.Core.Experiments.G11_HorizonEntropyAndBackreaction.Run());
+
+    [Fact]
+    public void G11_HorizonEntropyAndBackreaction()
+    {
+        var r = G11Shared.Value;
+
+        var sb = new System.Text.StringBuilder();
+        sb.AppendLine("G11_HorizonEntropyAndBackreaction — area-law cut capacity and Schrödinger–Newton backreaction");
+        sb.AppendLine("Task 1a: horizon cut capacity (r_h = 1, 2, 4, 8 r_s)");
+        sb.AppendLine("   lattice               r_h    N_cut        sum G          N_inside     shells");
+        foreach (var x in r.Cuts)
+            sb.AppendLine($"   {x.Lattice,-22} {F(x.Rh, 1),4}  {F(x.EdgeCount, 1),11}  {F(x.ConductanceSum, 2),13}  {F(x.NodesInside, 1),13}  {F(x.ShellsInside, 0),6}");
+        sb.AppendLine($"   log-log slopes: G01 graded (h_k ~ r_k): N_cut {F(r.GradedEdgeSlope, 4)}, sum G {F(r.GradedConductanceSlope, 4)}, N_inside {F(r.GradedVolumeSlope, 4)}");
+        sb.AppendLine($"                    uniform h = 0.05      : N_cut {F(r.UniformEdgeSlope, 4)}, sum G {F(r.UniformConductanceSlope, 4)}, N_inside {F(r.UniformVolumeSlope, 4)}");
+        sb.AppendLine("Task 1b: Gaussian (vacuum) entanglement entropy across the cut (correlation matrix, radial s-wave channel)");
+        sb.AppendLine("   lattice               r_h    cut channels   S_radial     S_capacity = N_cut * S_radial");
+        foreach (var x in r.Entropy)
+            sb.AppendLine($"   {x.Lattice,-22} {F(x.Rh, 1),4}  {F(x.CutChannels, 1),13}  {F(x.RadialEntropy, 6),10}  {F(x.CapacityEntropy, 1),14}");
+        sb.AppendLine($"   entropy slopes: graded {F(r.EntropyGradedSlope, 4)}  uniform {F(r.EntropyUniformSlope, 4)}");
+        sb.AppendLine("Task 2: Schrödinger–Newton ground state (3D radial, hbar = G = 1; L = hbar^2/(G m^3))");
+        sb.AppendLine("   m     a       E             mu            T           V            virial       R90      L        R90/L   E/(G^2 m^5)  Phi(0)     psi(0)    iters");
+        foreach (var x in r.Solitons)
+            sb.AppendLine($"   {F(x.Mass, 1),3}  {F(x.GridA, 3),5}  {F(x.Energy, 8),11}  {F(x.ChemicalPotential, 6),11}  {F(x.Kinetic, 6),9}  {F(x.Potential, 6),10}  {E(x.Virial),8}  {F(x.R90, 4),7}  {F(x.ScaleLength, 4),6}  {F(x.R90OverL, 4),6}  {F(x.EnergyOverScale, 5),10}  {F(x.PhiAtCenter, 5),9}  {F(x.PsiAtCenter, 5),8}  {x.Iterations}");
+        sb.AppendLine($"   scaling slopes: R90 vs L {F(r.R90ScalingSlope, 4)}, |E| vs m {F(r.EnergyScalingSlope, 4)}, -mu vs m {F(r.ChemicalPotentialScalingSlope, 4)}; |2T + V/2| = {E(r.VirialResidual)}");
+        sb.AppendLine("Task 2b: time evolution of a 5% breathing perturbation (Strang + Crank–Nicolson, dt = 0.01, T = 40)");
+        sb.AppendLine("   t        norm          E             T           V            R90      mu");
+        foreach (var x in r.Evolution)
+            sb.AppendLine($"   {F(x.Time, 1),4}  {F(x.Norm, 12)}  {F(x.Energy, 9),12}  {F(x.Kinetic, 6),9}  {F(x.Potential, 6),10}  {F(x.R90, 4),7}  {F(x.ChemicalPotential, 6),10}");
+        sb.AppendLine($"   max |norm-1| = {E(r.NormDriftMax)}, max |E-E0| = {E(r.EnergyDriftMax)} (relative {E(r.EnergyDriftRelative)}); half dt: {E(r.EnergyDriftRelativeHalfDt)}; R90 in [{F(r.R90Min, 3)}, {F(r.R90Max, 3)}], ground {F(r.R90Ground, 3)}");
+        _output.WriteLine(sb.ToString());
+
+        // ---- Task 1: cut capacity scalings ----
+        Assert.True(Math.Abs(r.GradedEdgeSlope) < 1e-9, $"graded N_cut slope {r.GradedEdgeSlope}");
+        Assert.InRange(r.GradedConductanceSlope, 0.99, 1.01);
+        Assert.InRange(r.UniformEdgeSlope, 1.99, 2.01);
+        Assert.InRange(r.UniformConductanceSlope, 1.99, 2.01);
+        Assert.InRange(r.UniformVolumeSlope, 2.99, 3.01);
+        var gEdges = r.Cuts.Where(x => x.Lattice.StartsWith("g01")).Select(x => x.EdgeCount).ToArray();
+        Assert.True(gEdges.Max() / gEdges.Min() < 1.01, "G01 graded N_cut should be constant (scale-invariant grading)");
+        var uN = r.Cuts.Where(x => x.Lattice.StartsWith("uniform")).Select(x => x.EdgeCount).ToArray();
+        Assert.True(Math.Abs(uN[3] / uN[0] - 64.0) / 64.0 < 0.01, $"uniform N_cut(8)/N_cut(1) = {uN[3] / uN[0]} (expect 64 = 8^2)");
+        var uV = r.Cuts.Where(x => x.Lattice.StartsWith("uniform")).Select(x => x.NodesInside).ToArray();
+        Assert.True(Math.Abs(uV[3] / uV[0] - 512.0) / 512.0 < 0.02, $"uniform N_inside(8)/N_inside(1) = {uV[3] / uV[0]} (expect 512 = 8^3)");
+        // graded conductance ∝ r_h: sumG(8)/sumG(1) = 8
+        var gC = r.Cuts.Where(x => x.Lattice.StartsWith("g01")).Select(x => x.ConductanceSum).ToArray();
+        Assert.True(Math.Abs(gC[3] / gC[0] - 8.0) / 8.0 < 0.02, $"graded conductance(8)/conductance(1) = {gC[3] / gC[0]}");
+
+        // ---- Task 1: entanglement entropy ----
+        Assert.InRange(r.EntropyUniformSlope, 1.98, 2.02);
+        var uEnt = r.Entropy.Where(x => x.Lattice == "uniform_h0.1").ToArray();
+        Assert.True(Math.Abs(uEnt[3].RadialEntropy / uEnt[1].RadialEntropy - 1.0) < 0.01,
+            $"uniform S_radial should be translation-invariant: {uEnt[1].RadialEntropy} vs {uEnt[3].RadialEntropy}");
+        Assert.True(uEnt[0].RadialEntropy > 0.2 && uEnt[0].RadialEntropy < 0.6, $"S_radial = {uEnt[0].RadialEntropy}");
+        var gEnt = r.Entropy.Where(x => x.Lattice.StartsWith("g01")).ToArray();
+        for (int i = 1; i < gEnt.Length; i++)
+            Assert.True(gEnt[i].RadialEntropy < gEnt[i - 1].RadialEntropy,
+                $"graded S_radial must decrease with r_h (coarser lattice): {gEnt[i - 1].RadialEntropy} -> {gEnt[i].RadialEntropy}");
+        Assert.True(Math.Abs(gEnt[0].CutChannels - gEnt[3].CutChannels) / gEnt[0].CutChannels < 1e-9, "graded cut channels constant");
+
+        // ---- Task 2: soliton scaling and regularity ----
+        foreach (var s in r.Solitons)
+        {
+            Assert.True(s.Energy < 0.0, $"soliton m={s.Mass}: E = {s.Energy}");
+            Assert.True(Math.Abs(s.R90OverL - 6.77) < 0.1, $"m={s.Mass}: R90/L = {s.R90OverL}");
+            Assert.True(Math.Abs(s.EnergyOverScale + 0.0547) < 0.0015, $"m={s.Mass}: E/(G^2 m^5) = {s.EnergyOverScale}");
+            Assert.True(Math.Abs(s.ChemicalPotential - (s.Kinetic + s.Potential)) < 1e-6,
+                $"m={s.Mass}: mu {s.ChemicalPotential} vs T+V {s.Kinetic + s.Potential}");
+            Assert.True(Math.Abs(s.Virial) < 0.03 * Math.Abs(s.Kinetic), $"m={s.Mass}: virial {s.Virial} vs T {s.Kinetic}");
+            // regular at r = 0 with no hard core: finite Phi(0) and non-zero finite psi(0)
+            Assert.True(double.IsFinite(s.PhiAtCenter) && Math.Abs(s.PhiAtCenter) < 6.0, $"m={s.Mass}: Phi(0) {s.PhiAtCenter}");
+            Assert.True(double.IsFinite(s.PsiAtCenter) && s.PsiAtCenter > 0.0, $"m={s.Mass}: psi(0) {s.PsiAtCenter}");
+        }
+        Assert.InRange(r.R90ScalingSlope, 0.98, 1.02);
+        Assert.InRange(r.EnergyScalingSlope, 4.9, 5.1);
+        Assert.InRange(r.ChemicalPotentialScalingSlope, 4.9, 5.1);
+        var sol1 = r.Solitons.First(x => Math.Abs(x.Mass - 1.0) < 1e-12);
+        Assert.True(Math.Abs(sol1.ChemicalPotential + 0.163) < 0.005, $"SN ground state mu = {sol1.ChemicalPotential} (literature ~ -0.163)");
+        Assert.True(r.VirialResidual < 1e-3, $"virial residual {r.VirialResidual}");
+        // Phi(0) scaling: Phi(0) ∝ -G m / L = -G^2 m^4 / hbar^2 -> m^4: check the m = 1 -> 2 ratio ~ 16
+        var sol2 = r.Solitons.First(x => Math.Abs(x.Mass - 2.0) < 1e-12);
+        var solHalf = r.Solitons.First(x => Math.Abs(x.Mass - 0.5) < 1e-12);
+        Assert.True(Math.Abs(sol2.PhiAtCenter / sol1.PhiAtCenter - 16.0) / 16.0 < 0.03,
+            $"Phi(0)(m=2)/Phi(0)(m=1) = {sol2.PhiAtCenter / sol1.PhiAtCenter} (expect 16 = m^4)");
+        Assert.True(Math.Abs(solHalf.PhiAtCenter / sol1.PhiAtCenter - 0.0625) / 0.0625 < 0.03,
+            $"Phi(0)(m=0.5)/Phi(0)(m=1) = {solHalf.PhiAtCenter / sol1.PhiAtCenter} (expect 1/16)");
+
+        // ---- Task 2: time evolution ----
+        Assert.True(r.NormDriftMax < 1e-12, $"norm drift {r.NormDriftMax}");
+        Assert.True(r.EnergyDriftRelative < 1e-4, $"energy drift (relative) {r.EnergyDriftRelative}");
+        Assert.True(r.EnergyDriftRelativeHalfDt < 0.75 * r.EnergyDriftRelative,
+            $"dt scaling: {r.EnergyDriftRelative} -> {r.EnergyDriftRelativeHalfDt}");
+        Assert.True(r.NormDriftMax < 1e-12);
+        // the breathing perturbation stays bounded around the ground-state radius and oscillates through it
+        Assert.True(r.R90Max > r.R90Ground && r.R90Min < r.R90Ground,
+            $"R90 range [{r.R90Min}, {r.R90Max}] vs ground {r.R90Ground}");
+        Assert.True((r.R90Max - r.R90Min) / r.R90Ground < 0.15,
+            $"breathing amplitude {(r.R90Max - r.R90Min) / r.R90Ground}");
+        var e0 = r.Evolution[0];
+        Assert.True(Math.Abs(e0.Energy - (e0.Kinetic + 0.5 * e0.Potential)) < 1e-12, "E = T + V/2 at t=0");
+    }
 }

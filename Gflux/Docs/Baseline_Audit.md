@@ -875,6 +875,92 @@ $E_H=-m(GMm)^2/(2\hbar^2)$ (3D rows: $m=0.3162$, Bohr radius $a_B=1/(GMm^2)=20\,
   finiteness; the core radius is what the *classical* flow requires (horizonless core, finite self-energy,
   $v<c$) and what bounds the potential depth against the *naive* graded-Laplacian divergence.
 
+### G11_HorizonEntropyAndBackreaction
+
+**Task 1 — area-law cut capacity and entanglement entropy on the G01 shell graph** ($r_h\in\{1,2,4,8\}\,r_s$).
+
+The cut is the shell interface nearest $r_h$; the number of edges crossing it is $N_{\rm cut}=\text{InterfaceCount}$
+and the cut capacity is the summed conductance $\sum G = c_{k+1/2} = N_{k+1/2} h_k$.
+
+| lattice | $r_h$ | $N_{\rm cut}$ | $\sum G$ | $N_{\rm inside}$ | shells |
+|---|---|---|---|---|---|
+| G01 graded ($h_k\propto r_k$, $ds=0.01$) | 1 / 2 / 4 / 8 | 125666 (const) | 1262.96 / 2517.99 / 5070.61 / 10109.36 | $1.24\times10^{5}$ / $8.71\times10^{6}$ / $1.73\times10^{7}$ / $2.59\times10^{7}$ | 1 / 70 / 140 / 209 |
+| uniform $h=0.05$ | 1 / 2 / 4 / 8 | 5026.5 / 20106.2 / 80424.8 / 321699.1 | 251.33 / 1005.31 / 4021.24 / 16084.95 | $3.35\times10^{4}$ / $2.68\times10^{5}$ / $2.14\times10^{6}$ / $1.72\times10^{7}$ | 20 / 40 / 80 / 160 |
+
+log-log slopes: **G01 graded**: $N_{\rm cut}$ **0.0000** (constant: $N_k=4\pi/ds^2$ is scale-invariant),
+$\sum G$ **1.0012** ($\propto r_h$), $N_{\rm inside}$ 2.41 (not a power law — logarithmic: $\approx
+(4\pi/ds^2)(1+\ln(r_h/r_0)/ds)$, 1 → 70 → 139 → 208); **uniform**: $N_{\rm cut}$ **2.0000**, $\sum G$ **2.0000**,
+$N_{\rm inside}$ **3.0003** — the area law (and $r_h^2$ capacity) holds for a fixed Planck-like spacing, the
+volume law for the interior node count; the graded graph is *holographic* (conformal): its cut has the same
+number of edges at every $r_h$.
+
+**Discrete Gaussian-vacuum entanglement entropy across the cut.** A free scalar of mass $\mu$ on the shell
+chain, Hamiltonian $H=\tfrac12\sum p_i^2+\tfrac12\sum c_{ij}(\varphi_i-\varphi_j)^2+\tfrac12\mu^2\sum V_i\varphi_i^2$,
+symmetric operator $K=V^{-1/2}LV^{-1/2}+\mu^2$; ground-state correlators $Q=\tfrac12K^{-1/2}$,
+$P=\tfrac12K^{1/2}$; region $A$ = the shells inside $r_h$; entropy from the symplectic eigenvalues of the
+restricted covariance, $S=\sum_k[(\nu_k+\tfrac12)\ln(\nu_k+\tfrac12)-(\nu_k-\tfrac12)\ln(\nu_k-\tfrac12)]$,
+$\nu_k^2=\operatorname{eig}(Q_A P_A)$ (computed with a dense cyclic-Jacobi eigensolver).
+
+| lattice | $r_h$ | cut channels | $S_{\rm radial}$ | $N_{\rm cut}\,S_{\rm radial}$ |
+|---|---|---|---|---|
+| graded, $ds=0.025$, $\mu=1$ | 1 / 2 / 4 / 8 | 20108 (const) | 0.6119 / 0.5007 / 0.3880 / 0.2743 | 12304 / 10068 / 7802 / 5516 |
+| uniform $h=0.1$, $\mu=1.5$ | 1 / 2 / 4 / 8 | 1256.6 / 5026.5 / 20106.2 / 80424.8 | 0.3121 / 0.3186 / 0.3189 / 0.3192 | 392 / 1602 / 6411 / 25670 |
+
+* Uniform spacing: the per-channel (radial) entropy is **constant** ($S_{\rm radial}=0.319$, translation
+  invariant ✓) and the capacity entropy $N_{\rm cut}S_{\rm radial}$ scales as $r_h^{2.01}$ — the **area law**.
+* Graded G01 graph: the radial entropy falls with $r_h$ (the local cutoff $h\propto r_h$ grows, so the
+  correlation length in lattice units shrinks) while the channel count stays constant: capacity entropy
+  slope $-0.384$ — no area law.
+* The area law of the entanglement entropy is therefore carried entirely by the **area-law cut capacity**
+  $N_{\rm cut}\propto r_h^2$ (uniform lattice); the per-channel entropy is an $O(0.3)$ UV number. This is the
+  standard "number of cut channels $\times$ entropy per channel" structure, now computed rather than assumed.
+
+**Task 2 — semiclassical backreaction: 3D radial Schrödinger–Newton** (finite-volume shell grid:
+$i\hbar\partial_t\psi=[-(\hbar^2/2m)\nabla^2+m\Phi]\psi$, $\nabla^2\Phi=4\pi Gm|\psi|^2$, $v^2=-2\Phi$;
+the Poisson equation solved by the shell theorem, $P$ solved with the same radial finite-volume weights;
+imaginary-time normalised gradient-flow SCF for the ground state; symmetric Strang splitting
+$e^{-iV\Delta t/2}e^{-iT\Delta t}e^{-iV\Delta t/2}$ with Crank–Nicolson kinetic steps for the dynamics).
+
+**Ground state (boson-star-like soliton), $\hbar=G=1$, $L=\hbar^2/(Gm^3)$:**
+
+| $m$ | grid $a$ | $E$ | $\mu$ | $T$ | $V$ | $\vert2T+\tfrac12V\vert$ | $R_{90}$ | $R_{90}/L$ | $E/(G^2m^5)$ | $\Phi(0)$ | $\psi(0)$ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0.5 | 0.1 | $-0.00170468$ | $-0.0051340$ | 0.001725 | $-0.006859$ | $2.0\times10^{-5}$ | 54.25 | 6.781 | $-0.05455$ | $-0.01988$ | 0.00297 |
+| 1.0 | 0.02 | $-0.05472513$ | $-0.1647166$ | 0.055266 | $-0.219983$ | $5.4\times10^{-4}$ | 6.77 | 6.770 | $-0.05473$ | $-0.31836$ | 0.06716 |
+| 2.0 | 0.004 | $-1.76033816$ | $-5.305941$ | 1.785265 | $-7.091206$ | $2.5\times10^{-2}$ | 0.842 | 6.736 | $-0.05501$ | $-5.11756$ | 1.52940 |
+
+* **Regular at $r=0$ with no hard core cutoff**: $\Phi(0)$ and $\psi(0)$ are finite (e.g. $m=1$:
+  $\Phi(0)=-0.31836$, $\psi(0)=0.06716$); the finite-volume shell grid has no node at $r=0$ and the
+  self-consistent potential is smooth.
+* **Schrödinger–Newton scaling**: $R_{90}\propto L=\hbar^2/(Gm^3)$ (log-log slope **1.0016**),
+  $|E|\propto m^{5.006}$ ($\propto G^2m^5/\hbar^2$), $-\mu\propto m^{5.007}$, $\Phi(0)\propto m^4$ (ratios
+  $16.08$ and $0.0624$ for $m=2$ and $m=0.5$); the dimensionless ground-state energy is
+  $E/(G^2m^5/\hbar^2)=-0.0547$ and $R_{90}/L=6.77$ for all three masses.
+* The ground-state chemical potential $\mu(m=1)=-0.164717$ agrees with the known Schrödinger–Newton ground
+  state ($\mu\approx-0.163$ in these units); the virial identity $2T+\tfrac12V=0$ holds to $5.4\times10^{-4}$
+  (grid discretisation, $a=0.02$).
+
+**Time evolution** (5 % radial breathing perturbation of the $m=1$ ground state; $\Delta t=0.01$, $T=40$):
+
+| quantity | value |
+|---|---|
+| $\max\big|\|\psi\|^2-1\big|$ | $1.5\times10^{-13}$ |
+| $\max|E-E_0|$ | $1.5\times10^{-6}$ (relative $2.8\times10^{-5}$) |
+| same with $\Delta t/2$ | relative $1.4\times10^{-5}$ (halves with $\Delta t$: first-order, from the frozen-potential splitting) |
+| $R_{90}$ range | $[6.51, 7.11]$ around the ground-state radius $6.77$ (bounded breathing oscillation, amplitude $\pm4\%$) |
+| $\mu(t)$ | drifts $-0.159\to-0.169$ (the perturbation's instantaneous chemical potential; $\langle H\rangle$ itself conserved) |
+
+The quantum probability density sources the Gflux Poisson/flow self-consistently; the energy functional
+$E=\langle T\rangle+\tfrac12\langle V_{\rm self}\rangle$ (the factor $\tfrac12$ removes the self-interaction
+double count) is conserved and the soliton is stable (bounded breathing) — the Jeans/soliton scale is the
+analytical $R\propto\hbar^2/(Gm^3)$ confirmed numerically to $0.2\%$.
+
+**What is and is not derived.** This is the *semiclassical* (Schrödinger–Newton) backreaction: the quantum
+state is a given wavefunction, $\hbar$ and the Born rule are imported, and the gravitational potential is the
+Gflux Poisson solution driven by $m|\psi|^2$ — no quantum gravity, no quantised metric, no derivation of
+$\hbar$ or of the entropy from the flux primitives. The graph supplies the UV regulator (the cut capacity) and
+the Poisson operator; the area law appears iff the shell spacing is fixed (Planck-like) rather than graded.
+
 ### Carried over from the EmergentGravity prototype (commits bba3a1a1, 65392e4f)
 
 | finding | measurement |
@@ -1008,4 +1094,17 @@ $E_H=-m(GMm)^2/(2\hbar^2)$ (3D rows: $m=0.3162$, Bohr radius $a_B=1/(GMm^2)=20\,
     $\propto-1/r_0$ appears only for the *naive* unweighted Laplacian on the geometrically graded graph
     (not $-\nabla^2$), and a fixed core radius $r_c$ bounds it at $-3GMm/(2r_c)$. What remains open: a
     derivation of the quantum dynamics from the flux primitives (the Hilbert-space structure and $\hbar$ are
-    imported), and the optical metric from the graph conductances (G11).
+    imported), and the optical metric from the graph conductances (G12).
+17. **The area law is a property of the lattice spacing, and the backreaction is semiclassical (G11).**
+    On the G01 graded shell graph ($h_k\propto r_k$) the horizon cut has a *constant* number of edges
+    ($N_{\rm cut}=4\pi/ds^2$, slope 0.0000) and a conductance $\propto r_h$ (slope 1.0012) — no area law;
+    only a uniform (Planck-like) spacing gives $N_{\rm cut}$ and $\sum G$ with slope 2.0000 (and interior
+    nodes slope 3.0003). The Gaussian vacuum entanglement entropy across the cut, computed from the
+    correlation matrix, is $0.319$ per radial channel (constant, translation-invariant) for the uniform
+    lattice → capacity entropy slope 2.010, while on the graded lattice it decreases with $r_h$
+    ($0.612\to0.274$) and the capacity entropy slope is $-0.384$. The Schrödinger–Newton soliton is regular
+    at $r=0$ without a cutoff, reproduces $\mu=-0.1647$ (literature $\approx-0.163$), $R_{90}/L=6.77$ and
+    $E/(G^2m^5)=-0.0547$ with the analytical scaling $R\propto\hbar^2/(Gm^3)$ (slope 1.0016); the breathing
+    evolution conserves the norm to $1.5\times10^{-13}$ and the energy to $2.8\times10^{-5}$ (∝ $\Delta t$).
+    Not derived: $\hbar$, the Born rule, the quantum state, the entropy formula, and any quantisation of the
+    metric — the backreaction is the semiclassical (Schrödinger–Newton) coupling, not quantum gravity.

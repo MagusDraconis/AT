@@ -499,6 +499,62 @@ foreach (var x in g10.Spectrum.Where(x => x.Model.StartsWith("3d_shell_finite_vo
 Console.WriteLine($"   spectrum 3D core: " + string.Join(", ", g10.Spectrum.Where(x => x.Model == "3d_shell_finite_volume_g04_core").Select(x => $"rc={F(x.CoreRadius, 1)}: ratio {F(x.RatioToHydrogen, 4)}")));
 Console.WriteLine($"   spectrum 1D chain singular: " + string.Join(", ", g10.Spectrum.Where(x => x.Model == "1d_chain_singular").Select(x => $"r=min {F(x.InnerRadius, 3)}: ratio {F(x.RatioToHydrogen, 4)}")));
 
+// =====================================================================================================
+// 17. G11: horizon entropy (area-law cut capacity) and Schrödinger–Newton backreaction
+// =====================================================================================================
+var g11 = Gflux.Core.Experiments.G11_HorizonEntropyAndBackreaction.Run();
+
+WriteCsv("g11_area_law_entropy.csv",
+    "kind,lattice,r_h,edge_count,conductance_sum,nodes_inside,shells_inside,cut_channels,radial_entropy,capacity_entropy",
+    g11.Cuts.Select(x =>
+        $"cut,{x.Lattice},{F(x.Rh, 1)},{F(x.EdgeCount, 1)},{F(x.ConductanceSum, 2)},{F(x.NodesInside, 1)},{F(x.ShellsInside, 0)},,,")
+        .Concat(g11.Entropy.Select(x =>
+            $"entropy,{x.Lattice},{F(x.Rh, 1)},,,,,{F(x.CutChannels, 1)},{F(x.RadialEntropy, 6)},{F(x.CapacityEntropy, 1)}"))
+        .Concat(new[]
+        {
+            $"slope,g01_graded_ds0.01,edge_count,{F(g11.GradedEdgeSlope, 5)},,,,,,",
+            $"slope,g01_graded_ds0.01,conductance,{F(g11.GradedConductanceSlope, 5)},,,,,,",
+            $"slope,g01_graded_ds0.01,nodes_inside,{F(g11.GradedVolumeSlope, 5)},,,,,,",
+            $"slope,uniform_h0.05,edge_count,{F(g11.UniformEdgeSlope, 5)},,,,,,",
+            $"slope,uniform_h0.05,conductance,{F(g11.UniformConductanceSlope, 5)},,,,,,",
+            $"slope,uniform_h0.05,nodes_inside,{F(g11.UniformVolumeSlope, 5)},,,,,,",
+            $"slope,entropy_graded,capacity,{F(g11.EntropyGradedSlope, 5)},,,,,,",
+            $"slope,entropy_uniform,capacity,{F(g11.EntropyUniformSlope, 5)},,,,,,",
+        }));
+
+WriteCsv("g11_schrodinger_newton.csv",
+    "kind,m,grid_a,energy,chemical_potential,kinetic,potential,virial,r90,r50,scale_length,r90_over_L,energy_over_scale,phi0,psi0,iterations,time,norm",
+    g11.Solitons.Select(x =>
+        $"soliton,{F(x.Mass, 2)},{F(x.GridA, 4)},{F(x.Energy, 9)},{F(x.ChemicalPotential, 7)},{F(x.Kinetic, 7)},{F(x.Potential, 7)},{E(x.Virial, 3)},{F(x.R90, 5)},{F(x.R50, 5)},{F(x.ScaleLength, 4)},{F(x.R90OverL, 5)},{F(x.EnergyOverScale, 6)},{F(x.PhiAtCenter, 6)},{F(x.PsiAtCenter, 6)},{x.Iterations},,")
+        .Concat(g11.Evolution.Select(x =>
+            $"evolution,1.00,0.02,{F(x.Energy, 9)},{F(x.ChemicalPotential, 7)},{F(x.Kinetic, 7)},{F(x.Potential, 7)},,{F(x.R90, 5)},,,,,,,,{F(x.Time, 3)},{F(x.Norm, 12)}"))
+        .Concat(new[]
+        {
+            $"slope,r90_vs_scale_length,{F(g11.R90ScalingSlope, 5)},,,,,,,,,,,,,,,",
+            $"slope,energy_vs_m5,{F(g11.EnergyScalingSlope, 5)},,,,,,,,,,,,,,,",
+            $"slope,mu_vs_m5,{F(g11.ChemicalPotentialScalingSlope, 5)},,,,,,,,,,,,,,,",
+            $"summary,virial_residual,{E(g11.VirialResidual, 3)},,,,,,,,,,,,,,,",
+            $"summary,norm_drift_max,{E(g11.NormDriftMax, 3)},,,,,,,,,,,,,,,",
+            $"summary,energy_drift_relative,{E(g11.EnergyDriftRelative, 3)},,,,,,,,,,,,,,,",
+            $"summary,energy_drift_relative_half_dt,{E(g11.EnergyDriftRelativeHalfDt, 3)},,,,,,,,,,,,,,,",
+            $"summary,r90_ground,{F(g11.R90Ground, 4)},,,,,,,,,,,,,,,",
+            $"summary,r90_min,{F(g11.R90Min, 4)},,,,,,,,,,,,,,,",
+            $"summary,r90_max,{F(g11.R90Max, 4)},,,,,,,,,,,,,,,",
+        }));
+
+Console.WriteLine();
+Console.WriteLine("G11_HorizonEntropyAndBackreaction (area-law cut capacity / Gaussian entanglement entropy / Schrödinger–Newton)");
+foreach (var x in g11.Cuts)
+    Console.WriteLine($"   cut {x.Lattice,-20} r_h = {F(x.Rh, 0)}: N_cut = {F(x.EdgeCount, 1)}, sum G = {F(x.ConductanceSum, 2)}, N_inside = {F(x.NodesInside, 1)}");
+Console.WriteLine($"   cut slopes: graded N {F(g11.GradedEdgeSlope, 4)} G {F(g11.GradedConductanceSlope, 4)}; uniform N {F(g11.UniformEdgeSlope, 4)} G {F(g11.UniformConductanceSlope, 4)} V {F(g11.UniformVolumeSlope, 4)}");
+foreach (var x in g11.Entropy)
+    Console.WriteLine($"   entropy {x.Lattice,-20} r_h = {F(x.Rh, 0)}: channels = {F(x.CutChannels, 1)}, S_radial = {F(x.RadialEntropy, 6)}, S_cap = {F(x.CapacityEntropy, 1)}");
+Console.WriteLine($"   entropy slopes: graded {F(g11.EntropyGradedSlope, 4)}, uniform {F(g11.EntropyUniformSlope, 4)}");
+foreach (var x in g11.Solitons)
+    Console.WriteLine($"   SN soliton m = {F(x.Mass, 1)}: E = {F(x.Energy, 8)}, mu = {F(x.ChemicalPotential, 6)}, T = {F(x.Kinetic, 6)}, V = {F(x.Potential, 6)}, R90 = {F(x.R90, 4)} (L = {F(x.ScaleLength, 4)}, R90/L = {F(x.R90OverL, 4)}), Phi(0) = {F(x.PhiAtCenter, 5)}");
+Console.WriteLine($"   SN scaling slopes: R90 vs L {F(g11.R90ScalingSlope, 4)}, |E| vs m {F(g11.EnergyScalingSlope, 4)}, -mu vs m {F(g11.ChemicalPotentialScalingSlope, 4)}; |2T + V/2| = {E(g11.VirialResidual)}");
+Console.WriteLine($"   SN evolution: norm drift {E(g11.NormDriftMax, 3)}, energy drift (relative) {E(g11.EnergyDriftRelative, 3)} (half dt {E(g11.EnergyDriftRelativeHalfDt, 3)}), R90 in [{F(g11.R90Min, 3)}, {F(g11.R90Max, 3)}] (ground {F(g11.R90Ground, 3)})");
+
 Console.WriteLine();
 Console.WriteLine("CSV files written to " + diag);
 Console.WriteLine("Done.");
