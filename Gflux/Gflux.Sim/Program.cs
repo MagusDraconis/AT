@@ -355,6 +355,33 @@ foreach (var x in g07.Precession)
 foreach (var x in g07.TwoBody)
     Console.WriteLine($"   two-body {x.Case,-10} {x.Mode,-13}: T = {F(x.PeriodMeasured, 4)} (Kepler {F(x.PeriodKepler, 4)}), COM drift {E(x.ComDrift)}, dE = {E(x.EnergyChange)}, dL = {E(x.AngularMomentumChange)}, a {F(x.SemiMajorStart, 5)} -> {F(x.SemiMajorEnd, 6)} (da/a/orbit {F(x.SemiMajorRelDriftPerOrbit, 6)}), Ft/Fr = {F(x.TangentialOverRadial, 5)}");
 
+// =====================================================================================================
+// 13. G08: aberration cancellation (four force-evaluation modes, v/c scaling)
+// =====================================================================================================
+var g08 = Gflux.Core.Experiments.G08_AberrationCancellation.Run();
+
+WriteCsv("g08_aberration_modes.csv",
+    "case,mode,m1,m2,separation,period_measured,period_kepler,semimajor_start,semimajor_after_1orbit,semimajor_end,da_over_a_per_orbit1,da_over_a_per_orbit_final,com_drift,energy0,energy_change,angular_momentum_change,tangential_over_radial,orbits,steps",
+    g08.Modes.Select(x =>
+        $"{x.Case},{x.Mode},{F(x.M1, 3)},{F(x.M2, 3)},{F(x.Separation, 3)},{F(x.PeriodMeasured, 6)},{F(x.PeriodKepler, 6)},{F(x.SemiMajorStart, 6)},{F(x.SemiMajorAfter1, 6)},{F(x.SemiMajorEnd, 6)},{E(x.DriftPerOrbit1, 3)},{E(x.DriftPerOrbitFinal, 3)},{E(x.ComDrift, 3)},{F(x.Energy0, 10)},{E(x.EnergyChange, 3)},{E(x.AngularMomentumChange, 3)},{E(x.TangentialOverRadial, 3)},{x.Orbits},{x.Steps}"));
+
+WriteCsv("g08_vc_scaling.csv",
+    "separation,epsilon_v_over_c,mode,tangential_over_radial,da_over_a_per_orbit1",
+    g08.Scaling.Select(x =>
+        $"{F(x.Separation, 1)},{F(x.Epsilon, 6)},{x.Mode},{E(x.TangentialOverRadial, 4)},{E(x.DriftPerOrbit1, 4)}")
+        .Concat(new[]
+        {
+            $"slope,,retarded_naive_ft,{F(g08.SlopeFtNaive, 5)},", $"slope,,retarded_naive_da,{F(g08.SlopeDrNaive, 5)},",
+            $"slope,,retarded_linear_ft,{F(g08.SlopeFtLinear, 5)},", $"slope,,retarded_linear_da,{F(g08.SlopeDrLinear, 5)},",
+            $"slope,,retarded_accel_ft,{F(g08.SlopeFtAccel, 5)},", $"slope,,retarded_accel_da,{F(g08.SlopeDrAccel, 5)},",
+        }));
+
+Console.WriteLine();
+Console.WriteLine("G08_AberrationCancellation (d = 20 r_s, 10 orbits, G = c = 1)");
+foreach (var x in g08.Modes)
+    Console.WriteLine($"   {x.Case,-11} {x.Mode,-22} T = {F(x.PeriodMeasured, 3),8} (Kepler {F(x.PeriodKepler, 3)}), a {F(x.SemiMajorStart, 4)} -> {F(x.SemiMajorEnd, 5)} (da/a@1 = {E(x.DriftPerOrbit1)}, @10 = {E(x.DriftPerOrbitFinal)}), COM {E(x.ComDrift)}, dE {E(x.EnergyChange)}, dL {E(x.AngularMomentumChange)}, Ft/Fr {E(x.TangentialOverRadial)}");
+Console.WriteLine($"   v/c scaling slopes: naive Ft/Fr {F(g08.SlopeFtNaive, 3)} da/a {F(g08.SlopeDrNaive, 3)}; linear Ft/Fr {F(g08.SlopeFtLinear, 3)} da/a {F(g08.SlopeDrLinear, 3)}; accel Ft/Fr {F(g08.SlopeFtAccel, 3)} da/a {F(g08.SlopeDrAccel, 3)}");
+
 Console.WriteLine();
 Console.WriteLine("CSV files written to " + diag);
 Console.WriteLine("Done.");

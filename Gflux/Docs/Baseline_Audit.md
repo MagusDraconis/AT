@@ -452,6 +452,75 @@ pair force):
   against the observed $\sim10^{-10}$ stability — a naive retarded 1/0 flux violates solar-system
   stability unless the velocity/aberration cancellation (as in GR's 1PN/quadrupole sector) is supplied.
 
+### G08_AberrationCancellation
+
+Two masses on circular orbits of separation $d$ ($G=c=1$), RK4 with $dt=T/1000$, history of $(x,y,v,a)$
+at every step **pre-filled with the exact circular orbit for $t\in[-d,0]$** (no start-up transient).
+Four force-evaluation modes for the partner position:
+**instantaneous** $\mathbf r_j(t)$; **retarded_naive** $\mathbf r_j(t_{\rm ret})$,
+$t_{\rm ret}=t-|\mathbf r_i(t)-\mathbf r_j(t_{\rm ret})|$;
+**retarded_linear** $\mathbf r_{\rm ret}+\mathbf v_{\rm ret}\Delta t$;
+**retarded_accel** $\mathbf r_{\rm ret}+\mathbf v_{\rm ret}\Delta t+\tfrac12\mathbf a_{\rm ret}\Delta t^2$.
+With $\omega\Delta t\approx v_{\rm rel}/c\equiv\epsilon$:
+$$r(t-\Delta t)=r-v\Delta t+\tfrac12a\Delta t^2-\tfrac16\dot a\Delta t^3+\dots$$
+$$r_{\rm ret}+v_{\rm ret}\Delta t=r-\tfrac12a\Delta t^2+\tfrac13\dot a\Delta t^3+\dots,\qquad
+r_{\rm ret}+v_{\rm ret}\Delta t+\tfrac12a_{\rm ret}\Delta t^2=r-\tfrac16\dot a\Delta t^3+\dots$$
+On a circular orbit the $O(\Delta t^2)$ residual is purely **radial** (collinear with the separation) — it does
+not produce a tangential force — so the tangential aberration is the $O(\Delta t^3)$ $\dot a$ term:
+coefficient $+1/3$ (linear) and $-1/6$ (quadratic extrapolation).
+
+**Task 1 — four modes, $d=20\,r_s$, 10 orbits:**
+
+| case | mode | $T$ meas | $T$ Kepler | $a(1\,{\rm orb})$ | $a_{\rm end}$ | $da/a$ @1 orb | $da/a$ @10 orb | COM drift | $\Delta E$ | $\Delta L$ | $F_t/F_r$ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| equal | instantaneous | 794.767 | 794.767 | 20.00000 | 20.000000 | $-1.7\times10^{-12}$ | $-1.7\times10^{-12}$ | 0 | $-2.7\times10^{-14}$ | $-3.4\times10^{-12}$ | 0 |
+| equal | retarded_naive | 1843.379 | 794.767 | 38.25431 | 92.218462 | $+9.13\times10^{-1}$ | $+3.61\times10^{-1}$ | 0 | $+1.224\times10^{-3}$ | $+0.4344$ | $+8.19\times10^{-2}$ |
+| equal | retarded_linear | 818.934 | 794.767 | 20.15293 | 21.448950 | $+7.65\times10^{-3}$ | $+7.25\times10^{-3}$ | 0 | $+1.056\times10^{-4}$ | $+0.0140$ | $+6.41\times10^{-4}$ |
+| equal | retarded_accel | 792.449 | 794.767 | 19.91780 | 19.145509 | $-4.11\times10^{-3}$ | $-4.27\times10^{-3}$ | 0 | $-6.97\times10^{-5}$ | $-8.54\times10^{-3}$ | $-3.26\times10^{-4}$ |
+| asymmetric | instantaneous | 794.767 | 794.767 | 20.00000 | 20.000000 | $-1.7\times10^{-12}$ | $-1.7\times10^{-12}$ | $2.3\times10^{-13}$ | $-9.6\times10^{-15}$ | $-1.2\times10^{-12}$ | 0 |
+| asymmetric | retarded_naive | 1047.047 | 794.767 | 26.33187 | 57.016855 | $+3.17\times10^{-1}$ | $+1.85\times10^{-1}$ | **6.261** | $+3.655\times10^{-4}$ | $+0.1000$ | $+1.44\times10^{-1}$ |
+| asymmetric | retarded_linear | 803.457 | 794.767 | 20.05693 | 20.556395 | $+2.85\times10^{-3}$ | $+2.78\times10^{-3}$ | **1.136** | $+1.527\times10^{-5}$ | $+2.25\times10^{-3}$ | $+1.16\times10^{-3}$ |
+| asymmetric | retarded_accel | 793.926 | 794.767 | 19.97030 | 19.698902 | $-1.49\times10^{-3}$ | $-1.51\times10^{-3}$ | $0.029$ | $-8.6\times10^{-6}$ | $-1.08\times10^{-3}$ | $-5.87\times10^{-4}$ |
+
+* The **linear** extrapolation cancels the $O(\epsilon)$ aberration: $F_t/F_r$ drops from $8.2\times10^{-2}$
+  to $6.4\times10^{-4}$, the one-orbit drift from $+91\%$ to $+0.76\%$ (a factor 120), energy/angular
+  momentum pumping from $1.2\times10^{-3}$ to $1.1\times10^{-4}$.
+* The **quadratic** extrapolation does *not* remove the residual: it halves it and **reverses the sign** —
+  $F_t/F_r=-3.3\times10^{-4}$, a slow **inspiral** ($-0.41\%$ per orbit) instead of an outspiral.
+* **COM drift** (unequal masses): naive 6.26, linear 1.14, quadratic 0.029 — only the quadratic
+  extrapolation (which includes $\mathbf a_{\rm ret}$) is approximately momentum-conserving; the linear
+  extrapolation still violates momentum conservation.
+
+**Task 2 — $v/c$ scaling** (equal masses, 1 orbit, $d\in\{20,40,80,160\}\,r_s$,
+$\epsilon=\sqrt{M_{\rm tot}/d}$):
+
+| $d/r_s$ | $\epsilon$ | naive $F_t/F_r$ | linear $F_t/F_r$ | accel $F_t/F_r$ | naive $da/a$ | linear $da/a$ | accel $da/a$ |
+|---|---|---|---|---|---|---|---|
+| 20 | 0.15811 | $8.188\times10^{-2}$ | $6.408\times10^{-4}$ | $-3.259\times10^{-4}$ | $9.127\times10^{-1}$ | $7.647\times10^{-3}$ | $-4.110\times10^{-3}$ |
+| 40 | 0.11180 | $5.738\times10^{-2}$ | $2.296\times10^{-4}$ | $-1.158\times10^{-4}$ | $6.137\times10^{-1}$ | $2.814\times10^{-3}$ | $-1.458\times10^{-3}$ |
+| 80 | 0.07906 | $4.029\times10^{-2}$ | $8.176\times10^{-5}$ | $-4.106\times10^{-5}$ | $4.320\times10^{-1}$ | $1.015\times10^{-3}$ | $-5.163\times10^{-4}$ |
+| 160 | 0.05590 | $2.834\times10^{-2}$ | $2.901\times10^{-5}$ | $-1.454\times10^{-5}$ | $3.106\times10^{-1}$ | $3.624\times10^{-4}$ | $-1.827\times10^{-4}$ |
+| **slope** | | **1.020** | **2.977** | **2.991** | **1.034** | **2.934** | **2.994** |
+
+* **retarded_naive** $\propto\epsilon^{1}$: the $O(v/c)$ tangential aberration.
+* **retarded_linear** $\propto\epsilon^{3}$ (slope 2.98/2.93): the $O(\epsilon^2)$ residual is radial, the
+  tangential/energy drift is the $O(\epsilon^3)$ $\dot a\Delta t^3$ term.
+* **retarded_accel** also $\propto\epsilon^{3}$ (slope 2.99/2.99), coefficient $-1/6$ instead of $+1/3$:
+  the quadratic extrapolation removes the radial $O(\epsilon^2)$ offset but not the tangential
+  $O(\epsilon^3)$ term.
+* GR's quadrupole radiation is $O(\epsilon^5)$: no polynomial position extrapolation reaches it — a
+  consistent flux packet must carry the **retarded field itself** (positions + velocities + accelerations
+  with the full Liénard–Wiechert structure, i.e. a field equation, not a particle extrapolation).
+
+**What a Gflux flux packet must carry:** position only (instantaneous or retarded) → $O(v/c)$
+aberration, solar-system outspiral $da/a\sim 4\epsilon$ per orbit ($\sim4\times10^{-4}$ for a planet) —
+ruled out. Position + velocity → cancels $O(v/c)$, residual $O(\epsilon^3)\sim 2\epsilon^3$ per orbit
+($\sim2\times10^{-12}$ for Earth) but the COM still drifts for unequal masses (1.14) — momentum is not
+conserved. Position + velocity + acceleration → momentum conserved to 0.03, residual still $O(\epsilon^3)$
+with the opposite sign (inspiral). Consistency with solar-system stability therefore requires *at least*
+position + velocity + acceleration and, to reach the observed $O(\epsilon^5)$ level, the full retarded
+field structure.
+
 ### Carried over from the EmergentGravity prototype (commits bba3a1a1, 65392e4f)
 
 | finding | measurement |
@@ -475,7 +544,7 @@ pair force):
    $r_{\rm ph}$, $b_c$ and the deflection.
 2. **The Poisson source charge $Q=4\pi GM$ is put in by hand** as a point charge on one cell. The
    mass→flux coupling is not derived, and the linear equation itself is postulated, not obtained from
-   a discrete action. → G08.
+   a discrete action. → G09.
 3. **Self-gravity of the field energy needs a new length scale $r_0$ and a coupling $\lambda$
    (G02, G04).** For a point source no continuum limit exists (amplification $\propto\lambda/h$,
    no fixed point for $\lambda/h\gtrsim3$). With a regularized uniform sphere of radius $r_0$ the
@@ -493,14 +562,14 @@ pair force):
    is no longer simply postulated. But the acoustic construction still assumes a constant local signal
    speed $c$, an irrotational radial flow $\mathbf v=-v(r)\hat r$, and that the same flowing medium is
    the one in which the waves propagate. An optical metric built directly from the graph conductances
-   (no medium interpretation) → G09.
+   (no medium interpretation) → G10.
 6. **Multi-body non-linearity is still model-level.** G02 shows the discrete Poisson equation is
    exactly linear (superposition residual $2.7\times10^{-14}$); the only nonlinear term tested (the
    field energy) leaves the $1/r$ law intact while rescaling the mass, and requires the
    regularisation $r_0$ of item 3.
 7. **Rotation is phenomenological (G06).** The tangential flow is put in by hand (irrotational vortex
    v_phi = L/r or the Kerr-matched v_phi = r omega_Kerr); it is not derived from the graph conductances.
-   A discrete twist current from the graph primitives is open. → G12.
+   A discrete twist current from the graph primitives is open. → G13.
 8. **No discrete action / actualization rule** connecting the graph to AT's Difference–Actualization–
    Spectrum primitives; the "update step" of the discrete dynamics is not derived either.
 9. **One-way light-speed asymmetry is coordinate-level.** In the GP river — and in the acoustic
@@ -533,3 +602,13 @@ pair force):
     drift (6.27), i.e. it violates momentum conservation and solar-system stability. A viable
     emergent gravity needs the velocity-dependent momentum coupling that cancels the $O(v/c)$ tangential
     force; none of the surviving AT/Gflux primitives supplies it.
+13. **The minimal aberration cancellation is a velocity (and acceleration) dependent packet (G08).**
+    Extrapolating the retarded partner position linearly ($\mathbf r_{\rm ret}+\mathbf v_{\rm ret}\Delta t$)
+    cancels the $O(v/c)$ aberration — $F_t/F_r: 8.2\times10^{-2}\to6.4\times10^{-4}$, one-orbit drift
+    $+91\%\to+0.76\%$ — and leaves an $O((v/c)^3)$ tangential residual (slope 2.98/2.93; the $O(v/c^2)$
+    residual is radial on a circular orbit). The quadratic extrapolation ($+\tfrac12\mathbf a_{\rm ret}\Delta t^2$)
+    only halves that residual and flips its sign (slow inspiral, $-0.41\%$/orbit), though it restores
+    momentum conservation (COM drift $6.26\to0.029$). None of these reaches GR's $O((v/c)^5)$ quadrupole
+    level: a consistent Gflux flux packet must carry at least position + velocity + acceleration and, for
+    solar-system-grade stability, the full retarded field structure — an assumption not contained in the
+    primitive 1/0 flux picture.

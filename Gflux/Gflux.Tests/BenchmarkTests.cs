@@ -776,4 +776,79 @@ public sealed class BenchmarkTests
                 $"{cs}: retarded energy drift {ret.EnergyChange} vs instantaneous {inst.EnergyChange}");
         }
     }
+
+    // =====================================================================================================
+    // 14. G08_AberrationCancellation  (velocity-dependent coupling that cancels the O(v/c) aberration)
+    // =====================================================================================================
+    private static readonly Lazy<Gflux.Core.Experiments.G08Result> G08Shared =
+        new(() => Gflux.Core.Experiments.G08_AberrationCancellation.Run());
+
+    [Fact]
+    public void G08_AberrationCancellation()
+    {
+        var r = G08Shared.Value;
+
+        var sb = new System.Text.StringBuilder();
+        sb.AppendLine("G08_AberrationCancellation — Task 1: four force-evaluation modes, d = 20 r_s, 10 orbits (G = c = 1)");
+        sb.AppendLine("   case        mode                     T_meas     T_Kepler   a0     a(1 orb)  a_end      da/a@1orb  da/a@10orb   COM drift   dE          dL          Ft/Fr");
+        foreach (var x in r.Modes)
+            sb.AppendLine($"   {x.Case,-11} {x.Mode,-23} {F(x.PeriodMeasured, 3),9} {F(x.PeriodKepler, 3),9}  {F(x.SemiMajorStart, 4),5}  {F(x.SemiMajorAfter1, 5),7}  {F(x.SemiMajorEnd, 6),8}  {E(x.DriftPerOrbit1),9}  {E(x.DriftPerOrbitFinal),9}   {E(x.ComDrift),9}   {E(x.EnergyChange),9}  {E(x.AngularMomentumChange),9}  {E(x.TangentialOverRadial)}");
+        sb.AppendLine("Task 2: v/c scaling sweep (equal masses, 1 orbit; eps = v_rel/c = sqrt(M_tot/d))");
+        sb.AppendLine("      d/r_s    eps        mode                     Ft/Fr          da/a@1orb");
+        foreach (var x in r.Scaling)
+            sb.AppendLine($"   {F(x.Separation, 0),7}   {F(x.Epsilon, 5)}    {x.Mode,-23}  {E(x.TangentialOverRadial),10}   {E(x.DriftPerOrbit1),10}");
+        sb.AppendLine($"   log-log slopes:  naive  Ft/Fr {F(r.SlopeFtNaive, 3)}  da/a {F(r.SlopeDrNaive, 3)}   |   linear Ft/Fr {F(r.SlopeFtLinear, 3)}  da/a {F(r.SlopeDrLinear, 3)}   |   accel Ft/Fr {F(r.SlopeFtAccel, 3)}  da/a {F(r.SlopeDrAccel, 3)}");
+        _output.WriteLine(sb.ToString());
+
+        Gflux.Core.Experiments.G08ModeRow M(string cs, string mode) =>
+            r.Modes.First(x => x.Case == cs && x.Mode == mode);
+
+        // 1. instantaneous baseline
+        foreach (string cs in new[] { "equal", "asymmetric" })
+        {
+            var inst = M(cs, "Instantaneous");
+            Assert.True(Math.Abs(inst.PeriodMeasured - inst.PeriodKepler) / inst.PeriodKepler < 1e-5);
+            Assert.True(Math.Abs(inst.DriftPerOrbit1) < 1e-7);
+            Assert.True(Math.Abs(inst.TangentialOverRadial) < 1e-12);
+            Assert.True(inst.ComDrift < 1e-9);
+            Assert.True(Math.Abs(inst.EnergyChange) < 1e-9);
+            Assert.True(Math.Abs(inst.AngularMomentumChange) < 1e-8);
+        }
+
+        // 2. naive retardation: strong O(v/c) aberration (outspiral)
+        var nEq = M("equal", "RetardedNaive");
+        var nAs = M("asymmetric", "RetardedNaive");
+        Assert.True(nEq.TangentialOverRadial > 0.03, $"naive equal Ft/Fr {nEq.TangentialOverRadial}");
+        Assert.True(nAs.TangentialOverRadial > 0.08, $"naive asymmetric Ft/Fr {nAs.TangentialOverRadial}");
+        Assert.True(nEq.DriftPerOrbit1 > 0.2, $"naive drift {nEq.DriftPerOrbit1}");
+        Assert.True(nAs.DriftPerOrbit1 > 0.1, $"naive asymmetric drift {nAs.DriftPerOrbit1}");
+        Assert.True(nAs.ComDrift > 1.0, $"naive asymmetric COM drift {nAs.ComDrift}");
+
+        // 3. linear extrapolation cancels the O(v/c) term: the drift drops by > 50x, residual still > 0
+        var lEq = M("equal", "RetardedLinear");
+        var lAs = M("asymmetric", "RetardedLinear");
+        Assert.True(Math.Abs(lEq.TangentialOverRadial) < 2e-3, $"linear equal Ft/Fr {lEq.TangentialOverRadial}");
+        Assert.True(lEq.TangentialOverRadial > 0.0, "linear equal residual should still be positive");
+        Assert.True(lEq.DriftPerOrbit1 > 0.0 && lEq.DriftPerOrbit1 < 0.02, $"linear drift {lEq.DriftPerOrbit1}");
+        Assert.True(nEq.DriftPerOrbit1 / lEq.DriftPerOrbit1 > 50.0,
+            $"drift reduction naive/linear: {nEq.DriftPerOrbit1 / lEq.DriftPerOrbit1}");
+        Assert.True(lAs.DriftPerOrbit1 > 0.0 && lAs.DriftPerOrbit1 < 0.02);
+
+        // 4. acceleration extrapolation reverses the sign (inspiral) but stays O(eps^3)
+        var aEq = M("equal", "RetardedAccel");
+        var aAs = M("asymmetric", "RetardedAccel");
+        Assert.True(aEq.TangentialOverRadial < 0.0, $"accel equal Ft/Fr {aEq.TangentialOverRadial}");
+        Assert.True(aEq.DriftPerOrbit1 < 0.0, $"accel drift {aEq.DriftPerOrbit1}");
+        Assert.True(Math.Abs(aEq.DriftPerOrbit1) < 0.02);
+        Assert.True(Math.Abs(aAs.DriftPerOrbit1) < 0.02);
+        Assert.True(aAs.ComDrift < 0.1, $"accel asymmetric COM drift = {aAs.ComDrift}");
+
+        // 5. scaling laws: naive O(eps), linear and accel O(eps^3)
+        Assert.True(Math.Abs(r.SlopeFtNaive - 1.0) < 0.15, $"naive Ft/Fr slope {r.SlopeFtNaive}");
+        Assert.True(Math.Abs(r.SlopeDrNaive - 1.0) < 0.15, $"naive drift slope {r.SlopeDrNaive}");
+        Assert.True(Math.Abs(r.SlopeFtLinear - 3.0) < 0.2, $"linear Ft/Fr slope {r.SlopeFtLinear}");
+        Assert.True(Math.Abs(r.SlopeDrLinear - 3.0) < 0.2, $"linear drift slope {r.SlopeDrLinear}");
+        Assert.True(Math.Abs(r.SlopeFtAccel - 3.0) < 0.2, $"accel Ft/Fr slope {r.SlopeFtAccel}");
+        Assert.True(Math.Abs(r.SlopeDrAccel - 3.0) < 0.2, $"accel drift slope {r.SlopeDrAccel}");
+    }
 }
