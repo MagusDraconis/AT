@@ -1,0 +1,5 @@
+model,k,H0_km_s_Mpc,Omega_m,gamma,chi2,dof,chi2_per_dof,rms_mag,rms_high_z,mean_high_z_residual,max_abs_high_z_residual,AIC,BIC,age_Gyr,tolman_factor_z1,tolman_factor_z2,note
+lcdm,2,72.9743,0.350818,0.000000,745.40015,1699,0.438729,0.172307,0.156309,-0.008815,0.5165,749.400,760.278,12.3584,1.00000,1.00000,"flat LambdaCDM baseline (Om_Lambda=1-Om)"
+eds,1,67.4661,1.000000,0.000000,1413.51767,1700,0.831481,0.225091,0.316094,0.260263,0.8879,1415.518,1420.957,9.6621,1.00000,1.00000,"matter-only EdS (Om=1, Om_Lambda=0), pure missing-acceleration deficit"
+eds_gflux,2,73.1581,1.000000,0.546836,746.60548,1699,0.439438,0.172397,0.156708,-0.000151,0.5326,750.605,761.483,8.9103,0.61668,0.53705,"hybrid EdS + Gflux time-deficit d_L=d_c(1+z)[1+gamma z/(1+z)]"
+lcdm_gflux,3,72.8320,0.253100,-0.105070,745.06237,1698,0.438788,0.172302,0.156133,-0.014345,0.5030,751.062,767.379,13.5650,1.11397,1.15632,"hybrid flat LambdaCDM + residual time-deficit gamma"

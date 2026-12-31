@@ -1,0 +1,6 @@
+regime,tau_Myr,peak_left_x_kpc,peak_right_x_kpc,gas_left_x_kpc,gas_right_x_kpc,galaxy_left_x_kpc,galaxy_right_x_kpc,offset_gas_left,offset_gas_right,offset_galaxy_left,offset_galaxy_right,info_over_bar_left,info_over_bar_right,M_lens_over_M_bar_left,M_lens_over_M_bar_right,note
+causal_c_tau_0.65,0.652,-200.744,149.279,-200.0,150.0,-400.0,350.0,-0.744,-0.721,199.256,-200.721,1.00096,1.00129,1.00096,1.00129,"fast causal relaxation tau=L/c=0.65 Myr; information peak tracks slowed X-ray gas"
+slow_tau_10,10.000,-195.094,143.229,-200.0,150.0,-400.0,350.0,4.906,-6.771,204.906,-206.771,1.01613,1.02086,1.01613,1.02086,"damped relaxation tau dI/dt+I=rho_bar, tau=10 Myr; inertial memory lag"
+slow_tau_100,100.000,-145.255,92.524,-200.0,150.0,-400.0,350.0,54.745,-57.476,254.745,-257.476,1.17199,1.21292,1.17199,1.21292,"damped relaxation tau dI/dt+I=rho_bar, tau=100 Myr; inertial memory lag"
+slow_tau_300,300.000,-105.250,51.562,-200.0,150.0,-400.0,350.0,94.750,-98.438,294.750,-298.438,1.27563,1.34348,1.27563,1.34348,"damped relaxation tau dI/dt+I=rho_bar, tau=300 Myr; inertial memory lag"
+collisionless_comoving,0.000,-398.708,349.728,-200.0,150.0,-400.0,350.0,-198.708,199.728,1.292,-0.272,4.43983,3.87483,5.43983,4.87483,"I(x,0)=5 rho_bar, advected with collisionless galaxies; lensing = rho_bar + I"

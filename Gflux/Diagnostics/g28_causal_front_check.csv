@@ -1,0 +1,10 @@
+kind,h,N_nodes,domain_R,gamma,total_time,relL2_vs_1_over_r,max_abs_vs_direct,normalized_relax_residual,U_at_r1,direction,dt,radius,arrival_time,front_speed,peak_amplitude,note
+static,0.400,50,20.0,0.10,200.0,7.8368E-003,1.0079E-005,7.7798E-006,0.98889,,,,,,
+static,0.200,100,20.0,0.10,200.0,2.3264E-003,1.5934E-005,9.5851E-006,1.10740,,,,,,
+static,0.100,200,20.0,0.10,200.0,1.1162E-003,2.8052E-005,9.6111E-006,0.95207,,,,,,
+causal_front,0.200,,,,,,,,,axis,0.100,2.0000,2.1000,0.95238,0.61648,
+causal_front,0.200,,,,,,,,,axis,0.100,3.0000,3.1000,0.96774,0.41395,
+causal_front,0.200,,,,,,,,,axis,0.100,4.0000,4.2000,0.95238,0.30987,
+causal_front,0.200,,,,,,,,,diag,0.100,2.0785,2.2000,0.94475,0.96549,
+causal_front,0.200,,,,,,,,,diag,0.100,3.1177,3.3000,0.94475,0.66817,
+causal_front,0.200,,,,,,,,,diag,0.100,4.1569,4.3000,0.96673,0.47625,

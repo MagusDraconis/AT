@@ -1,0 +1,26 @@
+kind,model,param,alpha_or_ecc,value,reference,ratio,ratio2,ratio3,rel_error,note
+freefall,time_deficit,20.0,0.97467943,-1.31578947E-003,-1.25000000E-003,1.05263158,,,5.2632E-002,EL dv/dt=-(1-v^2)alpha'/alpha at rest
+freefall,time_deficit,50.0,0.98994949,-2.04081633E-004,-2.00000000E-004,1.02040816,,,2.0408E-002,EL dv/dt=-(1-v^2)alpha'/alpha at rest
+freefall,time_deficit,100.0,0.99498744,-5.05050505E-005,-5.00000000E-005,1.01010101,,,1.0101E-002,EL dv/dt=-(1-v^2)alpha'/alpha at rest
+freefall,time_deficit,200.0,0.99749687,-1.25628141E-005,-1.25000000E-005,1.00502513,,,5.0251E-003,EL dv/dt=-(1-v^2)alpha'/alpha at rest
+freefall,time_deficit,1000.0,0.99949987,-5.00500501E-007,-5.00000000E-007,1.00100100,,,1.0010E-003,EL dv/dt=-(1-v^2)alpha'/alpha at rest
+freefall,time_deficit,10000.0,0.99995000,-5.00050005E-009,-5.00000000E-009,1.00010001,,,1.0001E-004,EL dv/dt=-(1-v^2)alpha'/alpha at rest
+variational,proper_time_max,20.0,0.97468028,-1.31571795E-003,-1.31570064E-003,1.00001316,,1.05264361,1.3157E-005,delta=1.00 fixed-endpoint action
+variational,proper_time_max,50.0,0.98994951,-2.04080958E-004,-2.04080791E-004,1.00000082,,1.02040895,8.1632E-007,delta=1.00 fixed-endpoint action
+variational,proper_time_max,100.0,0.99498744,-5.05050300E-005,-5.05050249E-005,1.00000010,,1.01010111,1.0101E-007,delta=1.00 fixed-endpoint action
+variational,proper_time_max,200.0,0.99749687,-1.25628134E-005,-1.25628133E-005,1.00000001,,1.00502514,1.2563E-008,delta=1.00 fixed-endpoint action
+variational,proper_time_max,1000.0,0.99949987,-5.00500500E-007,-5.00500500E-007,1.00000000,,1.00100100,1.0010E-010,delta=1.00 fixed-endpoint action
+deflection,time_deficit_vs_schwarzschild,10.0,,0.119374328,0.100000000,1.19374328,2.36135995,0.50553211,5.5321E-003,b in r_s
+deflection,time_deficit_vs_schwarzschild,20.0,,0.054332785,0.050000000,1.08665570,2.16208153,0.50259700,2.5970E-003,b in r_s
+deflection,time_deficit_vs_schwarzschild,50.0,,0.020652637,0.020000000,1.03263186,2.06112699,0.50100351,1.0035E-003,b in r_s
+deflection,time_deficit_vs_schwarzschild,100.0,,0.010160057,0.010000000,1.01600569,2.02999662,0.50049625,4.9625E-004,b in r_s
+deflection,time_deficit_vs_schwarzschild,200.0,,0.005039638,0.005000000,1.00792770,2.01486089,0.50024679,2.4679E-004,b in r_s
+deflection,time_deficit_vs_schwarzschild,1000.0,,0.001001574,0.001000000,1.00157377,2.00295058,0.50004917,4.9168E-005,b in r_s
+precession,time_deficit_flat,20.0,0.20,0.376593705,0.490873852,0.76719040,,,1.539E-012,6piGM/[a(1-e^2)]=3pi r_s/[a(1-e^2)]
+precession,schwarzschild_full,20.0,0.20,0.557275936,0.490873852,1.13527321,,,2.737E-012,6piGM/[a(1-e^2)]=3pi r_s/[a(1-e^2)]
+precession,time_deficit_flat,50.0,0.20,0.138109894,0.196349541,0.70338792,,,5.764E-013,6piGM/[a(1-e^2)]=3pi r_s/[a(1-e^2)]
+precession,schwarzschild_full,50.0,0.20,0.206084579,0.196349541,1.04958014,,,8.159E-013,6piGM/[a(1-e^2)]=3pi r_s/[a(1-e^2)]
+precession,time_deficit_flat,100.0,0.20,0.067202002,0.098174770,0.68451397,,,2.138E-013,6piGM/[a(1-e^2)]=3pi r_s/[a(1-e^2)]
+precession,schwarzschild_full,100.0,0.20,0.100542824,0.098174770,1.02412080,,,1.946E-013,6piGM/[a(1-e^2)]=3pi r_s/[a(1-e^2)]
+summary,precession_fraction,50.0,0.20,0.67016123,0.66666667,1.00524184,,,3.4946E-003,time_deficit/schwarzschild_full (PPN (2+2gamma-beta)/3 = 2/3)
+summary,deflection_ratio_far,1000.0,,0.50004917,0.5,1.00009834,,,4.9168E-005,time_deficit/schwarzschild at b=1000 r_s

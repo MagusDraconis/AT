@@ -961,6 +961,958 @@ Gflux Poisson solution driven by $m|\psi|^2$ — no quantum gravity, no quantise
 $\hbar$ or of the entropy from the flux primitives. The graph supplies the UV regulator (the cut capacity) and
 the Poisson operator; the area law appears iff the shell spacing is fixed (Planck-like) rather than graded.
 
+### G12_TimeDeficitGeometry
+
+**Premise:** every lattice node starts with a unit proper-time rate $\alpha_0=1$; concentrated energy creates a
+local **time deficit** $\delta\alpha(r)=1-\alpha(r)>0$ with $\alpha(r)=\sqrt{1-r_s/r}$ ($G=c=1$, $r_s=1$,
+$GM=1/2$). The milestone measures what gravity follows from the clock rate alone, and where spatial stretching
+is required. Metrics compared:
+$$ds^2_{\rm time}=-\alpha^2dt^2+dr^2+r^2d\Omega^2, \qquad
+ds^2_{\rm GR}=-\alpha^2dt^2+\frac{dr^2}{\alpha^2}+r^2d\Omega^2.$$
+
+**Task 1a — radial free fall and the proper-time variational principle.** A slow test particle maximizes
+$\int\alpha(r)\sqrt{1-v^2}\,dt$; its Euler–Lagrange equation is $\dot v=-(1-v^2)\alpha'/\alpha$, so at rest
+$a=-\alpha'/\alpha=-GM/[r^2\alpha^2]$. The ratio $a/(-GM/r^2)=1/\alpha^2$ is independent of the field strength
+at leading order and tends to 1 in the weak field. Extracting the acceleration directly by maximizing the
+discretized proper-time action over the fixed-endpoint family $r(t)=r_0+\tfrac12c(t^2-\delta^2)$ (root of
+$dS/dc=0$ by bisection) agrees with the Euler–Lagrange value to $1.3\times10^{-5}$ at $r=20\,r_s$ and
+$<10^{-8}$ for $r\ge100\,r_s$.
+
+| $r_0/r_s$ | $\alpha$ | $a_{\rm metric}$ | $a_{\rm Newton}$ | $a_{\rm metric}/a_{\rm Newton}$ | $\vert a/a_N-1\vert$ |
+|---|---|---|---|---|---|
+| 20 | 0.974679 | $-1.315789\times10^{-3}$ | $-1.250000\times10^{-3}$ | 1.052632 | $5.26\times10^{-2}$ |
+| 50 | 0.989949 | $-2.040816\times10^{-4}$ | $-2.000000\times10^{-4}$ | 1.020408 | $2.04\times10^{-2}$ |
+| 100 | 0.994987 | $-5.050505\times10^{-5}$ | $-5.000000\times10^{-5}$ | 1.010101 | $1.01\times10^{-2}$ |
+| 1000 | 0.999500 | $-5.005005\times10^{-7}$ | $-5.000000\times10^{-7}$ | 1.001001 | $1.00\times10^{-3}$ |
+| 10000 | 0.999950 | $-5.000500\times10^{-9}$ | $-5.000000\times10^{-9}$ | 1.000100 | $1.00\times10^{-4}$ |
+
+**Task 1b — light bending (Fermat).** In the pure time-deficit metric the optical index is $n=1/\alpha$; the
+null orbit equation is $u''+u=r_s/[2b^2(1-r_su)^2]$ (with $b$ the impact parameter), integrated by RK4 exactly
+as the Schwarzschild tracer. The weak field gives **exactly $1\times$ the Newtonian (Soldner) deflection**
+$r_s/b=2GM/(bc^2)$; full Schwarzschild gives $2r_s/b=4GM/(bc^2)$. The ratio time-deficit/Schwarzschild tends to
+$\mathbf{1/2}$: the second factor of 2 is spatial curvature.
+
+| $b/r_s$ | $\alpha_{\rm time}$ | $\alpha_{\rm GR}$ | $\alpha_{\rm Soldner}$ | time/Soldner | GR/Soldner | time/GR |
+|---|---|---|---|---|---|---|
+| 10 | 0.11937433 | 0.23613600 | 0.10000000 | 1.193743 | 2.361360 | 0.505532 |
+| 20 | 0.05433278 | 0.10810408 | 0.05000000 | 1.086656 | 2.162082 | 0.502597 |
+| 50 | 0.02065264 | 0.04122254 | 0.02000000 | 1.032632 | 2.061127 | 0.501004 |
+| 100 | 0.01016006 | 0.02029997 | 0.01000000 | 1.016006 | 2.029997 | 0.500496 |
+| 200 | 0.00503964 | 0.01007430 | 0.00500000 | 1.007928 | 2.014861 | 0.500247 |
+| 1000 | 0.00100157 | 0.00200295 | 0.00100000 | 1.001574 | 2.002951 | **0.500049** |
+
+**Task 1c — perihelion precession.** Timelike geodesics of both metrics use the *same* $\alpha(r)$ and the same
+turning-point $(E,L)$ ($r_p=a(1-e)$, $r_a=a(1+e)$); the radial equation $\ddot r=\tfrac12F'(r)$ differs only by
+the spatial factor $B=1$ vs $B=1/\alpha^2$. Pericentre passages are located by $dr/d\tau$ zero crossings, RK4
+adaptive tolerance $10^{-10}$, 10 orbits, energy drift $\le2.7\times10^{-12}$. At $e=0.2$, $a=50\,r_s$:
+$\Delta\phi_{\rm time}=0.13810989$, $\Delta\phi_{\rm GR}=0.20608458$ (the weak 1PN value
+$6\pi GM/[a(1-e^2)]=3\pi r_s/[a(1-e^2)]=0.19634954$; exact GR is 4.96 % higher), so the **clock-rate deficit
+alone accounts for $0.670161$ of the full Schwarzschild precession** — the PPN combination
+$(2+2\gamma-\beta)/3$ with $\beta=\gamma=0$ gives $\mathbf{2/3}$; the remaining $\approx1/3$ ($0.329839$) comes
+from spatial stretching. At $a=100$ the fraction is $0.6685$ (approaching $2/3$).
+
+| model | $a/r_s$ | $e$ | $\Delta\phi$ | $\Delta\phi/\Delta\phi_{\rm weak}$ |
+|---|---|---|---|---|
+| time_deficit_flat | 20 | 0.2 | 0.37659371 | 0.767190 |
+| schwarzschild_full | 20 | 0.2 | 0.55727594 | 1.135273 |
+| time_deficit_flat | 50 | 0.2 | 0.13810989 | 0.703388 |
+| schwarzschild_full | 50 | 0.2 | 0.20608458 | 1.049580 |
+| time_deficit_flat | 100 | 0.2 | 0.06720200 | 0.684514 |
+| schwarzschild_full | 100 | 0.2 | 0.10054282 | 1.024121 |
+
+**Task 2 — time-budget quantum phase (COW + Ehrenfest).** On the uniform `QuantumChain1D` grid
+($m=500$, $\sigma=0.25$, $a=0.005$, $\Delta t=0.005$ for COW; $\Delta t=0.01$ for Ehrenfest) two Gaussian
+packets at $r_1$ and $r_1+\Delta h$ evolve under $H=-(\hbar^2/2m)\partial_r^2+m(\alpha(r)-1)$ (exact time
+budget) or $H=-(\hbar^2/2m)\partial_r^2+m\Phi$, $\Phi=-GM/r$ (weak-field linear version). The recombined
+overlap phase is compared with the COW benchmark $\Delta\phi=-mg\Delta hT/\hbar$.
+
+* **Weak linear Hamiltonian** reproduces G10: max $|\text{ratio}-1|=1.860\times10^{-3}$ at $r_1=20\,r_s$,
+  far field $1.041\times10^{-4}$ at $r_1=60\,r_s$, linear in $\Delta h$ ($4.87\times10^{-5}$) and $T$
+  ($9.91\times10^{-4}$); overlaps $>0.998$.
+* **Exact time-budget $\alpha(r)$** multiplies the phase by $1/\alpha(r_{\rm mid})$ (the force is
+  $-m\alpha'=-mGM/(r^2\alpha)$): ratios $1.02777$ at $r_1=20$, $T=8$ and $1.00853$ at $r_1=60$, $T=8$;
+  dividing by $\alpha_{\rm mid}$ leaves the same COW residual ($1.925\times10^{-3}$ max, $1.052\times10^{-4}$
+  far field). The excess $1/\alpha-1\approx GM/(rc^2)$ is the nonlinear clock term, vanishing far away.
+* **Ehrenfest:** exact and weak Hamiltonians both give norm drift $\le2.8\times10^{-14}$, energy drift
+  $\le2\times10^{-15}$, $|\langle r\rangle-r_{\rm cl}|\le3.6\times10^{-5}$ (displacement $0.25$),
+  $|\langle p\rangle-mv_{\rm cl}|\le3.1\times10^{-3}$, and $\dot{\langle p\rangle}/(-\langle V'\rangle)=0.9978$–$0.9979$.
+  Acceleration/Newtonian $=1.000000$ (weak) and $1.025978=1/\alpha(20)$ (exact).
+
+**Verdict — what time deficit alone gives, and what requires spatial stretching:**
+
+| phenomenon | pure time deficit $\alpha(r)$ | full Schwarzschild | missing piece |
+|---|---|---|---|
+| Newtonian free fall $-\nabla\Phi$ | recovered ($a/a_N=1/\alpha^2\to1$; error $10^{-4}$ at $r=10^4r_s$) | same leading limit | — (spatial curvature enters only at $O(GM/r)$) |
+| light deflection (weak field) | $1\times$ Soldner $=r_s/b$ | $2\times=2r_s/b$ | **the second factor of 2** (ratio time/GR $\to0.500049$): spatial curvature |
+| perihelion precession ($a=50r_s$, $e=0.2$) | 67.0 % (67.5 % at $20r_s$, 66.8 % at $100r_s$) | 100 % | **$\approx1/3$ (binary 0.3298)**: spatial stretching ($g_{rr}=1/\alpha^2$) |
+| COW phase / Ehrenfest (quantum) | recovered from $m(\alpha-1)$ (weak $0.2\%$; exact $1/\alpha$ factor) | same weak limit | — (everyday gravity is the clock deficit) |
+
+### G13_GalaxyRotationAndClusters
+
+**Task 1 — direct parsers for the external `../Data/` folder** (files never copied into Gflux; parsed in place,
+with a compact deterministic synthetic spiral + LSB dwarf fallback when the folder is absent):
+
+| file | parsed content |
+|---|---|
+| `SPARC_Lelli2016c.mrt` | **175 galaxies** (distance, inclination, $L[3.6]$, $R_{\rm eff}$, $SB_{\rm eff}$, $R_{\rm disk}$, $SB_{\rm disk}$, $M_{\rm HI}$, $R_{\rm HI}$, $V_{\rm flat}$, $e_{V_{\rm flat}}$, quality $Q$) |
+| `MassModels_Lelli2016c.mrt` | **3391 rotation-curve points** across 175 galaxies ($R$, $V_{\rm obs}$, $e_{V_{\rm obs}}$, $V_{\rm gas}$, $V_{\rm disk}$, $V_{\rm bul}$) |
+| `coma_v3344_ready.csv` | **689 Coma member galaxies** (RA, Dec, $z$, $v_{\rm rest}$) |
+| `Coma_Cluster_Chandra_temperature_accept_main.tab` | **241 clusters** (name, $z$, $T_X$, $L_{\rm bol}$, $L_{\rm rad}$) |
+| `Coma_Cluster_Chandra_temperature_all_profiles.dat` | **242 clusters, 11164 radial profile rows** ($R_{\rm in}, R_{\rm out}, n_e, T_X, M_{\rm grav}$) |
+
+**Coma itself is not in the ACCEPT Chandra cluster table/profiles** ($\text{ComaInChandra}=0$); the cluster check
+therefore uses the parsed member catalog plus the clean hydrostatic benchmark below.
+
+**Task 2 — field laws on the real SPARC sample.** Baryonic velocity
+$v_{\rm bar}^2=|V_{\rm gas}|V_{\rm gas}+\Upsilon_d|V_{\rm disk}|V_{\rm disk}+\Upsilon_b|V_{\rm bul}|V_{\rm bul}$
+with $\Upsilon_d=0.5$, $\Upsilon_b=0.7$ at $3.6\,\mu$m; zero free parameters; $\chi^2/\text{dof}$ uses
+$V_{\rm pred}=\sqrt{r\,a}$ and the observed $(V_{\rm obs},e_{V_{\rm obs}})$ (171 galaxies with $\ge5$ valid points;
+two inner UGC01281 points have negative $v_{\rm bar}^2$ and are clamped at 0).
+
+| model | median $\chi^2/\text{dof}$ | mean $\chi^2/\text{dof}$ |
+|---|---|---|
+| pure baryonic Newtonian / G12 time-deficit | **85.65** | **379.47** |
+| Gflux cosmic IR floor $a_0=1.2\times10^{-10}$ m/s² | **11.35** | **37.50** |
+| Verlinde-style apparent DM ($M_D=\sqrt{cH_0 r^2M_{\rm bar}/6G}$, $a_D=\sqrt{a_Na_{0V}}$, $a_{0V}=cH_0/6=1.133\times10^{-10}$) | **15.57** | **58.94** |
+
+* **Outer velocity deficit:** the outermost two points of each galaxy give
+  $V_{\rm obs}/V_{\rm bar}$ median **2.0217** (mean 2.0723, $n=171$) — a factor $\sim2$ missing in the outer regions.
+* **Representative galaxies** (high-SB spiral vs LSB dwarf):
+
+| galaxy | $N$ | $\chi^2/\text{dof}$ Newton | $\chi^2/\text{dof}$ MOND | $\chi^2/\text{dof}$ Verlinde | outer $V_{\rm obs}/V_{\rm bar}$ |
+|---|---|---|---|---|---|
+| NGC3198 (spiral, $SB_{\rm eff}=179$) | 43 | 759.1 | 14.18 | 52.50 | 2.284 |
+| NGC2403 (spiral, $SB_{\rm eff}=341$) | 73 | 4374.2 | 69.56 | 19.37 | 2.608 |
+| DDO154 (LSB dwarf, $SB_{\rm eff}=20$) | 12 | 5866.3 | 90.34 | 155.64 | 2.800 |
+| UGC01281 (LSB dwarf, $SB_{\rm eff}=14$) | 25 | 24.4 | 0.37 | 0.53 | 2.377 |
+
+* **BTFR** on the actual SPARC flat-velocity sample ($V_{\rm flat}>0$, $L[3.6]>0$, $M_{\rm HI}\ge0$, $Q\le1$,
+$M_{\rm bar}=0.5L[3.6]+1.33M_{\rm HI}$): $n=87$, log–log slope **3.5578**, intercept $-6.4143$,
+scatter 0.2287 dex — close to the $M_{\rm bar}\propto V_{\rm flat}^4$ law (scatter/systematics and the fixed
+$M/L$ shift it below 4); the built-in synthetic sweep $M_{\rm bar}=V_{\rm flat}^4/(G a_0)$ gives slope **4.000000**.
+
+**Solar-system safety check** (exact deviations from Newtonian at 1 AU and 30 AU):
+
+| orbit | $a_N$ [m/s²] | MOND $\Delta a$ abs | MOND rel | Verlinde $\Delta a$ abs | Verlinde rel | G12 time-deficit rel |
+|---|---|---|---|---|---|---|
+| Earth 1 AU | $5.9303\times10^{-3}$ | $1.200\times10^{-10}$ | **$2.024\times10^{-8}$** | $8.199\times10^{-7}$ | **$1.383\times10^{-4}$** | $1.974\times10^{-8}$ |
+| Neptune 30 AU | $6.5892\times10^{-6}$ | $1.200\times10^{-10}$ | **$1.821\times10^{-5}$** | $2.733\times10^{-8}$ | **$4.148\times10^{-3}$** | $6.581\times10^{-10}$ |
+
+* **Result of the stated $<10^{-8}$ requirement:** the MOND-like floor has an additive deflection
+$a-a_N\simeq a_0=1.2\times10^{-10}$ m/s² (absolute $<10^{-8}$ ✓) but its **relative** deviation is
+$2.02\times10^{-8}$ at Earth and $1.82\times10^{-5}$ at Neptune — **not $<10^{-8}$** (it exceeds the target at
+both orbits; Neptune is $1.8\times10^{-5}$). The Verlinde-style profile ($\Delta a=\sqrt{a_Na_{0V}}$) is far less
+safe: relative $1.38\times10^{-4}$ at 1 AU and $4.15\times10^{-3}$ at 30 AU. G12 time deficit is $1.97\times10^{-8}$ at
+1 AU and $6.58\times10^{-10}$ at 30 AU. The literal $<10^{-8}$ relative solar-system criterion is therefore
+**not satisfied** by either IR extension (or by G12 at 1 AU); only the MOND absolute correction is below $10^{-8}$
+m/s². Screening / external-field suppression or a sharper interpolation would be required.
+
+**Task 3 — Coma Cluster mass discrepancy.** From `coma_v3344_ready.csv`: **689 members**, mean $z=0.02325$,
+line-of-sight velocity dispersion $\sigma_{\rm los}=946.70$ km/s, projected 90th-percentile radius
+$R_{90}=2.023$ Mpc (angular median center, $cz/H_0$ distance). Hydrostatic baryonic benchmark
+$M_{\rm bar}=1.5\times10^{14}M_\odot$, $R=1$ Mpc:
+$a_N=GM_{\rm bar}/R^2=2.0908\times10^{-11}$ m/s², $a_{\rm MOND}=2.9473\,a_N$; member kinematics give
+$M_{\rm dyn}=3R\sigma_{\rm los}^2/G$.
+
+| aperture | $M_{\rm dyn}$ [$10^{14}M_\odot$] | $M_{\rm pred}/M_{\rm obs}$ Newtonian | missing factor | $M_{\rm pred}/M_{\rm obs}$ MOND | missing factor |
+|---|---|---|---|---|---|
+| $R=1$ Mpc benchmark | 6.251 | **0.2400** | $\times4.168$ | **0.7072** | $\times1.414$ |
+| $R=R_{90}=2.023$ Mpc | 12.65 | **0.1186** | $\times8.433$ | **0.3495** | $\times2.861$ |
+
+* A single universal $a_0=1.2\times10^{-10}$ m/s² **does not close the Coma Cluster gap**: at $R=1$ Mpc MOND
+still misses a factor 1.41 of the dynamical mass, and at the recovered member extent $R_{90}\approx2.0$ Mpc it
+misses a factor **2.86** — the well-known factor ~2–3 cluster missing-mass residual. Pure baryonic Newtonian/G12
+misses a factor 4.2–8.4.
+
+### G14_CosmologyNoExpansion
+
+**Task 1 — direct parser for `../Data/Pantheon+SH0ES.dat`** (in place, not copied): **1701 SNe Ia** (1543 unique
+CIDs), $z_{\rm HD}\in[0.00122,2.26137]$, **210 SNe with $z>0.5$**, median $\sigma_\mu=0.2190$ mag;
+$\mu_{\rm obs}=\text{MU\_SH0ES}$, $\sigma_\mu=\text{MU\_SH0ES\_ERR\_DIAG}$ (equivalently $m_{b,\rm corr}$ with the
+SH0ES calibration offset). A deterministic 50-SN synthetic flat-$\Lambda$CDM fallback keeps `dotnet test`
+self-contained. Fits use the diagonal uncertainties (no full covariance) and $H_0$ is fitted analytically for
+each distance shape (constant $M_B$ / calibration absorbed).
+
+**Task 2 — four model fits** ($N=1701$):
+
+| model | $k$ | $H_0$ [km/s/Mpc] | $\Omega_m$ | $\beta$ | $\chi^2$ | dof | $\chi^2/$dof | RMS | RMS $z>0.5$ | mean res $z>0.5$ | AIC | BIC |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| flat $\Lambda$CDM | 2 | 72.974 | 0.3508 | — | 745.400 | 1699 | **0.4387** | 0.1723 | **0.1563** | −0.0088 | 749.40 | 760.28 |
+| simple tired light | 1 | 64.405 | — | — | 2580.331 | 1700 | **1.5178** | 0.2985 | **0.5099** | +0.4556 | 2582.33 | 2587.77 |
+| static + global clock drift | 1 | 70.587 | — | — | 839.294 | 1700 | **0.4937** | 0.1799 | **0.1744** | +0.0760 | 841.29 | 846.73 |
+| Gflux IR optical field | 2 | 72.720 | — | **0.1930** | 745.909 | 1699 | **0.4390** | 0.1726 | **0.1577** | −0.0238 | 749.91 | 760.79 |
+
+Models:
+1. **flat $\Lambda$CDM:** $d_L=(1+z)(c/H_0)\int_0^z dz'/\sqrt{\Omega_m(1+z')^3+1-\Omega_m}$.
+2. **simple tired light:** $d_L=(c/H_0)\ln(1+z)\sqrt{1+z}$ (static Euclidean, **no** $(1+z)$ time dilation).
+3. **static space + global clock-rate drift:** $1+z=\alpha_{\rm now}/\alpha(t_{\rm emit})$,
+   $d_L=(c/H_0)\ln(1+z)(1+z)$.
+4. **Gflux overlapping energy-profile / optical-field response:**
+   $d_L=(c/H_0)\ln(1+z)(1+z)F(z)$ with saturating optical/time-budget dimming
+   $F(z)=1+\beta z/(1+z)$ (linear at low $z$, saturating to $1+\beta$).
+
+* The Gflux IR field fits the Hubble diagram essentially identically to flat $\Lambda$CDM:
+  $\Delta\chi^2=745.909-745.400=0.51$ for the same $k=2$, $\Delta$AIC $=0.51$, high-$z$ RMS 0.1577 vs 0.1563.
+* Pure global clock drift is worse by $\Delta\chi^2=93.9$ (and has worse high-$z$ bias +0.076 mag);
+  simple tired light is catastrophically worse ($\Delta\chi^2=1834.9$, high-$z$ RMS 0.510, mean residual +0.456 mag).
+* The high-$z$ ($z>0.5$, $n=210$) residuals: $\Lambda$CDM RMS 0.1563 / max 0.5165; IR field RMS 0.1577 /
+  max 0.4944; clock drift RMS 0.1744 / max 0.6136; tired light RMS 0.5099 / max 1.1964.
+
+**Task 3 — verdict table on the three classic tests of cosmic expansion:**
+
+| model | Hubble diagram $\mu(z)$ (this fit) | SN Ia time dilation $\Delta t_{\rm obs}=(1+z)\Delta t_{\rm emit}$ | Tolman surface brightness $I(z)$ |
+|---|---|---|---|
+| flat $\Lambda$CDM | **fits** ($\chi^2/$dof 0.439; RMS$_{z>0.5}$ 0.156) | **predicts** $(1+z)$ | **predicts** $(1+z)^{-4}$ ($d_A=d_c/(1+z)$) |
+| simple tired light | **fails** ($\chi^2/$dof 1.518; RMS$_{z>0.5}$ 0.510) | **fails**: predicts no dilation | **fails**: predicts $(1+z)^{-1}$ |
+| static + global clock drift | **poor/fails** ($\Delta\chi^2=+93.9$ vs $\Lambda$CDM; RMS$_{z>0.5}$ 0.174) | **preserves** $(1+z)$ by construction | **fails Tolman**: static $d_A=d_c$ gives $(1+z)^{-2}$, not $(1+z)^{-4}$ |
+| Gflux IR optical field | **fits as well as $\Lambda$CDM** ($\Delta\chi^2=+0.51$; RMS$_{z>0.5}$ 0.158) | **preserves** $(1+z)$ (inherits clock drift) | **fails Tolman**: static $d_A=d_c$ gives $(1+z)^{-2}/F(z)^2$, not $(1+z)^{-4}$ |
+
+**Verdict.** A decaying overlapping energy-profile optical field with one extra saturation parameter
+($\beta=0.193$) reproduces the Pantheon+ Hubble diagram as well as flat $\Lambda$CDM ($\Delta\chi^2=0.5$ on
+1701 SNe) and far better than pure tired light ($\Delta\chi^2=+1835$) or pure global clock drift
+($\Delta\chi^2=+94$). **But** fitting $\mu(z)$ alone does not establish the physical mechanism: all static-space
+models leave the angular-diameter distance Euclidean ($d_A=d_c$), so their Tolman surface-brightness scaling is
+$(1+z)^{-2}$ (plus field dimming $F^{-2}$ for the IR field) rather than the observed $(1+z)^{-4}$; simple tired
+light additionally fails the SN light-curve time-dilation test. Within the three-test table only expanding
+flat $\Lambda$CDM passes all three; the Gflux IR field is a viable Hubble-diagram *parameterization* that tracks
+$\Lambda$CDM, not a derivation of expansion or a Tolman-consistent static cosmology.
+
+### G15_ExpandingTimeDeficit
+
+**Hybrid hypothesis:** accept spatial expansion $a(t)=1/(1+z_{\rm exp})$ (so $d_A=d_c/(1+z)$ and the Tolman
+$(1+z)^{-4}$ law are preserved), remove $\Lambda$, and attribute the apparent late-time acceleration to a
+cumulative Gflux time-deficit / energy-profile field modifying the apparent luminosity-distance/clock
+response by $F(z)=1+\gamma z/(1+z)$. Same 1701 Pantheon+SH0ES SNe Ia (diagonal uncertainties; 1543 unique
+CIDs; 210 at $z>0.5$; synthetic 50-SN fallback), $H_0$ fitted analytically per distance shape.
+
+| model | $k$ | $H_0$ | $\Omega_m$ | $\gamma$ | $\chi^2$ | dof | $\chi^2/$dof | RMS | RMS $z>0.5$ | mean res $z>0.5$ | AIC | BIC | age [Gyr] | Tolman factor $z=1$ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| flat $\Lambda$CDM | 2 | 72.974 | 0.3508 | — | 745.400 | 1699 | 0.4387 | 0.1723 | 0.1563 | −0.0088 | 749.40 | 760.28 | **12.358** | 1.000 |
+| matter-only EdS | 1 | 67.466 | 1 | — | 1413.518 | 1700 | 0.8315 | 0.2251 | 0.3161 | +0.2603 | 1415.52 | 1420.96 | **9.662** | 1.000 |
+| hybrid EdS + Gflux | 2 | 73.158 | 1 | **+0.5468** | 746.605 | 1699 | 0.4394 | 0.1724 | 0.1567 | −0.0002 | 750.61 | 761.48 | **8.910** | 0.617 |
+| hybrid $\Lambda$CDM + $\gamma$ | 3 | 72.832 | 0.2531 | **−0.1051** | 745.062 | 1698 | 0.4388 | 0.1723 | 0.1561 | −0.0143 | 751.06 | 767.38 | **13.565** | 1.114 |
+
+Models:
+1. **flat $\Lambda$CDM:** $d_L=(1+z)(c/H_0)\int_0^z dz'/\sqrt{\Omega_m(1+z')^3+1-\Omega_m}$.
+2. **matter-only EdS:** $d_c=2(c/H_0)(1-1/\sqrt{1+z})$, $d_L=d_c(1+z)$.
+3. **hybrid EdS + Gflux time-deficit:** $d_L=d_c(1+z)[1+\gamma z/(1+z)]$,
+   $\gamma=+0.5468$ (positive = extra dimming); removing $\Lambda$ costs $\Delta\chi^2=+668.12$ (EdS vs
+   $\Lambda$CDM); the time-deficit term recovers $\Delta\chi^2=-666.91$, leaving hybrid EdS at
+   $\chi^2=746.605$, only $+1.205$ above $\Lambda$CDM for the same $k=2$ (AIC $+1.205$, BIC $+1.205$).
+4. **hybrid $\Lambda$CDM + residual $\gamma$:** $\gamma=-0.1051$; $\Delta\chi^2=-0.338$ relative to
+   $\Lambda$CDM, not significant — AIC **$+1.662$** and BIC **$+7.101$** penalize it as redundant with
+   $\Omega_\Lambda$ (and $\Omega_m$ shifts $0.351\to0.253$).
+
+**Task 2 — consistency matrix:**
+
+| model | $\mu(z)$ (this fit) | SN time dilation $(1+z)$ | Tolman $I\propto(1+z)^{-4}$ | $t_0$ [Gyr] |
+|---|---|---|---|---|
+| flat $\Lambda$CDM | fits ($\chi^2/$dof 0.4387) | ✓ | ✓ exact | 12.358 |
+| matter-only EdS | fails ($\chi^2/$dof 0.8315; high-$z$ RMS 0.316; mean bias +0.260) | ✓ | ✓ exact | **9.662** |
+| hybrid EdS + Gflux | fits as well as $\Lambda$CDM ($\Delta\chi^2=+1.205$; high-$z$ RMS 0.157) | ✓ | **mild deviation**: $I/(1+z)^{-4}=F^{-2}=0.617$ at $z=1$, $0.537$ at $z=2$ (extra dimming) | 8.910 (matter-only geometry; clock drift not altering integrated time) |
+| hybrid $\Lambda$CDM + $\gamma$ | fits ($\Delta\chi^2=-0.338$, penalized by AIC/BIC) | ✓ | **mild deviation**: $F^{-2}=1.114$ at $z=1$, $1.156$ at $z=2$ (11–16 % brighter) | 13.565 |
+
+* **Universe age:** matter-only EdS gives $t_0=2/(3H_0)=9.662$ Gyr at its best-fit $H_0=67.47$, versus
+  $\Lambda$CDM $t_0=12.358$ Gyr at $H_0=72.97$, $\Omega_m=0.351$ (13.57 Gyr for the $\Omega_m=0.253$ hybrid);
+  the hybrid EdS geometry gives 8.910 Gyr at $H_0=73.16$. This is the classic EdS age problem ($\sim9$ Gyr
+  vs $\sim12$–$13.5$ Gyr); unless the Gflux clock-rate drift also alters integrated cosmic time (not modeled
+  in the geometric age integral), the hybrid EdS + time-deficit model is in tension with the oldest stars.
+* **Tolman verdict:** expanding geometry keeps the exact $(1+z)^{-4}$ law for $\gamma=0$; a nonzero
+  $\gamma$ multiplies it by $F(z)^{-2}$ — for hybrid EdS $\gamma=+0.547$ that is a 38 % (46 %) deviation at
+  $z=1$ ($z=2$), for hybrid $\Lambda$CDM $\gamma=-0.105$ a 12 % (16 %) deviation. Thus the hybrid fit to
+  $\mu(z)$ only works by introducing a mild Tolman deviation; only pure expanding $\Lambda$CDM/EdS keep
+  Tolman exactly, and among the fits with $\gamma$ the time-deficit parameter is either significant (EdS,
+  but with an age problem and 38–46 % Tolman deviation) or statistically redundant ($\Lambda$CDM, AIC/BIC
+  penalized).
+
+### G17_OpticalMediumMetric
+
+**One scalar field as an effective optical medium** in isotropic Schwarzschild coordinates ($r_s=2M=1$):
+$$n_{\rm iso}(r)=\frac{(1+r_s/(4r))^3}{1-r_s/(4r)}\approx1+\frac{r_s}{r}=1+\frac{2GM}{rc^2},$$
+which modifies both the clock rate and the spatial step length of the same field without invoking curved empty
+space. Fermat's principle for a static isotropic medium ($h_{ij}=n^2\delta_{ij}$) gives the optical orbit
+equation $u''+u=-n r^2 n'(r)/b^2$, $r=1/u$, integrated by RK4 exactly as in the Schwarzschild tracer. Fields
+compared: (1) G12 pure time deficit $n_{\rm time}=1/\sqrt{1-r_s/r}\approx1+r_s/(2r)$; (2) exact isotropic
+$n_{\rm iso}$; (3) saturated finite-capacity medium
+$n_{\rm sat}(r;r_0)=(1+x)^3/[\sqrt{(1-x)^2+(r_0x)^2}(1+(r_0x)^2)]$, $x=r_s/(4r)$, with
+$r_0\in\{0.01,0.1,0.5\}\,r_s$ — smooth, finite at $r=0$ with $n(0)=1/[r_0^2\sqrt{1+r_0^2}]$, and preserving the
+linear weak-field coefficient $n=1+r_s/r+O(r_s^2/r^2)$.
+
+**Task 1a — light deflection (Fermat):**
+
+| $b/r_s$ | $n_{\rm time}$ | $n_{\rm iso}$ | sat $r_0=0.01$ | sat $r_0=0.1$ | sat $r_0=0.5$ | exact GR | Soldner | iso/Soldner | time/Soldner | time/iso |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1000 | 0.001001574 | **0.002002951** | 0.002002951 | 0.002002948 | 0.002002877 | 0.002002951 | 0.001000000 | **2.00295** | 1.001574 | 0.500049 |
+| 100 | 0.010160057 | **0.020299967** | 0.020299964 | 0.020299660 | 0.020292297 | 0.020299966 | 0.010000000 | **2.029997** | 1.016006 | 0.500496 |
+| 10 | 0.119374328 | **0.236136005** | 0.236135539 | 0.236089431 | 0.234972969 | 0.236135995 | 0.100000000 | **2.361360** | 1.193743 | 0.505532 |
+
+$n_{\rm iso}$ reproduces the exact GR deflection to $<10^{-6}$ at all three impact parameters — **closing the
+factor-2 gap of G12** (time-deficit/Soldner $\to1$, isotropic/Soldner $\to2$, time/iso $\to0.500$). The
+saturated core changes the exterior deflection by $<10^{-5}$ ($r_0=0.01$), $<2\times10^{-4}$ ($r_0=0.1$) and
+$<0.5\%$ ($r_0=0.5$ at $b=10$). Weak-field slope $(n-1)/(r_s/r)$ at $r=1000\,r_s$: iso 1.000438, time-deficit
+0.500375 (the excess is the known $O(r_s^2/r^2)$ term).
+
+**Task 1b — Shapiro delay** (one-way optical excess and round trip $2\times$, $R_1=R_2=10^5\,r_s$; GR
+one-way formula $r_s\ln(4R_1R_2/b^2)$, task round-trip formula $2r_s\ln$):
+
+| $b/r_s$ | field | one-way [$r_s$] | round-trip [$r_s$] | GR one-way | GR round-trip | round-trip/GR | residual |
+|---|---|---|---|---|---|---|---|
+| 1000 | time deficit | 5.2994636 | 10.5989272 | 10.5966347 | 21.1932695 | **0.500108** | $-49.99\%$ |
+| 1000 | isotropic | 10.5979507 | 21.1959014 | 10.5966347 | 21.1932695 | **1.000124** | $1.24\times10^{-4}$ |
+| 1000 | sat $r_0=0.01$ / 0.1 / 0.5 | 10.5979506 / 10.5979477 / 10.5978775 | 21.1959013 / 21.1958955 / 21.1957549 | 10.5966347 | 21.1932695 | 1.000124 / 1.000124 / 1.000117 | $1.24/1.24/1.17\times10^{-4}$ |
+| 100 | time deficit | 7.6127386 | 15.2254772 | 15.2018049 | 30.4036098 | **0.500779** | $-49.92\%$ |
+| 100 | isotropic | 15.2155652 | 30.4311304 | 15.2018049 | 30.4036098 | **1.000905** | $9.05\times10^{-4}$ |
+| 100 | sat $r_0=0.01$ / 0.1 / 0.5 | 15.2155649 / 15.2155355 / 15.2148239 | 30.4311298 / 30.4310711 / 30.4296477 | 15.2018049 | 30.4036098 | 1.000905 / 1.000903 / 1.000856 | $9.05/9.03/8.56\times10^{-4}$ |
+
+The isotropic medium matches the exact GR logarithmic Shapiro formula to $1.2\times10^{-4}$ ($b=1000$) and
+$9.1\times10^{-4}$ ($b=100$); time-deficit alone gives exactly half; saturated cores are indistinguishable at
+$b\ge100\,r_s$.
+
+**Task 1c — photon sphere and critical impact parameter** (extremum $\min_r r\,n(r)$, $b_{\rm crit}=r\,n(r)$):
+
+| field | $r_0/r_s$ | $r_{\rm ph}/r_s$ | $b_{\rm crit}/r_s$ | shift from GR | relative shift | $n(0)$ |
+|---|---|---|---|---|---|---|
+| isotropic exact | 0 | **0.9330127** | **2.5980762** | 0 | 0 | — (pole at $r_s/4$) |
+| time-deficit G12 | 0 | 1.5000000 | 2.5980762 | 0 | 0 | $\infty$ |
+| sat $r_0=0.01$ | 0.01 | 0.9329822 | 2.5980402 | $-3.61\times10^{-5}$ | $-1.39\times10^{-5}$ | $1.000\times10^{4}$ |
+| sat $r_0=0.1$ | 0.1 | 0.9299533 | 2.5944609 | $-3.62\times10^{-3}$ | $-1.39\times10^{-3}$ | $9.95\times10^{1}$ |
+| sat $r_0=0.5$ | 0.5 | 0.8472247 | 2.5008512 | $-9.72\times10^{-2}$ | $-3.74\times10^{-2}$ | $3.578$ |
+
+$n_{\rm iso}$ gives the exact isotropic photon sphere $0.933013\,r_s$ and $b_{\rm crit}=3\sqrt3/2=2.598076\,r_s$;
+time-deficit also has $b_{\rm crit}=2.598076\,r_s$ but at $r_{\rm ph}=1.5\,r_s$ in its different radial
+coordinate. The finite-capacity regulator lowers $b_{\rm crit}$ monotonically: negligible ($-1.4\times10^{-5}$)
+for $r_0=0.01\,r_s$, $-0.14\%$ for $r_0=0.1\,r_s$ and a measurable $-3.74\%$ for $r_0=0.5\,r_s$.
+
+**Verdict.** A single scalar density field encoded as the isotropic optical index $n_{\rm iso}(r)$ reproduces
+*all* of the GR light sector — the full $2\times$ Soldner deflection, the logarithmic Shapiro delay, the
+$0.933\,r_s$ isotropic photon sphere and $b_{\rm crit}=2.598\,r_s$ — closing the G12 factor-2 gap. The
+saturated finite-capacity core keeps the weak-field coefficient intact and only shifts $b_{\rm crit}$ once the
+core radius approaches the photon sphere. What is still missing is a derivation of this scalar $n(r)$ from the
+Gflux graph conductances (G27 derives the weak-field $k=2$ slope from a conductance graph, but only with a
+free edge-conductance exponent $q=2$; the exact functional form remains an input): G17 tests the optical-medium
+*interpretation* of a scalar field, not its microscopic origin.
+
+### G18_BulletClusterLensing
+
+**2D projected Bullet Cluster (1E 0657-558) toy model** (no external data; exact analytic projected Plummer
+lenses $\Sigma(R)=Ma^2/[\pi(R^2+a^2)^2]$, $\alpha_i(R)=MR/[\pi\Sigma_{\rm crit}(R^2+a^2)]$):
+- main cluster: X-ray gas $1.2\times10^{14}M_\odot$ at $x=-200$ kpc ($a=150$ kpc), collisionless galaxies
+  $2.0\times10^{13}M_\odot$ at $x=-400$ kpc ($a=120$ kpc);
+- bullet: gas $6.0\times10^{13}M_\odot$ at $x=+150$ kpc ($a=100$ kpc), galaxies $1.0\times10^{13}M_\odot$ at
+  $x=+350$ kpc ($a=90$ kpc);
+- fiducial $\Sigma_{\rm crit}=2.5\times10^9M_\odot/\mathrm{kpc}^2$ (peak positions and mass ratios independent
+  of it); aperture $R=500$ kpc centred on the galaxy peaks.
+
+Models: (1) baryonic Newtonian/GR ($\kappa=\kappa_{\rm bar}$); (2) Gflux IR/MOND-like boost
+$\alpha_{\rm eff}=\mu^{-1}(a_N)\alpha_{\rm bar}$ with
+$\mu^{-1}=\tfrac12+\sqrt{\tfrac14+a_0/a_N}$, $a_0=1.2\times10^{-10}$ m/s² and
+$\kappa_{\rm eff}=\tfrac12\nabla\cdot\alpha_{\rm eff}$; (3) CDM reference adding collisionless Plummer DM halos
+at the galaxy peaks with $M_{\rm DM}=5M_{\rm bar}$ per subcluster (main $7.0\times10^{14}M_\odot$,
+bullet $3.5\times10^{14}M_\odot$, cores 120/90 kpc).
+
+| model | $x_{\rm peak,L}$ | $x_{\rm peak,R}$ | offset from gas L/R | offset from galaxies L/R | $\kappa_{\rm peak,L/R}$ | $\kappa_{\rm peak}/\kappa_{\rm bar}$ L/R | $M_{\rm lens}/M_{\rm bar}$ L/R |
+|---|---|---|---|---|---|---|---|
+| baryonic Newtonian/GR | $-201.16$ | $149.71$ | $-1.16 / -0.29$ | $198.84 / -200.29$ | 0.696 / 0.785 | 1.000 / 1.000 | **1.000 / 1.000** |
+| Gflux IR/MOND boost | $-198.00$ | $148.00$ | $+2.00 / -2.00$ | $202.00 / -202.00$ | 1.235 / 1.534 | 1.775 / 1.954 | **1.770 / 1.972** |
+| CDM reference | $-399.35$ | $349.81$ | $-199.35 / +199.81$ | $+0.65 / -0.19$ | 6.457 / 5.697 | 9.277 / 7.256 | **5.773 / 4.594** |
+
+**Verdict.** The non-linear local IR boost increases the peak convergence by a factor 1.77–1.95 and the total
+lensing-to-baryonic mass ratio to 1.77–1.97 inside the $R=500$ kpc apertures, but it shifts the lensing peaks
+only $\sim2$ kpc (inward/away from the galaxies) — the peaks remain **trapped on the X-ray gas** at
+$-198/+148$ kpc, $\sim202$ kpc from the collisionless galaxy peaks. No local modification of the baryonic field
+can move the lensing potential to the galaxies. The CDM reference aligns the peaks with the galaxies to
+$<1$ kpc ($-399.35/+349.81$) and reproduces the $\sim200$ kpc gas–lens offset with $M_{\rm lens}/M_{\rm bar}
+\approx4.6$–$5.8$. The Bullet Cluster therefore requires a collisionless mass component spatially offset from
+the shock-heated gas, as in the standard CDM interpretation.
+
+### G19_BAOSoundHorizon
+
+**Self-contained representative BAO table** (15 measurements, $z=0.15$–$2.33$, SDSS-MGS/BOSS-DR12/eBOSS-era
+representative values, standard $r_d=147.09$ Mpc): $D_V/r_d=4.47\pm0.17$ at $z=0.15$; $D_M/r_d,D_H/r_d$ pairs at
+$z=0.38$ ($10.27\pm0.15$, $24.89\pm0.54$), $0.51$ ($13.38\pm0.18$, $22.43\pm0.44$), $0.61$ ($15.45\pm0.20$,
+$20.66\pm0.41$), $0.70$ ($17.86\pm0.33$, $19.33\pm0.53$), $0.85$ ($21.00\pm0.60$, $17.50\pm0.60$), $1.48$
+($30.69\pm0.80$, $13.26\pm0.55$), $2.33$ ($37.60\pm1.10$, $8.93\pm0.28$). Parameters from the G15/G14
+Pantheon+ fits are kept fixed; $r_d$ is either fixed to 147.09 Mpc or fitted as a free ruler scale
+($D_V=[zD_M^2D_H]^{1/3}$).
+
+| model | $\chi^2$ fixed $r_d$ (dof 15) | $\chi^2/$dof | free $r_d$ [Mpc] | $\chi^2$ free (dof 14) | $\chi^2/$dof | $F_{\rm AP}(0.5)$ | $F_{\rm AP}(1.5)$ | $F_{\rm AP}(2.3)$ | rel. AP error (0.5/1.5/2.3) vs $\Lambda$CDM |
+|---|---|---|---|---|---|---|---|---|---|
+| flat $\Lambda$CDM | 272.25 | 18.15 | 134.50 | **18.12** | **1.294** | 0.5869 | 2.4329 | 4.5470 | 0 / 0 / 0 |
+| matter-only EdS | 1837.69 | 122.51 | 116.25 | **325.85** | **23.275** | 0.6742 | 2.9057 | 5.3895 | $+14.9\% / +19.4\% / +18.5\%$ |
+| hybrid EdS + Gflux (G15 $\gamma=+0.5468$) | 2854.32 | 190.29 | 107.20 | **325.85** | **23.275** | 0.6742 | 2.9057 | 5.3895 | $+14.9\% / +19.4\% / +18.5\%$ |
+| hybrid EdS + Gflux, $D_H\to D_H F(z)$ | 1957.44 | 130.50 | 113.03 | **101.75** | **7.268** | 0.5703 | 2.1879 | 3.9022 | $-2.8\% / -10.1\% / -14.2\%$ |
+| static Gflux IR field (G14) | 745.50 | 49.70 | 125.98 | **31.22** | **2.230** | 0.6082 | 2.2907 | 3.9399 | $+3.6\% / -5.9\% / -13.4\%$ |
+
+* **Fixed vs free $r_d$:** fixed $r_d=147.09$ Mpc is a calibration mismatch for the G15 best-fit $H_0=72.97$
+  (all distances ~8 % short; $\Lambda$CDM $\chi^2=272.25$), removed by the free scale $r_d=134.50$ Mpc
+  ($\chi^2=18.12$, $\chi^2/$dof $=1.294$). For EdS the residual is **shape**, not scale: even with free
+  $r_d=116.25$ Mpc, $\chi^2=325.85$ ($\chi^2/$dof $=23.28$) — an 18× worse fit than $\Lambda$CDM. The hybrid
+  EdS+Gflux model with the pure EdS spatial ruler has exactly the same shape ($\chi^2_{\rm free}=325.85$);
+  its fixed-$r_d$ value is worse because $H_0=73.16$ requires an even smaller ruler.
+* **Does the G15 $\gamma$ help?** With the EdS ruler it does not enter $D_M,D_H$ at all. Adding a radial
+  clock-rate rescaling $D_H\to D_H[1+\gamma z/(1+z)]$ improves the free-$\chi^2$ from 325.85 to 101.75
+  ($\chi^2/$dof $=7.27$), but it is still 5.6× worse than $\Lambda$CDM and **breaks the Alcock–Paczyński
+  ratio**: the AP error flips from $+14.9/+19.4/+18.5\%$ to $-2.8/-10.1/-14.2\%$ at $z=0.5/1.5/2.3$
+  (the sign changes and the high-$z$ mismatch remains). Fitting $\gamma$ directly to BAO gives
+  $\gamma=+0.489$ for $D_H[1+\gamma z/(1+z)]$ ($\chi^2=98.95$) or $\gamma=-0.410$ for $D_H/[1+\gamma z/(1+z)]$
+  ($\chi^2=89.31$) — neither reproduces the $\Lambda$CDM shape.
+* **Static Gflux IR field:** static $D_M=d_c=(c/H_0)\ln(1+z)$, $D_H=d d_c/dz=(c/H_0)/(1+z)$ gives
+  $\chi^2_{\rm free}=31.22$ ($\chi^2/$dof $=2.23$ at $r_d=125.98$ Mpc) — better than EdS but still worse than
+  $\Lambda$CDM; its AP ratio is within 3.6 % at $z=0.5$ but drops to $-5.9\%$ at $z=1.5$ and $-13.4\%$ at
+  $z=2.3$, and the fixed-$r_d$ fit is $\chi^2=745.50$ ($\chi^2/$dof $=49.7$).
+* **Verdict:** the BAO ruler confirms that removing dark energy (EdS / hybrid EdS + Gflux $\gamma$) produces a
+  true redshift-shape failure that cannot be removed by rescaling $r_d$ or by a simple radial clock-rate factor;
+  the G15 $\gamma$ neither helps the plain EdS ruler nor leaves the AP ratio intact when applied to $D_H$. The
+  static IR field is the best of the alternatives on BAO shape but remains statistically disfavoured relative to
+  flat $\Lambda$CDM.
+
+### G20_EmergentEquivalence
+
+**Weak Equivalence Principle on a discrete time-budget lattice** (1D chain, fixed spacing $h$, no force law
+inserted). Every node evolves by its local clock rate with weak-field
+$\alpha(x)=1-r_s/[2(r_0+x)]$ ($r_s=1$, $r_0=1000$, $x_0=0$):
+$$\ddot\psi_i=\alpha_i^2\left[\frac{\psi_{i+1}-2\psi_i+\psi_{i-1}}{h^2}-\mu^2\psi_i\right].$$
+Canonical momentum $p=M\dot\psi$ ($M=1/\alpha^2$) makes the system a separable Hamiltonian with energy
+$E=\tfrac12\sum\alpha_i^2|p_i|^2-\tfrac12\psi^\dagger L\psi$, conserved by symplectic velocity-Verlet. Packets
+are positive-frequency rest-mass wave packets $\psi(x,0)=\exp[-(x-x_0)^2/(2\sigma^2)]$,
+$\dot\psi(0)=-i\mu\alpha\psi$, with $\sigma=50$, $T=100$, CFL 0.1; centroid is the conserved-charge centroid
+$\langle x\rangle=\sum x_i\,\mathrm{Im}(\psi_i^*p_i)/\sum\mathrm{Im}(\psi_i^*p_i)$ and the free-fall
+acceleration is the $t^2$ coefficient of the trajectory.
+
+Predictions at $x_0$: $\alpha_0=0.9995$, $\alpha'_0=5.0\times10^{-7}$,
+$a_{\rm pred}=-\alpha\alpha'=-4.9975\times10^{-7}$ m/s², $-\nabla\ln\alpha=-5.0025\times10^{-7}$ m/s²,
+$-\nabla\Phi=-5.0\times10^{-7}$ m/s².
+
+| $h$ | $\mu h_{\max}$ | $a(\mu=1)$ | $a(\mu=2)$ | $a(\mu=4)$ | $a/a_{\rm pred}$ (1/2/4) | $\eta_{12}$ | $\eta_{14}$ | $\eta_{24}$ | $\max|\Delta E/E|$ | $\max|\Delta Q/Q|$ |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1.0 | 4.0 | $-5.0264\times10^{-7}$ | $-5.0660\times10^{-7}$ | $-5.2246\times10^{-7}$ | 1.00579 / 1.01371 / 1.04545 | $7.84\times10^{-3}$ | $3.87\times10^{-2}$ | $3.08\times10^{-2}$ | $8.32\times10^{-4}$ | $2.9\times10^{-15}$ |
+| 0.5 | 2.0 | $-5.0174\times10^{-7}$ | $-5.0283\times10^{-7}$ | $-5.0668\times10^{-7}$ | 1.00398 / 1.00616 / 1.01386 | $2.18\times10^{-3}$ | $9.80\times10^{-3}$ | $7.62\times10^{-3}$ | $5.04\times10^{-5}$ | $3.3\times10^{-15}$ |
+| 0.25 | 1.0 | $-5.0151\times10^{-7}$ | $-5.0190\times10^{-7}$ | $-5.0288\times10^{-7}$ | 1.00352 / 1.00430 / 1.00626 | $7.68\times10^{-4}$ | $2.72\times10^{-3}$ | $1.95\times10^{-3}$ | $3.11\times10^{-6}$ | $5.3\times10^{-15}$ |
+| 0.125 | 0.5 | $-5.0146\times10^{-7}$ | $-5.0166\times10^{-7}$ | $-5.0194\times10^{-7}$ | 1.00341 / 1.00383 / 1.00438 | $4.17\times10^{-4}$ | $9.60\times10^{-4}$ | $5.43\times10^{-4}$ | $1.91\times10^{-7}$ | $7.3\times10^{-15}$ |
+
+* **WEP emerges from the shared clock rate:** all three masses $\mu=1,2,4$ fall inward with the same acceleration
+  $a\approx-5.015\times10^{-7}$ m/s² at the finest lattice, matching $-\alpha\alpha'$ / $-\nabla\ln\alpha$ /
+  $-\nabla\Phi$ to within 0.4 % (the residual $+0.34\%$ is the packet finite-width curvature average of the
+  $1/r^2$ gradient, common to all $\mu$).
+* **Discrete lattice dispersion Eötvös violation:** $\eta_{14}$ falls from $3.87\times10^{-2}$ at $h=1$ to
+  $9.60\times10^{-4}$ at $h=0.125$ (factor 40 reduction; scaling exponent 1.85 between $h=0.5$ and $0.25$),
+  with finest $\eta_{12}=4.17\times10^{-4}$ and $\eta_{24}=5.43\times10^{-4}$ — the violation vanishes in the
+  continuum limit as $\mu h\to0$.
+* **Massless pulse ($\mu=0$, traveling $k_0=0.2$, $h=0.5$, $T=30$):** propagates at speed 1.004 vs
+  $\alpha_0=0.9995$ (lattice group speed $\alpha\cos(k_0h/2)=0.9983$), displacement 30.12 — it travels rather
+  than falling; energy drift $5.9\times10^{-7}$.
+* **Energy and stability:** symplectic velocity-Verlet conserves the canonical energy to $\le8.3\times10^{-4}$
+  at $h=1$ and $1.9\times10^{-7}$ at $h=0.125$; the conserved KG charge drifts only $\sim10^{-15}$.
+* **Verdict:** a purely local clock-rate lattice with no inserted force reproduces free fall with a common
+  acceleration for all rest masses — the weak equivalence principle is automatic at leading order — while the
+  only Eötvös violation is a lattice-dispersion artifact that shrinks to zero as $h\to0$.
+
+### G21_InformationFieldDynamics
+
+**Task 1 — Bullet Cluster collision with a dynamical information field $I(x,t)$** (same G18 Plummer geometry
+along $y=0$; 1D grid $-800\ldots800$ kpc, $dx=1$ kpc; initial $t=0$ pre-collision alignment at main $-100$ kpc
+and bullet $+50$ kpc; collision reaches $t_{\rm coll}=150$ Myr with slowed gas at $-200/+150$ kpc and galaxies at
+$-400/+350$ kpc, galaxy speed 2.0 kpc/Myr, gas 0.667 kpc/Myr; relaxation $\tau\dot I+I=\rho_{\rm bar}$ solved with
+implicit Euler $dt=0.05$ Myr; peaks by parabolic interpolation; aperture ratios integrated over $|x-x_{\rm gal}|<500$ kpc):
+
+| regime | $\tau$ [Myr] | $x_{\rm peak,L/R}$ [kpc] | offset from gas L/R [kpc] | offset from galaxies L/R [kpc] | $I/M_{\rm bar}$ L/R | $M_{\rm lens}/M_{\rm bar}$ L/R |
+|---|---|---|---|---|---|---|
+| causal $c$ / fast relaxation | 0.652 | $-200.74 / 149.28$ | $-0.74 / -0.72$ | $199.26 / -200.72$ | 1.001 / 1.001 | 1.001 / 1.001 |
+| slow relaxation | 10 | $-195.09 / 143.23$ | $+4.91 / -6.77$ | $204.91 / -206.77$ | 1.016 / 1.021 | 1.016 / 1.021 |
+| slow relaxation | 100 | $-145.25 / 92.52$ | $+54.75 / -57.48$ | $254.75 / -257.48$ | 1.172 / 1.213 | 1.172 / 1.213 |
+| slow relaxation | 300 | $-105.25 / 51.56$ | $+94.75 / -98.44$ | $294.75 / -298.44$ | 1.276 / 1.344 | 1.276 / 1.344 |
+| collisionless comoving ($I_{\rm init}=5\rho_{\rm bar}$) | — | $-398.71 / 349.73$ | $-198.71 / +199.73$ | $+1.29 / -0.27$ | 4.440 / 3.875 | **5.440 / 4.875** |
+
+* **Causal $c$-propagation** ($\tau=L/c=0.652$ Myr $\ll t_{\rm coll}$): the field tracks the slowed X-ray gas
+  almost instantaneously (gas offset $<0.75$ kpc), peak trapped on the gas $\sim200$ kpc from the galaxies.
+* **Slow relaxation / inertial memory:** the lag grows with $\tau$: offsets from gas $4.9/-6.8$ ($\tau=10$),
+  $54.7/-57.5$ ($\tau=100$), $94.8/-98.4$ kpc ($\tau=300$); the peaks move toward the initial collision centre
+  and never reach the galaxy peaks ($\sim255$–$298$ kpc away).
+* **Collisionless comoving information component:** $I(x,0)=5\rho_{\rm bar}$, advected rigidly with the
+  collisionless galaxy velocity, gives lensing peaks at $-398.71/+349.73$ kpc — aligned with the galaxies to
+  $+1.29/-0.27$ kpc and $\sim200$ kpc from the gas — with effective aperture ratios
+  $M_{\rm lens}/M_{\rm bar}=5.440/4.875$ ($I/M_{\rm bar}=4.440/3.875$). The information field behaves as the
+  collisionless dark component required by G18 only if it is decoupled from the gas and carries its own inertia.
+
+**Task 2 — microscopic two-branch superposition** (1D lattice $h=0.1$, $c=1$, $L=4$,
+$\sigma=1.2$, $dt=0.05$; $\psi=(\psi_A+\psi_B)/\sqrt2$; probe at $x=0$; $t_{\rm share}=2L/c=8$, first causal
+arrival $L/c=4$):
+
+* **Probe**: instantaneous density $\rho=1.405\times10^{-5}$ with interference cross term $7.027\times10^{-6}$
+  (**50.0 %** of the local density); instantaneous 1D Poisson potential $\Phi_{\rm inst}=2.000$. Causal wave
+  field at the probe: $I=1.45\times10^{-3}$ at $t=2$ (pre-arrival, Gaussian tails only),
+  $I=1.513$ at $t=7$ (before branch exchange), $I=4.013$ at $t=12$ (after $t_{\rm share}$).
+* **Probe phase shifts** (instantaneous $\alpha$ vs causal $I$ coupling):
+  causal $4.15\times10^{-4}$ at $t=2$ $\to$ $2.470$ at $t=7$ $\to$ $16.283$ at $t=12$; instantaneous
+  (Poisson potential) $4.000$ at $t=2$ $\to$ $14.000$ at $t=7$ $\to$ $24.000$ at $t=12$. The instantaneous
+  mean-field already acts at $t=2$ (no luminosity/causal delay), while the causal field is essentially silent
+  until $L/c=4$ and grows through $t_{\rm share}=8$.
+* **Linearity:** the causal wave equation is exactly linear in its source:
+  $\max|I(A+B)-I(A)-I(B)|=3.6\times10^{-14}$; by contrast the instantaneous mean-field source
+  $|\psi_A+\psi_B|^2/2$ carries the interference cross term $\mathrm{Re}(\psi_A^*\psi_B)$ (integral
+  $1.495\times10^{-5}$, 50 % of the local density at the probe) that mixes the branches before any causal
+  exchange.
+* **Verdict:** promoting information to an independent field resolves the G18 Bullet Cluster offset *if* the
+  field is collisionless/comoving with the galaxies ($M_{\rm lens}/M_{\rm bar}\approx4.9$–$5.4$); a causal
+  relaxation with $\tau\sim L/c$ stays locked to the gas, and slow relaxation only lags toward the collision
+  centre. On the microscopic lattice the causal information field enforces $t_{\rm share}=2L/c$, delays the
+  probe phase until causal arrival, and is exactly linear in its source — unlike the instantaneous mean-field
+  coupling, which acts immediately and carries the interference cross term.
+
+### G22_PhaseTransitionInfoField
+
+**Order parameter and model.** The information field is split into a normal (incoherent) phase and a
+coherent (superfluid/pinned) phase with condensate fraction
+$\phi(a,T)=1/(1+(a/a_0)^p)\cdot1/(1+(T/T_c)^q)$, $a_0=1.2\times10^{-10}$ m/s², and total source
+$I=(1-\phi)I_{\rm norm}+\phi I_{\rm coh}$, lensing source $\rho_{\rm bar}+I$. $I_{\rm norm}$ is the G21 fast
+causal relaxation ($\tau=L/c=0.652$ Myr) tracking the baryons; $I_{\rm coh}$ is the G21 collisionless comoving
+component ($I(x,0)=5\rho_{\rm bar}$, advected rigidly with the galaxies). For the Bullet geometry the acceleration
+entering $\phi$ is the cluster-scale smoothed Newtonian field
+$a(x)=GM_{\rm tot}|x|/(|x|^2+R_c^2)^{3/2}$ with $M_{\rm tot}=2.1\times10^{14}\,M_\odot$, $R_c=400$ kpc, giving
+$a\approx0.47$–$0.57\,a_0$ across the cluster (deep-MOND coherent phase allowed) while the Solar System has
+$a\gg a_0$ (normal phase). The shock temperature is $T(x)=T_{\rm shock}\,S(x)$ with
+$S(x)=\tfrac12[\tanh((250-x)/50)+\tanh((250+x)/50)]$, so the central $|x|\lesssim250$ kpc collision zone is hot
+and the outer galaxy peaks ($|x|\approx350$–$400$ kpc) are cool ($S\approx0.0025$).
+
+**Task 1 — Bullet Cluster automatic phase switch** (G18/G21 geometry; $t_{\rm coll}=150$ Myr; grid
+$-800\ldots800$ kpc, $dx=1$ kpc; peaks by parabolic interpolation; aperture ratios integrated over
+$|x-x_{\rm gal}|<500$ kpc, including baryons + information):
+
+| transition | $T_{\rm shock}/T_c$ | peak L/R [kpc] | $\phi_{\rm gas}$ L/R | $\phi_{\rm gal}$ L/R | offset from galaxies L/R [kpc] | offset from gas L/R [kpc] | $M_{\rm lens}/M_{\rm bar}$ L/R |
+|---|---|---|---|---|---|---|---|
+| smooth $p=1,q=2$ | 0.5 | $-399.30 / 350.11$ | 0.5420 / 0.5484 | 0.6498 / 0.6375 | $+0.70 / +0.11$ | $-199.30 / +200.11$ | 4.282 / 3.866 |
+| smooth $p=1,q=2$ | 1.0 | $-399.31 / 350.15$ | 0.3644 / 0.3465 | 0.6498 / 0.6373 | $+0.69 / +0.15$ | $-199.31 / +200.15$ | 4.332 / 3.941 |
+| smooth $p=1,q=2$ | 2.0 | $-399.31 / 350.31$ | 0.1577 / 0.1401 | 0.6498 / 0.6367 | $+0.69 / +0.31$ | $-199.31 / +200.31$ | 4.367 / 3.980 |
+| smooth $p=1,q=2$ | 5.0 | $-399.36 / 351.32$ | 0.0317 / 0.0271 | 0.6497 / 0.6324 | $+0.64 / +1.32$ | $-199.36 / +201.32$ | 4.328 / 3.880 |
+| sharp $p=4,q=6$ | 0.5 | $-400.26 / 350.39$ | 0.9120 / 0.9406 | 0.9222 / 0.9054 | $-0.26 / +0.39$ | $-200.26 / +200.39$ | 5.189 / 4.603 |
+| sharp $p=4,q=6$ | 1.0 | $-400.26 / 350.39$ | 0.6263 / 0.5028 | 0.9222 / 0.9054 | $-0.26 / +0.39$ | $-200.26 / +200.39$ | 5.307 / 4.807 |
+| sharp $p=4,q=6$ | 2.0 | $-400.26 / 350.39$ | 0.0297 / 0.0163 | 0.9222 / 0.9054 | $-0.26 / +0.39$ | $-200.26 / +200.39$ | 5.414 / 4.948 |
+| sharp $p=4,q=6$ | 5.0 | $-400.26 / 350.39$ | 0.0001 / 0.0001 | 0.9222 / 0.9054 | $-0.26 / +0.39$ | $-200.26 / +200.39$ | 5.313 / 4.724 |
+
+* The phase switch needs **no manual decoupling**: the cool outer galaxies ($\phi_{\rm gal}=0.63$–$0.65$ for
+  $p=1$, $0.91$–$0.92$ for $p=4$) stay coherent and anchor the lensing peaks to the galaxies within
+  $\lesssim1.4$ kpc, while the central shocked gas is melted ($\phi_{\rm gas}$ drops from 0.54 to 0.032 for
+  $p=1$ and from 0.91 to $10^{-4}$ for $p=4$ across $T_{\rm shock}/T_c=0.5\to5$). The peaks detach from the
+  X-ray gas by $\sim199$–$202$ kpc in every case. The sharp model yields a stronger coherent component
+  ($M_{\rm lens}/M_{\rm bar}\approx4.6$–$5.4$ vs $3.9$–$4.4$ for the smooth model).
+
+**Task 2a — Solar System suppression** (1 $M_\odot$, $T_{\rm ambient}=2.725$ K, $T_c=10^7$ K):
+
+| location | $a$ [m/s²] | $a/a_0$ | $\phi$ smooth $p=1,q=2$ | $\phi$ sharp $p=4,q=6$ |
+|---|---|---|---|---|
+| 1 AU | $5.9303\times10^{-3}$ | $4.9419\times10^7$ | $2.0235\times10^{-8}$ | $1.6766\times10^{-31}$ |
+| 30 AU | $6.5892\times10^{-6}$ | $5.4910\times10^4$ | $1.8211\times10^{-5}$ | $1.1000\times10^{-19}$ |
+
+* The sharp $p=4$ transition suppresses the coherent phase far below $10^{-6}$ at both radii
+  ($\sim10^{-31}$ / $10^{-19}$). The smooth $p=1$ transition is below $10^{-6}$ at 1 AU
+  ($2.02\times10^{-8}$) but **not** at 30 AU ($1.82\times10^{-5}$) — the same solar-system relative-safety
+  tension found in G13: the smooth acceleration factor alone does not reach $<10^{-6}$ at 30 AU and would need
+  a sharper $p$ or an additional density/acceleration screening factor.
+
+**Task 2b — radial galaxy rotation toy** (dense stellar core $M_\star=2\times10^{10}\,M_\odot$, Plummer
+$r_c=1.5$ kpc + diffuse outer component $3\times10^{10}\,M_\odot$, $r_c=8$ kpc; $a_{\rm eff}=a_N[1+\phi(\mu^{-1}-1)]$,
+$v=\sqrt{r\,a_{\rm eff}}$):
+
+| transition | transition width ($\phi\in[0.1,0.9]$) [kpc] | $\max|d^2v/dr^2|$ in $[4,10]$ kpc [km/s/kpc²] | flat $v$ in $[8,80]$ kpc [km/s] |
+|---|---|---|---|
+| smooth $p=1$ | 21.05 | 1.248 | 160.56–172.02 |
+| sharp $p=4$ | 4.15 | 7.564 | 171.62–178.13 |
+
+* Both models give a flattened outer rotation curve ($\sim160$–$178$ km/s) around $r_{50}=5.10$ kpc, but the
+  sharp $p=4$ switch turns on within 4.15 kpc and produces a curvature kink $\sim6\times$ larger
+  ($7.56$ vs $1.25$ km/s/kpc²) than the smooth $p=1$ transition, which spreads the turnover over 21 kpc.
+  A smooth transition is therefore preferred for a kink-free rotation curve, while a sharp transition is what
+  suppresses the coherent fraction in the Solar System.
+
+### G23_DynamicExponentScreening
+
+**Dynamic law (no piecewise switches).**
+$$p(\rho)=p_{\min}+(p_{\max}-p_{\min})\frac{x}{1+x},\quad x=(\rho/\rho_s)^\gamma,$$
+$$q(R)=q_{\min}+(q_{\max}-q_{\min})\frac{y}{1+y},\quad y=R/R_0,$$
+with $p_{\min}=1.0$, $p_{\max}=4.0$, $\gamma=1.0$, $\rho_s\in\{10^{-20},10^{-18},10^{-16}\}\,\mathrm{kg/m^3}$, and
+$q_{\min}=2.0$, $q_{\max}=6.0$, $R_0=50$ kpc. Both are strictly increasing functions of their arguments
+(G23 explicitly checks $p'(\rho)>0$ and $q'(R)>0$: `True/True`). The same
+$\phi(a,T)=1/(1+(a/a_0)^{p(\rho)})\cdot1/(1+(T/T_c)^{q(R)})$ is applied to all three benchmarks.
+
+**Density/scale proxies.** Solar System: enclosed mean density
+$\bar\rho(r)=M_\odot/(\tfrac43\pi r^3)$ (a local *mean-density* proxy, not the very low solar-wind particle
+density; $\bar\rho=1.418\times10^{-4}$ kg/m³ at 1 AU and $5.252\times10^{-9}$ kg/m³ at 30 AU), $T_{\rm ambient}=2.725$ K,
+$T_c=10^7$ K, $R=r$. Galaxy radial toy: local 3D Plummer density of the G22 stellar core + diffuse halo,
+$R=r$, same G22 acceleration and G13 IR boost. Bullet Cluster: local 3D Plummer baryon density at the final
+positions, $R=|x|$, G22 cluster-scale smoothed acceleration $a(x)$ ($R_c=400$ kpc), G22 shock profile
+($T_{\rm shock}/T_c\in\{0.5,1,2,5\}$), $I=(1-\phi)I_{\rm norm}+\phi I_{\rm coh}$, lensing source
+$\rho_{\rm bar}+I$.
+
+**Task 1 — unified simultaneous results (sweet spot $\rho_s=10^{-18}$; all three $\rho_s$ in Task 2).**
+
+| benchmark | result |
+|---|---|
+| Solar System | $p(1\text{ AU})=p(30\text{ AU})=4.0000$, $q=2.0000$; $\phi(1\text{ AU})=1.677\times10^{-31}$, $\phi(30\text{ AU})=1.100\times10^{-19}<10^{-6}$ |
+| Galaxy radial | $r_{50}=5.10$ kpc, $p\in[1.000,1.208]$, width $(\phi\in[0.1,0.9])=21.05$ kpc, $\max|d^2v/dr^2|_{[4,10]}=1.239$ km/s/kpc² ($\le2$), flat $v_{[8,80]}=160.56$–$172.02$ km/s |
+| Bullet Cluster | peaks $-399.30/+350.10$ kpc: offsets from galaxies $+0.70/+0.10$ kpc ($\le2$), from gas $-199.30/+200.10$ kpc; $p_{\rm gas,L}=1.002$, $p_{\rm gal,L}=1.001$, $q_{\rm gas,L}=5.20$, $q_{\rm gal,L}=5.56$; $\phi_{\rm gas}$ (L/R) $0.6383/0.6622$ at $T_{\rm shock}/T_c=0.5$ falls to $3\times10^{-4}/2\times10^{-4}$ at $T_{\rm shock}/T_c=5$ (melted cleanly), while $\phi_{\rm gal}=0.6499/0.6376$; $M_{\rm lens}/M_{\rm bar}=4.354/3.923$ |
+
+**Task 2 — sensitivity across $\rho_s$** (all three choices pass Solar, galaxy and Bullet targets):
+
+| $\rho_s$ [kg/m³] | $p$(1 AU) | $p$(30 AU) | $\phi$(30 AU) | galaxy $p$ range | width [kpc] | $\max|d^2v/dr^2|$ | flat $v$ [km/s] | Bullet $p_{\rm gas}/q_{\rm gas}$ | $\phi_{\rm gas}(T_5)$ | max galaxy offset [kpc] | $M_{\rm lens}/M_{\rm bar}$ L/R | pass S/G/B |
+|---|---:|---:|---:|---|---:|---:|---|---:|---:|---:|---|---|
+| $10^{-20}$ | 4.0000 | 4.0000 | $1.100\times10^{-19}$ | 1.000–3.645 | 19.30 | 0.685 | 160.92–172.02 | 1.165 / 5.20 | $3.003\times10^{-4}$ | 0.75 | 4.378 / 3.941 | True/True/True |
+| $10^{-18}$ | 4.0000 | 4.0000 | $1.100\times10^{-19}$ | 1.000–1.208 | 21.05 | 1.239 | 160.56–172.02 | 1.002 / 5.20 | $2.903\times10^{-4}$ | 0.70 | 4.354 / 3.923 | True/True/True |
+| $10^{-16}$ | 4.0000 | 4.0000 | $1.100\times10^{-19}$ | 1.000–1.002 | 21.05 | 1.248 | 160.56–172.02 | 1.000 / 5.20 | $2.902\times10^{-4}$ | 0.70 | 4.354 / 3.923 | True/True/True |
+
+* **Sweet spot:** all three $\rho_s$ satisfy every target with the stated proxies; $\rho_s=10^{-18}$ kg/m³ gives
+  the cleanest scale separation — the Solar System enclosed mean density ($10^{-9}$–$10^{-4}$ kg/m³) sits
+  many orders above $\rho_s$ (so $p\to4$), while galaxy/cluster densities ($\lesssim10^{-19}$–$10^{-22}$ kg/m³)
+  sit below or near $\rho_s$ ($p\approx1.0$–$1.21$, keeping the rotation curve smooth). This closes both G22
+  trade-offs simultaneously without piecewise switches: galaxy curvature $1.239$ km/s/kpc² (comparable to
+  G22 $p=1$'s $1.248$, far below G22 $p=4$'s $7.564$) and Solar System $\phi(30\text{ AU})=1.10\times10^{-19}$
+  (G22 $p=4$ level, far below $10^{-6}$).
+* **Monotonicity:** the law is strictly monotonic in both $\rho$ and $R$ (`PStrictlyMonotonic=True`,
+  `QStrictlyMonotonic=True`).
+* **Caveat:** the Solar-System result relies on the enclosed *mean-density* proxy; if one instead used the
+  solar-wind particle density ($\sim10^{-20}$ kg/m³) at 30 AU, $p$ would stay near 1 and the G22 smooth
+  residual would return. The dynamic law is phenomenological; $p_{\min},p_{\max},\rho_s,\gamma,R_0$ and the
+  density proxies are inputs, not derived from Gflux.
+
+### G24_SparcDynamicScreening
+
+**Setup.** The exact G13 SPARC loader and baryonic model are reused (`SPARC_Lelli2016c.mrt` 175 galaxies,
+`MassModels_Lelli2016c.mrt` 3391 points; 171 galaxies with $\ge5$ valid points, where valid means $e_{V_{\rm obs}}>0$
+and $V_{\rm obs}>0$; $\Upsilon_{\rm disk}=0.5$, $\Upsilon_{\rm bulge}=0.7$,
+$v_{\rm bar}^2=|V_{\rm gas}|V_{\rm gas}+0.5|V_{\rm disk}|V_{\rm disk}+0.7|V_{\rm bulge}|V_{\rm bulge}$,
+$a_N=v_{\rm bar}^2/r$, $\mu^{-1}=1/2+\sqrt{1/4+a_0/a_N}$, $a_0=1.2\times10^{-10}$ m/s²). No G23 exponent
+parameter is retuned: $p_{\min}=1$, $p_{\max}=4$, $\gamma=1$, $q_{\min}=2$, $q_{\max}=6$, $R_0=50$ kpc.
+For each point the enclosed mean density is
+$\rho(r)=3M_{\rm bar}(<r)/(4\pi r^3)=3v_{\rm bar}^2/(4\pi G r^2)$; the system radius is the galaxy's outermost
+measured radius (`q_system`). Models: G13 baseline constant IR boost ($\phi=1$), G22 sharp fixed
+$p=4,q=6$ ($\phi=1/(1+(a_N/a_0)^4)/(1+(T/T_c)^6)$), and G23 dynamic
+($\phi=1/(1+(a_N/a_0)^{p(\rho)})/(1+(T/T_c)^{q(R)})$ with ambient $T/T_c=2.725/10^7$); all use
+$v^2=v_{\rm bar}^2[1+\phi(\mu^{-1}-1)]$ (G13 baseline directly calls the G13 MOND formula).
+Curvature diagnostic: nonuniform second derivative $\max|d^2v/dr^2|$ over interior points with
+$0.2\le a_N/a_0\le5$ (fallback: full measured range), predicted curves.
+
+**Task 1 — model comparison across the 171-galaxy SPARC sample ($\rho_s=10^{-18}$ kg/m³ for G23).**
+
+| model | median $\chi^2/$dof | mean $\chi^2/$dof | median fractional RMS | mean fractional RMS | median $\max|d^2v/dr^2|$ | max $\max|d^2v/dr^2|$ |
+|---|---:|---:|---:|---:|---:|---:|
+| G13 baseline (constant IR boost) | 11.3499 | 37.4976 | 0.1840 | 0.2811 | 13.548 | 935.694 |
+| G22 sharp fixed ($p=4,q=6$) | 11.3542 | 37.0128 | 0.1810 | 0.2763 | 14.289 | 941.810 |
+| G23 dynamic ($p(\rho),q(R)$) | **9.3787** | 38.8175 | **0.1645** | **0.2676** | **13.159** | **923.133** |
+
+* **$p(\rho)$ range inside galaxies:** $p\in[1.000000,3.5629]$; inner-point median $p_{\rm inner}=1.0096$ vs
+  outer-point median $p_{\rm outer}=1.0002$; $q_{\rm system}\in[2.085,4.737]$ (outermost measured radii,
+  ambient thermal factor negligible in cool disks). Dense inner cores reach $p\approx3.56$ only in a few points
+  (about 1 % of points have $p>2$).
+* **Beat/match counts:** G23 beats G22 sharp $p=4$ in **99/171 = 0.5789**; matches or beats G13 baseline in
+  **98/171 = 0.5731** (103/171 within 5 % of G13). G23 improves the median $\chi^2/$dof by ~17 % and median
+  fractional RMS by ~11 % relative to G13, while raising the mean $\chi^2/$dof slightly (38.82 vs 37.50)
+  because a few galaxies are fit less well; sharp $p=4$ shows a small curvature penalty (median 14.289 vs
+  13.548 baseline, max 941.8 vs 935.7), while dynamic $p(\rho)$ is smoother than both (13.159 / 923.1).
+
+**Task 2 — sensitivity to $\rho_s$ on real SPARC.**
+
+| $\rho_s$ [kg/m³] | median $\chi^2/$dof | mean $\chi^2/$dof | median fRMS | mean fRMS | median curvature | max curvature | $p$ range | $p_{\rm inner}$ med | $p_{\rm outer}$ med | beats $p=4$ | matches/beats G13 |
+|---|---:|---:|---:|---:|---:|---:|---|---:|---:|---:|---:|
+| $10^{-20}$ | 9.7441 | 38.5643 | 0.1712 | 0.2704 | 13.133 | 941.607 | 1.00000–3.9949 | 1.7264 | 1.0153 | 100/171 | 97/171 |
+| $10^{-18}$ | 9.3787 | 38.8175 | 0.1645 | 0.2676 | 13.159 | 923.133 | 1.00000–3.5629 | 1.0096 | 1.0002 | 99/171 | 98/171 |
+| $10^{-16}$ | 9.3736 | 38.8242 | 0.1643 | 0.2676 | 13.149 | 922.496 | 1.00000–1.1661 | 1.0001 | 1.0000 | 99/171 | 98/171 |
+
+* **Sweet spot verdict:** $\rho_s=10^{-18}$ kg/m³ remains a viable sweet spot on real SPARC. It is statistically
+  tied with $10^{-16}$ (median $\chi^2/$dof 9.3787 vs 9.3736, difference 0.005; both 99/171 beats $p=4$ and
+  98/171 matches/beats G13), while avoiding the $p\to4$ saturation reached at $10^{-20}$ (max $p=3.9949$,
+  median inner $p=1.726$, median $\chi^2/$dof worse by 0.365). Real dense cores do pull $p$ up (to 3.56 at the
+  densest points for $10^{-18}$), but this does not degrade the SPARC fit; $10^{-16}$ is slightly smoother but
+  essentially indistinguishable on the rotation-curve statistics.
+* **Caveats:** the absolute level of $\chi^2/$dof is high (SPARC residuals with fixed $\Upsilon$, diagonal
+  errors, and no inclination/beam-smearing model); the enclosed-mean-density proxy, `q_system` radius choice,
+  and the G23 exponent-law parameters remain phenomenological inputs; the curvature diagnostic depends on the
+  chosen transition window $0.2\le a_N/a_0\le5$.
+
+### G25_SparcOutlierForensics
+
+**Setup.** Reuses the exact G24 sample (171 SPARC galaxies with $\ge5$ valid points), G13 loader/baryonic
+model and G24 point predictions for G13 baseline, G22 sharp $p=4,q=6$ and G23 dynamic
+($\rho_s=10^{-18}$ kg/m³). Per-galaxy diagnostics: $\Delta\chi^2=\chi^2_{\rm G23}-\chi^2_{\rm G13}$;
+worst normalized pull $|V_{\rm obs}-V_{\rm pred}|/e_{V_{\rm obs}}$ for G23 and its radius $r_{\rm worst}$;
+$p_{\rm inner}$ at the innermost point; $\phi_{\rm inner}$ G23 condensate at the innermost point;
+$q_{\rm system}$ from the outermost radius; median/min $e_{V_{\rm obs}}$; bulge flag = any $V_{\rm bul}\ne0$.
+
+**Task 1 — top 15 worst regressions** (ranked by $\Delta\chi^2$; all $\Delta>0$):
+
+| # | galaxy | N | Vflat | bulge | $\chi^2_{13}$ | $\chi^2_4$ | $\chi^2_{23}$ | $\Delta\chi^2$ | fRMS13→23 | p_in | p_out | q | r_worst/R_out | worst pull | cause hint |
+|---:|---|---:|---:|:---:|---:|---:|---:|---:|---|---:|---:|---:|---|---:|---|
+| 1 | UGC02953 | 115 | 264.9 | Y | 169.62 | 415.70 | 538.22 | 368.60 | 0.112→0.151 | 3.044 | 1.000 | 4.22 | 20.4/62.4 | 103.2 | inner_core_screening |
+| 2 | UGC06787 | 71 | 248.1 | Y | 185.20 | 309.96 | 399.36 | 214.15 | 0.124→0.163 | 3.563 | 1.000 | 3.71 | 9.3/37.2 | 84.6 | tiny_error_bars |
+| 3 | UGC02487 | 17 | 332.0 | Y | 252.33 | 271.16 | 410.99 | 158.66 | 0.168→0.222 | 1.007 | 1.000 | 4.47 | 35.2/80.4 | 43.2 | mixed_mid_disk |
+| 4 | NGC2403 | 73 | 131.2 | N | 69.56 | 75.85 | 219.20 | 149.64 | 0.054→0.103 | 1.114 | 1.000 | 3.18 | 5.5/20.9 | 71.9 | tiny_error_bars |
+| 5 | UGC06786 | 45 | 219.4 | Y | 161.29 | 227.33 | 282.21 | 120.91 | 0.141→0.199 | 2.786 | 1.000 | 3.62 | 21.3/34.0 | 45.8 | mixed_mid_disk |
+| 6 | NGC5985 | 33 | 293.6 | Y | 154.36 | 170.58 | 247.68 | 93.33 | 0.247→0.307 | 1.014 | 1.000 | 3.64 | 8.0/34.7 | 29.5 | mixed_mid_disk |
+| 7 | UGC11914 | 65 | 288.1 | Y | 53.43 | 185.46 | 142.65 | 89.22 | 0.106→0.164 | 2.821 | 1.004 | 2.66 | 7.4/9.8 | 46.1 | outer_disk |
+| 8 | NGC2903 | 34 | 184.6 | N | 14.94 | 28.23 | 72.18 | 57.24 | 0.459→0.437 | 2.254 | 1.000 | 3.33 | 9.6/25.0 | 20.9 | inner_core_screening |
+| 9 | NGC2841 | 50 | 284.8 | Y | 81.37 | 113.89 | 135.65 | 54.28 | 0.174→0.233 | 1.050 | 1.000 | 4.24 | 12.3/63.6 | 20.1 | inner_core_screening |
+| 10 | NGC6015 | 44 | 154.1 | N | 30.33 | 48.83 | 82.98 | 52.65 | 0.087→0.134 | 1.083 | 1.000 | 3.48 | 3.9/29.2 | 26.6 | mixed_mid_disk |
+| 11 | NGC7814 | 18 | 218.9 | Y | 24.57 | 39.70 | 74.99 | 50.42 | 0.090→0.146 | 2.331 | 1.000 | 3.12 | 11.7/19.5 | 13.5 | mixed_mid_disk |
+| 12 | ESO563-G021 | 30 | 314.6 | N | 50.30 | 75.97 | 91.95 | 41.66 | 0.434→0.396 | 1.114 | 1.000 | 3.84 | 8.5/42.4 | 28.8 | inner_core_screening |
+| 13 | UGC05253 | 73 | 213.7 | Y | 8.21 | 33.65 | 49.66 | 41.44 | 0.068→0.086 | 3.334 | 1.000 | 4.06 | 11.6/53.3 | 26.8 | inner_core_screening |
+| 14 | NGC6674 | 15 | 241.3 | Y | 22.56 | 28.76 | 62.90 | 40.34 | 0.092→0.137 | 1.050 | 1.000 | 4.37 | 27.5/72.4 | 13.6 | tiny_error_bars |
+| 15 | NGC5033 | 22 | 194.2 | Y | 12.76 | 15.55 | 49.99 | 37.24 | 0.073→0.091 | 1.826 | 1.000 | 3.89 | 14.9/44.6 | 13.8 | inner_core_screening |
+
+* **Magnitude concentration:** total $\Delta\chi^2$ sum $=+225.708$ (positive $+1881.597$ in 73 galaxies,
+  negative $-1655.889$ in 98; means $37.4976\to38.8175$, increase $+1.3199$). The top 15 regressions alone sum
+  to $+1569.780$, i.e. **0.8343 of all positive $\Delta\chi^2$**; the top 2 galaxies account for $+582.75$
+  ($\Delta\chi^2$ 368.60 + 214.15). Top 15 flags: inner-core screening 7, inner residual ($r<0.5R_{\rm out}$)
+  12, outer residual ($r\ge0.7R_{\rm out}$) 1, tiny error bars 3.
+* **Trimmed means** (remove top $k=\mathrm{round}(fN)$ worst; $N=171$):
+
+| trim kind | frac | k | mean G13 | mean G22p4 | mean G23 | mean Δ |
+|---|---:|---:|---:|---:|---:|---:|
+| by $\chi^2$ G13 | 1% | 2 | 31.127 | 33.778 | 35.608 | +4.481 |
+| by $\chi^2$ G13 | 10% | 17 | 18.815 | 19.198 | 20.098 | +1.283 |
+| by $\chi^2$ G22p4 | 10% | 17 | 19.331 | 18.342 | 19.383 | +0.052 |
+| by $\chi^2$ G23 | 1% | 2 | 35.445 | 33.387 | 33.660 | −1.784 |
+| by $\chi^2$ G23 | 3% | 5 | 32.683 | 29.438 | 28.669 | −4.013 |
+| by $\chi^2$ G23 | 10% | 17 | 20.176 | 19.034 | 18.455 | −1.721 |
+| by $\Delta\chi^2$ | 1% | 2 | 35.842 | 33.157 | 33.729 | −2.113 |
+| by $\Delta\chi^2$ | 3% | 5 | 33.579 | 30.296 | 28.842 | −4.737 |
+| by $\Delta\chi^2$ | 10% | 17 | 31.770 | 26.226 | 22.652 | −9.118 |
+
+* **Mean increase is a handful-of-galaxies effect:** removing just the worst 2 galaxies by G23 $\chi^2$
+  reverses the ordering (G23 mean $33.660$ < G13 $35.445$); removing the worst 10% by $\Delta\chi^2$ gives
+  G23 $22.652$ vs G13 $31.770$.
+
+**Task 2 — bucket patterns** (median/mean $\chi^2/$dof; Δ = G23 − G13):
+
+| bucket type | bucket | N | G13 med/mean | G22p4 med/mean | G23 med/mean | Δ med/mean |
+|---|---|---:|---:|---:|---:|---:|
+| bulge | bulge | 32 | 32.13 / 57.25 | 30.12 / 71.80 | 37.29 / 88.56 | +4.92 / +31.31 |
+| bulge | bulge-less | 139 | 9.36 / 32.95 | 9.36 / 29.01 | 8.08 / 27.37 | −0.54 / −5.58 |
+| p_inner | ≥1.5 | 18 | 28.42 / 56.05 | 32.56 / 84.76 | 46.06 / 103.39 | +26.68 / +47.34 |
+| p_inner | 1.05–1.5 | 32 | 21.81 / 62.66 | 16.45 / 43.11 | 14.53 / 39.66 | −4.06 / −23.00 |
+| p_inner | <1.05 | 121 | 7.41 / 28.08 | 7.35 / 28.30 | 7.22 / 28.99 | −0.46 / +0.91 |
+| q_system | ≥3.5 | 36 | 24.61 / 79.24 | 26.00 / 77.38 | 30.54 / 84.50 | +1.13 / +5.26 |
+| q_system | <3.5 | 135 | 9.36 / 26.37 | 9.16 / 26.25 | 7.73 / 26.63 | −0.46 / +0.27 |
+| Vmax | <100 km/s | 83 | 9.66 / 30.13 | 9.66 / 30.07 | 7.73 / 27.65 | −0.70 / −2.48 |
+| Vmax | 100–180 | 41 | 7.41 / 19.70 | 6.86 / 17.81 | 6.86 / 21.75 | +0.22 / +2.05 |
+| Vmax | ≥180 | 47 | 22.56 / 66.04 | 21.90 / 66.03 | 28.77 / 73.43 | +4.64 / +7.39 |
+
+* **Cause assessment:** the mean regression is concentrated in **massive bulge galaxies** (32 galaxies,
+  mean $57.25\to88.56$), especially the **inner-core over-screening** bucket $p_{\rm inner}\ge1.5$ (18 galaxies,
+  mean $56.05\to103.39$, median $28.42\to46.06$), whereas bulge-less galaxies improve
+  ($32.95\to27.37$) and the $p_{\rm inner}<1.05$ majority is nearly unchanged in mean ($28.08\to28.99$,
+  median improves $7.41\to7.22$). In the top 15, 12/15 have the worst residual at $r<0.5R_{\rm out}$ and
+  $\phi_{\rm inner}<0.5$ in 13/15: $p(\rho)$ shuts off the IR boost too early in dense cores (e.g. UGC02953
+  $p_{\rm inner}=3.04$, $\phi_{\rm inner}=0$; UGC06787 $p_{\rm inner}=3.56$, $\phi_{\rm inner}=0$). Tiny
+  observational error bars amplify a few points: 3/15 top regressions are classified as tiny-error-bar dominated
+  (median $e_V<3$ km/s or $>25\%$ of $\chi^2$ from one point with min error $<1$ km/s), and 5/15 have a single
+  point contributing $>20\%$ of $\chi^2$ (e.g. NGC2403 share 0.32 with median error 1.8 km/s; UGC02487 share
+  0.27). Outer-disk mismatch is not the driver (only 1/15 has $r_{\rm worst}\ge0.7R_{\rm out}$).
+* **Verdict:** the G24 mean increase is real but localized: ~15 galaxies (top 15 = 83 % of positive $\Delta$),
+  dominated by massive bulge systems whose dense inner cores push $p(\rho)$ toward 3–4 and suppress the boost
+  early, with tiny per-point error bars amplifying the $\chi^2$. Removing the worst 2–17 galaxies restores
+  G23 below G13 in mean $\chi^2/$dof; the median improvement is broad-based.
+
+### G26_ScreeningProxyComparison
+
+**Setup.** Fixed $q(R)=2+4(R/50\,\mathrm{kpc})/(1+R/50\,\mathrm{kpc})$ and
+$\phi(a,T)=[1+(a/a_0)^p]^{-1}[1+(T/T_c)^q]^{-1}$; compare smooth proxies for $p=1+3x/(1+x)$:
+A enclosed mean density $\rho_s=10^{-18}$ (G23 baseline); B $\rho_s=10^{-15},10^{-14}$ kg/m³;
+C compactness $|\Phi|/c^2$ with $\Phi=GM(<r)/r$ and thresholds $10^{-10},10^{-9},10^{-8}$;
+D acceleration ratio $a/a_0$ with $a_s/a_0=10^2,10^3,10^4$. Solar System at 30 AU:
+$a/a_0=5.491\times10^4$, $\rho=5.252\times10^{-9}$ kg/m³, $|\Phi|/c^2=3.290\times10^{-10}$.
+SPARC uses the same 171 galaxies and baryonic model as G24/G25 (`Bulge N=32`, bulge-less `N=139`,
+fixed G25 baseline $p_{\rm inner}\ge1.5$ bucket `N=18`); Bullet uses the G21–G23 1D model at
+$T_{\rm shock}/T_c=5$. Pass criteria: S: $\phi(30\,\rm AU)<10^{-6}$; G_overall: SPARC overall median and mean
+$\chi^2/$dof $\le$ G13 baseline `11.3499/37.4976`; G_bulge: bulge median and mean $\le$ G13 bulge
+`32.13/57.25`; B: max galaxy offset $\le2$ kpc and $\phi_{\rm gas}(T_5)<0.05$; strict S/G/B requires all four.
+
+| proxy | p30 | φ30 | SPARC med/mean | med fRMS | med curv | bulge med/mean | bulge-less med/mean | p_in15 med/mean | UGC02953/67/2487 χ² (p_in) | Bullet off [kpc] | φ_gas(T5) | Bullet M/Mbar L/R | S / G_o / G_b / B | strict |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|---|---|---|
+| A_rho_1e-18 | 4.0000 | 1.100e-19 | 9.379 / 38.817 | 0.1645 | 13.159 | 37.29 / 88.56 | 8.08 / 27.37 | 46.06 / 103.39 | 538.2 (3.04) / 399.4 (3.56) / 411.0 (1.01) | 0.70 | 2.903e-4 | 4.35 / 3.92 | T/F/F/T | F |
+| B_rho_1e-15 | 4.0000 | 1.100e-19 | 9.374 / 38.824 | 0.1642 | 13.149 | 37.40 / 88.57 | 8.11 / 27.37 | 46.03 / 103.35 | 537.8 (1.01) / 399.4 (1.02) / 411.0 (1.00) | 0.70 | 2.902e-4 | 4.35 / 3.92 | T/F/F/T | F |
+| B_rho_1e-14 | 4.0000 | 1.100e-19 | 9.374 / 38.824 | 0.1642 | 13.149 | 37.40 / 88.57 | 8.11 / 27.37 | 46.03 / 103.35 | 537.8 (1.00) / 399.4 (1.00) / 411.0 (1.00) | 0.70 | 2.902e-4 | 4.35 / 3.92 | T/F/F/T | F |
+| C_phi_1e-10 | 3.3007 | 2.268e-16 | 11.354 / 37.013 | 0.1810 | 14.288 | 30.12 / 71.80 | 9.36 / 29.00 | 32.56 / 84.76 | 415.7 (3.99) / 310.0 (4.00) / 271.2 (4.00) | 0.39 | 4.121e-4 | 5.31 / 4.72 | T/F/F/T | F |
+| C_phi_1e-9 | 1.7427 | 5.497e-9 | 11.348 / 37.010 | 0.1810 | 14.287 | 30.11 / 71.80 | 9.36 / 29.00 | 32.56 / 84.77 | 415.8 (3.94) / 310.1 (3.99) / 271.2 (4.00) | 0.39 | 4.121e-4 | 5.31 / 4.72 | T/T/F/T | F |
+| C_phi_1e-8 | 1.0956 | 6.418e-6 | 11.114 / 36.948 | 0.1809 | 14.320 | 30.10 / 71.82 | 9.37 / 28.92 | 32.57 / 84.80 | 416.4 (3.51) / 311.2 (3.88) / 271.4 (3.96) | 0.39 | 4.120e-4 | 5.31 / 4.72 | F/T/F/T | F |
+| D_a_1e2 | 3.9945 | 1.167e-19 | 9.378 / 38.780 | 0.1646 | 13.158 | 37.14 / 88.43 | 8.01 / 27.35 | 46.09 / 103.28 | 538.4 (1.36) / 398.8 (2.01) / 409.8 (1.05) | 0.68 | 2.912e-4 | 4.36 / 3.93 | T/F/F/T | F |
+| D_a_1e3 | 3.9463 | 1.976e-19 | 9.374 / 38.820 | 0.1643 | 13.150 | 37.37 / 88.56 | 8.10 / 27.37 | 46.04 / 103.35 | 537.9 (1.04) / 399.3 (1.14) / 410.9 (1.01) | 0.70 | 2.903e-4 | 4.35 / 3.92 | T/F/F/T | F |
+| D_a_1e4 | 3.5378 | 1.706e-17 | 9.374 / 38.824 | 0.1643 | 13.149 | 37.40 / 88.57 | 8.10 / 27.37 | 46.03 / 103.35 | 537.8 (1.00) / 399.4 (1.02) / 411.0 (1.00) | 0.70 | 2.902e-4 | 4.35 / 3.92 | T/F/F/T | F |
+
+* **Solar System:** 8/9 proxies pass $\phi(30\,\rm AU)<10^{-6}$; only C with $\Phi_s/c^2=10^{-8}$
+  fails ($\phi=6.418\times10^{-6}$). B/D reach $p_{30}\approx3.5$–4 and screen to $\sim10^{-17}$–$10^{-19}$.
+* **SPARC:** overall pass 2/9 (C_phi_1e-9 and C_phi_1e-8, both essentially G22-sharp-like p≈4 everywhere);
+  **bulge regression cleared 0/9**. A/B/D bulge mean remains `88.4–88.6` vs G13 `57.25`; C bulge mean `71.8`
+  vs `57.25`. Shifting $\rho_s$ upward (B) lowers the outlier $p_{\rm inner}$ from `3.04/3.56` to `~1.0`
+  (B_rho_1e-14; delta $p_{30}-p_{\rm UGC02953}=2.999$) but does **not** remove the bulge regression: the
+  outlier $\chi^2$ stays `537.8/399.4/411.0`, because even the $p\approx1$ limit retains the
+  $\phi=1/(1+a/a_0)$ suppression of the IR boost at high acceleration. Acceleration proxy D with
+  $a_s/a_0=10^4$ also separates $p_{30}=3.538$ from $p_{\rm bulge}\approx1.00$
+  (delta `2.534`) and likewise leaves the bulge regression (`88.57`), confirming the driver is the high-$a/a_0$
+  suppression factor, not the density proxy itself.
+* **Potential/compactness proxy C confuses the scales:** at $\Phi_s/c^2=10^{-10}$/$10^{-9}$/$10^{-8}$ the
+  Solar System gives $p_{30}=3.30$/$1.74$/$1.10$, while dense bulges give $p_{\rm inner}\approx3.9$–4.0 —
+  the bulge has *larger* $p$ than the Solar System (delta $p_{30}-p_{\rm bulge}=-0.69/-2.20/-2.41$), because
+  $|\Phi|/c^2$ in a bulge ($\sim10^{-6}$) exceeds the 30 AU value ($3.29\times10^{-10}$) by $\sim10^3$–$10^4$.
+* **Best separation in $p$:** B with $\rho_s=10^{-14}$–$10^{-15}$ kg/m³ and D with $a_s/a_0\ge10^3$ cleanly
+  separate $p_{30}\approx3.5$–4 from $p_{\rm bulge}\approx1.0$; C inverts the ordering. However no smooth proxy
+  in this family passes all three scales including the bulge criterion: the residual regression is caused by
+  the shared $\phi(a)$ factor at $a\gg a_0$ (even $p=1$ gives $\phi\le0.5$), not by the density proxy.
+  Bullet passes 9/9 (offsets 0.39–0.70 kpc, $\phi_{\rm gas}\approx(2.9$–$4.1)\times10^{-4}$).
+
+### G26b_PhiInnerAsymptoteCheck
+
+**Task 1 — direct G13 vs $\phi(a)$ boost comparison.** G13 baseline:
+$g_{\rm obs}/g_{\rm bar}=\mu^{-1}(x)=1/2+\sqrt{1/4+1/x}$ ($x=a_N/a_0$); the model uses
+$1+\phi(x)(\mu^{-1}-1)$ with $\phi=[1+x^p]^{-1}$. For $D_{a=10^4}$:
+$p_D(x)=1+3(x/10^4)/(1+x/10^4)$. For $B_{\rho=10^{-15}}$ the curve uses the representative 1 kpc bulge
+density $\rho(x)=3a_0x/(4\pi G\cdot1\,\mathrm{kpc})$; actual Solar System/SPARC evaluations use the exact
+proxy densities.
+
+| x=a/a0 | regime | G13 μ⁻¹ | excess μ⁻¹−1 | D: p | φ_D | boost_D | missing excess | B: p_B | φ_B | boost_B |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0.1 | low-a | 3.70156 | 2.70156 | 1.0000 | 0.90910 | 3.45598 | 0.24558 | 1.0000 | 0.90909 | 3.45597 |
+| 0.5 | low-a | 2.00000 | 1.00000 | 1.0001 | 0.66669 | 1.66669 | 0.33331 | 1.0000 | 0.66667 | 1.66667 |
+| 1 | bulge 2–50 | 1.61803 | 0.61803 | 1.0003 | 0.50000 | 1.30902 | 0.30902 | 1.0000 | 0.50000 | 1.30902 |
+| 2 | bulge 2–50 | 1.36603 | 0.36603 | 1.0006 | 0.33324 | 1.12197 | 0.24405 | 1.0001 | 0.33332 | 1.12200 |
+| 5 | bulge 2–50 | 1.17082 | 0.17082 | 1.0015 | 0.16633 | 1.02841 | 0.14241 | 1.0002 | 0.16662 | 1.02846 |
+| 10 | bulge 2–50 | 1.09161 | 0.09161 | 1.0030 | 0.09034 | 1.00828 | 0.08333 | 1.0004 | 0.09083 | 1.00832 |
+| 30 | bulge 2–50 | 1.03229 | 0.03229 | 1.0090 | 0.03132 | 1.00101 | 0.03128 | 1.0013 | 0.03213 | 1.00104 |
+| 100 | outer disk | 1.00990 | 0.00990 | 1.0297 | 0.00865 | 1.00009 | 0.00982 | 1.0042 | 0.00971 | 1.00010 |
+| 1e3 | outer disk | 1.00100 | 0.00100 | 1.2727 | 0.00015 | 1.00000 | 0.00100 | 1.0412 | 0.00075 | 1.00000 |
+| 5.49e4 | 30 AU | 1.00002 | 0.00002 | 3.5378 | ~0 | 1.00000 | 0.00002 | 2.2990 | ~0 | 1.00000 |
+
+* **Divergence:** in the bulge-core range $x=2$–$30$, $\phi$ removes 67 % of the G13 excess at $x=2$
+  (boost `1.12197` vs `1.36603`), 83 % at $x=5$, 91 % at $x=10$, and 97 % at $x=30$ (boost `1.00101` vs
+  `1.03229`). This missing inner boost is the source of the bulge regression.
+
+**Task 2 — smooth inner-asymptote variants** (fixed $D_{a=10^4}$ proxy, $q(R)$, $\phi(a,T)$; G13 baseline
+median/mean `11.34991/37.49756`, bulge(32) `32.134/57.247`, bulge-less(139) `9.357/32.951`,
+UGC02953/67/2487 `169.6/185.2/252.3`):
+
+| variant | φ30 | SPARC med/mean | med fRMS | bulge med/mean | bulge-less med/mean | UGC02953/67/2487 χ² | Bullet off [kpc] | φ_gas(T5) | M/Mbar L/R | S / G_o / G_b / B | strict |
+|---|---:|---:|---:|---:|---:|---|---:|---:|---|---|---|
+| baseline_G26_D_a1e4 | 1.706e-17 | 9.3736 / 38.8238 | 0.1643 | 37.40 / 88.57 | 8.10 / 27.37 | 537.8 / 399.4 / 411.0 | 0.70 | 2.902e-4 | 4.35 / 3.92 | T/F/F/T | F |
+| RAR_literal | 0.000e+0 | 141.7692 / 1054.3256 | 0.6226 | 103.40 / 460.00 | 158.15 / 1191.15 | 494.9 / 259.5 / 665.0 | 2.55 | 4.104e-4 | 5.42 / 4.72 | T/F/F/F | F |
+| **G13_cutoff_X10_s3** | 6.040e-12 | 11.3499 / **37.3611** | 0.1840 | 31.75 / **56.74** | 9.36 / 32.90 | 171.2 / 184.7 / 252.4 | 1.29 | 4.485e-4 | 5.56 / 4.98 | **T/T/T/T** | **T** |
+| G13_exact_X100_s4 | 1.100e-11 | 11.3499 / 37.4975 | 0.1840 | 32.13 / 57.25 | 9.36 / 32.95 | 169.6 / 185.2 / 252.3 | 1.29 | 4.485e-4 | 5.56 / 4.98 | T/T/T/T | T |
+| power_alpha_0.50 | 4.130e-9 | 9.9738 / 35.9273 | 0.1728 | 25.89 / 68.57 | 8.36 / 28.41 | 352.6 / 290.8 / 330.5 | 0.92 | 3.608e-4 | 4.89 / 4.39 | T/T/F/T | F |
+| power_alpha_0.75 | 2.654e-13 | 9.6570 / 37.0223 | 0.1688 | 34.59 / 78.00 | 8.19 / 27.59 | 446.4 / 345.7 / 370.6 | 0.79 | 3.236e-4 | 4.61 / 4.14 | T/T/F/T | F |
+
+* **Winner:** `G13_cutoff_X10_s3`, $\phi=[1+(x/10)^3]^{-1}$, is the only shape that **clears the bulge target**
+  (bulge mean `56.74 < 57.25`, median `31.75 < 32.13`), improves the overall mean (`37.3611 < 37.4976`) and
+  median (`11.3499` vs `11.34991`), keeps Solar System at $\phi(30\,\rm AU)=6.04\times10^{-12}<10^{-6}$,
+  restores the outlier galaxies close to G13 (`171.2/184.7/252.4`), and passes Bullet (offset `1.29 kpc`,
+  $\phi_{\rm gas}=4.49\times10^{-4}$, $M_{\rm lens}/M_{\rm bar}=5.56/4.98$). It passes strict S/G/B.
+* **Literal RAR** fails catastrophically (median `141.77`, mean `1054.33`): $\phi_{\rm RAR}>1$ at $x<1$
+  overboosts low-acceleration disks and exceeds the physical condensate range.
+* **Exact G13 matching** (`X=100,s=4`) reproduces the G13 baseline (bulge mean `57.25`, no median
+  improvement) while passing Solar/Bullet: matching G13 exactly solves the regression by removing the
+  screening but does not improve the median.
+* **Power-law softened shapes** ($\alpha=0.50,0.75$) pass Solar/overall/Bullet and improve the overall median
+  (`9.974/9.657`) and mean (`35.927/37.022`), but bulge means `68.57/78.00` remain above G13 `57.25`; they
+  do not clear the bulge target.
+
+### G27_GraphConductanceOpticalIndex
+
+**Task 1 — discrete graph conductance and effective optical index.** Cubic lattice graph (spacing $h$) with
+node clock rate $\alpha_i=\sqrt{1-2U_i}$, $U_i=|\Phi_i|/c^2=(GM/c^2)/r_i$; edge conductance
+$G_{ij}=G_0(\alpha_i\alpha_j)^q$ ($q=2$ for two time-budget capacities per edge), node capacity $C=1$,
+vacuum $G_0=1/h^2$ so $c_0=h\sqrt{G_0/C}=1$. The discrete graph wave operator
+$C u_{tt}=\sum_j G_{ij}(u_j-u_i)$ is applied to a plane wave via the six-neighbor Laplacian stencil; phase
+speed $v=\omega/k$, effective index $n_{\rm eff}=c_0/v=k/\omega$ (no $1+2|\Phi|/c^2$ inserted). Weak-field
+linear fit $n_{\rm eff}=\text{intercept}+k_{\rm fit}U$ over $r/(GM/c^2)=1000,2000,5000,10000$
+($U=10^{-4}$–$10^{-3}$), fixed physical $k_0=0.5$:
+
+| h | k_fit axis | k_fit diagonal | intercept | fit RMS | max\|res\| | k_fit−2 | anisotropy (U=1e-3) |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0.20 | 2.005326 | 2.004769 | 1.0004161 | 3.273e-7 | 5.260e-7 | 5.326e-3 | 2.778e-4 |
+| 0.10 | 2.004700 | 2.004560 | 1.0001035 | 3.272e-7 | 5.259e-7 | 4.700e-3 | 6.945e-5 |
+| 0.05 | 2.004543 | 2.004508 | 1.0000253 | 3.272e-7 | 5.258e-7 | 4.543e-3 | 1.736e-5 |
+
+* **Emergent:** the discrete graph Laplacian yields $n_{\rm eff}\approx1+2U$ at leading weak-field order:
+$k_{\rm fit}=2.0053\to2.0047\to2.00454$ under $h\to h/2\to h/4$, intercept $\to1$, residual RMS
+$3.27\times10^{-7}$; the anisotropy (diagonal vs axis-aligned speed) scales $\propto h^2$:
+$2.78\times10^{-4}\to6.95\times10^{-5}\to1.74\times10^{-5}$ (ratio $\approx4$ per refinement).
+* **Free input:** the conductance exponent is not derived. At the finest $h=0.05$, $q=1,2,4$ gives
+$k_{\rm fit}=1.00171,2.00454,4.01359$: $k_{\rm fit}\approx q$. Schwarzschild's coefficient 2 requires the
+input $q=2$; the graph derivation produces the dispersion coefficient once $q$ is chosen, not $q$ itself.
+
+**Task 2 — conductance saturation vs G26b cutoff.** Rule
+$S_{\rm sat}(x)=[1+(x/g_c)^s]^{-1}$ with $x=a/a_0$, $s\in\{1,2,3\}$, $g_c/a_0\in\{1,3,10,30\}$;
+target is G26b $\phi(x)=[1+(x/10)^3]^{-1}$ on 241 log-spaced points $x\in[0.1,10^5]$.
+
+| response | best (X_eff, s_eff) | RMS vs G26b | verdict |
+|---|---|---|---|
+| conductance ratio $S_{\rm sat}$ | (10.0000, 3.0000) | 2.92e-10 | exact only at the input $(g_c/a_0,s)=(10,3)$; free parameters by construction |
+| raw speed ratio $\sqrt{S_{\rm sat}}$ at $s=3,g_c/a_0=10$ | (10,3) | 7.392e-2 | graph propagation response does not match |
+| free fit of speed response $[1+(x/X)^s]^{-1/2}$ | (7.4149, 4.1014) | 8.495e-3 | different power law: needs $s_{\rm eff}>3$ and shifted $X$ |
+
+* **Verdict:** the graph Laplacian genuinely generates the weak-field optical coefficient $k=2$ **given**
+the edge rule $G_{ij}\propto(\alpha_i\alpha_j)^2$; the exponent $q=2$ remains a free model input (and the
+exact $n_{\rm iso}$ functional form / strong-field behavior is not recovered). Nonlinear conductance
+saturation can represent the G26b cutoff only if its input parameters are chosen as
+$(g_c/a_0,s)=(10,3)$ (tautologically); the actual graph propagation speed responds as $\sqrt{S_{\rm sat}}$
+(half the power-law exponent), giving a best fit at $X_{\rm eff}=7.415$, $s_{\rm eff}=4.101$ with residual
+RMS $8.50\times10^{-3}$. The saturation rule therefore does not derive the G26b cutoff; it can approximate
+it only with a different effective exponent and free scale.
+
+### G28_TimeDependentDiscretePoisson
+
+**Setup.** Dimensionless $U=|\Phi|/c^2$ ($c_0=1$, $GM/c^2=1$) evolved with
+$U_{tt}+\gamma U_t-\nabla_h^2U=(4\pi G/c^2)\rho$; explicit leapfrog/Verlet, CFL-safe.
+
+**Task 1a — static radial finite-volume relaxation** ($R=20$, $\gamma=0.1$, $T=200$, source mass in cell 0,
+outer asymptotic gauge $U+RU'=0$):
+
+| h | N | rel L2 vs 1/r | max\|time-direct\| | normalized residual | U(r~1) |
+|---:|---:|---:|---:|---:|---:|
+| 0.4 | 50 | 7.837e-3 | 1.008e-5 | 7.780e-6 | 0.98889 |
+| 0.2 | 100 | 2.326e-3 | 1.593e-5 | 9.585e-6 | 1.10740 |
+| 0.1 | 200 | 1.116e-3 | 2.805e-5 | 9.611e-6 | 0.95207 |
+
+* The damped solver relaxes to the direct static discrete Poisson solution (max difference $\le2.8\times10^{-5}$)
+  and converges toward $U_{\rm stat}=GM/(c^2r)$ under refinement (rel L2 decreases as $h\to h/2\to h/4$).
+
+**Task 1b — causal wave front** (3D cubic $51^3$, $h=0.2$, $dt=0.1$, CFL $0.5\le1/\sqrt3$, point source
+switched on at $t=0$, arrival = first crossing of $0.5\max|U|$):
+
+| direction | radius | arrival | front speed | peak amp |
+|---|---:|---:|---:|---:|
+| axis | 2.0 | 2.1 | 0.9524 | 0.6165 |
+| axis | 3.0 | 3.1 | 0.9677 | 0.4140 |
+| axis | 4.0 | 4.2 | 0.9524 | 0.3099 |
+| diag | 2.078 | 2.2 | 0.9448 | 0.9655 |
+| diag | 3.118 | 3.3 | 0.9448 | 0.6682 |
+| diag | 4.157 | 4.3 | 0.9667 | 0.4763 |
+
+* Mean front speeds: axis `0.95750`, diagonal `0.95208`, anisotropy $\Delta c/c=5.679\times10^{-3}$;
+  the signal speed matches $c_0=1$ within lattice/dispersion resolution (no instantaneous action).
+
+**Task 2 — moving-source retardation** (periodic 1D chain, $N=512$, $L=40$, Gaussian $\sigma=0.8$ zero-mean
+source, steady comoving discrete DFT profile
+$[(1-v^2)(4/h^2)\sin^2(kh/2)-i\gamma v\sin(kh)/h]U_k=S_k$):
+
+| v/c | v [km/s] | γ | lag [length] | lag/σ | peak U |
+|---:|---:|---:|---:|---:|---:|
+| 1e-3 | 299.8 | 0 | 0 | 0 | 6.0609 |
+| 1e-3 | 299.8 | 0.5 | −0.00319 | −0.0040 | 6.0608 |
+| 1e-3 | 299.8 | 1.0 | −0.00638 | −0.0080 | 6.0607 |
+| 1e-2 | 2997.9 | 0 | 0 | 0 | 6.0615 |
+| 1e-2 | 2997.9 | 0.5 | −0.03188 | −0.0399 | 6.0571 |
+| 1e-2 | 2997.9 | 1.0 | −0.06376 | −0.0797 | 6.0457 |
+| 1e-1 | 29979.2 | 0 | 0 | 0 | 6.1221 |
+| 1e-1 | 29979.2 | 0.5 | −0.31104 | −0.3888 | 5.7524 |
+| 1e-1 | 29979.2 | 1.0 | −0.56673 | −0.7084 | 4.9416 |
+
+* $\gamma=0$ gives a symmetric steady retarded profile (zero peak lag); damping produces a lag behind the
+  source scaling approximately linearly in $\gamma v$. At Bullet velocity $v/c=10^{-2}$ the lag is only
+  $0.032$–$0.064$ length units versus $\sigma=0.8$ (4–8 % of source width) — far too small to explain the
+  $\sim200$ kpc G21 offset. The discrete PDE is linear and translation-invariant: finite propagation speed
+  and damping produce standard retardation/viscous lag only, with **no emergent MOND/G26b radial cutoff**.
+* **Emergent vs input:** causal finite-speed propagation, static $1/r$ relaxation, lattice anisotropy
+  $\Delta c/c\propto h^2$ and the linear $\gamma v$ retarded lag are genuine properties of the discrete
+  time-dependent PDE; the damping $\gamma$, source profile, periodic 1D geometry and the overall linearity
+  (no nonlinear backreaction or $\phi(a)$ phase switch) are model inputs. No $O((v/c)^5)$ radiation reaction
+  arises from the linear wave solver (still open, G32).
+
 ### Carried over from the EmergentGravity prototype (commits bba3a1a1, 65392e4f)
 
 | finding | measurement |
@@ -1009,7 +1961,7 @@ the Poisson operator; the area law appears iff the shell spacing is fixed (Planc
    regularisation $r_0$ of item 3.
 7. **Rotation is phenomenological (G06).** The tangential flow is put in by hand (irrotational vortex
    v_phi = L/r or the Kerr-matched v_phi = r omega_Kerr); it is not derived from the graph conductances.
-   A discrete twist current from the graph primitives is open. → G13.
+   A discrete twist current from the graph primitives is open. → G30.
 8. **No discrete action / actualization rule** connecting the graph to AT's Difference–Actualization–
    Spectrum primitives; the "update step" of the discrete dynamics is not derived either.
 9. **One-way light-speed asymmetry is coordinate-level.** In the GP river — and in the acoustic
@@ -1079,7 +2031,9 @@ the Poisson operator; the area law appears iff the shell spacing is fixed (Planc
     coupling has no derivation from the graph Laplacian / flux rules, and it still cannot reach the observed
     $O(\epsilon^5)$ radiation-reaction order — which needs a dynamical field equation (G11). A viable
     emergent gravity must therefore derive (or at least motivate) the gravitomagnetic $g_{0i}$ sector from its
-    primitives — G13 (vorticity/twist current) and G14 (discrete action) are the open items.
+    primitives — G30 (vorticity/twist current) and G31 (discrete action) are the open items; the dynamical field
+    equation is G28 (G28 now implements the linear time-dependent discrete wave/Poisson solver; the nonlinear
+    metric and $O((v/c)^5)$ radiation reaction remain open, G32).
 16. **Quantum mechanics on the Gflux flow graph works and has no UV divergence to cure (G10).** A
     Crank–Nicolson Schrödinger evolution with $V_{\rm eff}=m\Phi=-\tfrac12mv^2$ from the G03 flow is exactly
     unitary ($\big|\|\psi\|^2-1\big|=6\times10^{-15}$, energy drift $10^{-15}$), obeys Ehrenfest
@@ -1094,7 +2048,9 @@ the Poisson operator; the area law appears iff the shell spacing is fixed (Planc
     $\propto-1/r_0$ appears only for the *naive* unweighted Laplacian on the geometrically graded graph
     (not $-\nabla^2$), and a fixed core radius $r_c$ bounds it at $-3GMm/(2r_c)$. What remains open: a
     derivation of the quantum dynamics from the flux primitives (the Hilbert-space structure and $\hbar$ are
-    imported), and the optical metric from the graph conductances (G12).
+    imported), and the optical metric from the graph conductances (G27 derives the weak-field slope only with
+    a free conductance exponent; the scalar-field optical medium itself, with exact isotropic $n(r)$ matching GR
+    deflection/Shapiro/photon sphere, is G17).
 17. **The area law is a property of the lattice spacing, and the backreaction is semiclassical (G11).**
     On the G01 graded shell graph ($h_k\propto r_k$) the horizon cut has a *constant* number of edges
     ($N_{\rm cut}=4\pi/ds^2$, slope 0.0000) and a conductance $\propto r_h$ (slope 1.0012) — no area law;
@@ -1108,3 +2064,237 @@ the Poisson operator; the area law appears iff the shell spacing is fixed (Planc
     evolution conserves the norm to $1.5\times10^{-13}$ and the energy to $2.8\times10^{-5}$ (∝ $\Delta t$).
     Not derived: $\hbar$, the Born rule, the quantum state, the entropy formula, and any quantisation of the
     metric — the backreaction is the semiclassical (Schrödinger–Newton) coupling, not quantum gravity.
+18. **The time-deficit field $\alpha(r)$ alone is not yet a metric (G12).** Taking a fraction
+    $1-\alpha(r)=1-\sqrt{1-r_s/r}\approx GM/(rc^2)$ from the local time budget reproduces the Newtonian radial
+    free fall ($a/a_N=1/\alpha^2\to1$, error $10^{-4}$ at $10^4\,r_s$), the weak-field COW phase and Ehrenfest
+    theorem (via $m(\alpha-1)$, residual $0.2\%$), $1\times$ the Soldner light deflection ($r_s/b$, ratio to full
+    GR $0.500049$ at $b=1000\,r_s$) and $0.670161$ of the Schwarzschild perihelion precession at $a=50\,r_s$
+    (analytic PPN limit $2/3$ for $\beta=\gamma=0$). **It is missing the spatial stretching factor**
+    $g_{rr}=1/\alpha^2$: that supplies the second factor of 2 in light bending and the remaining $\approx1/3$
+    of the perihelion precession. The time budget is thus a compact account of the *clock* sector
+    (Newtonian gravity and quantum phase), not of curved space; the spatial factor is a separate input, and
+    neither it nor $\alpha(r)$ is derived from the Gflux flux primitives.
+19. **The IR extensions are empirical and not solar-system-safe in relative terms (G13).** On the real SPARC
+    sample the zero-parameter Newtonian/G12 model has median $\chi^2/\text{dof}=85.65$ (mean 379.47) and an outer
+    $V_{\rm obs}/V_{\rm bar}$ median 2.022; the MOND-like floor $a_0=1.2\times10^{-10}$ m/s² improves this to
+    median 11.35 (mean 37.50), and a simple Verlinde-style profile to median 15.57 (mean 58.94). The SPARC BTFR
+    slope is 3.558 (scatter 0.229 dex, $n=87$) versus the theoretical 4 (synthetic sweep: 4.000000). **However:**
+    (i) the MOND floor does **not** satisfy a relative $10^{-8}$ solar-system safety test: its additive
+    correction is $a_0=1.2\times10^{-10}$ m/s² (absolute $<10^{-8}$) but relative $2.02\times10^{-8}$ at 1 AU and
+    $1.82\times10^{-5}$ at 30 AU; the Verlinde-style profile is much worse ($1.38\times10^{-4}$ / $4.15\times10^{-3}$);
+    (ii) on Coma a single $a_0$ leaves a factor 1.41 missing at the $R=1$ Mpc benchmark and **2.86** at the
+    member $R_{90}=2.02$ Mpc — the classic factor ~2–3 cluster residual; (iii) the IR floor, Verlinde profile and
+    fixed $M/L=0.5/0.7$ are phenomenological inputs, not derived from the Gflux flux primitives, and Coma is not
+    present in the ACCEPT Chandra sample (the check uses member kinematics + the hydrostatic benchmark).
+20. **A static IR optical field fits the Pantheon+ Hubble diagram as well as $\Lambda$CDM, but cannot pass the
+    Tolman test without spatial geometry (G14).** On 1701 Pantheon+SH0ES SNe Ia (diagonal uncertainties only;
+    1543 unique CIDs; 210 at $z>0.5$), flat $\Lambda$CDM gives $\chi^2/$dof $=745.40/1699=0.4387$,
+    $H_0=72.97$, $\Omega_m=0.351$; a static-space Gflux IR optical field
+    $d_L=(c/H_0)\ln(1+z)(1+z)[1+\beta z/(1+z)]$ gives $\chi^2/$dof $=745.91/1699=0.4390$ with $H_0=72.72$,
+    $\beta=0.193$ ($\Delta\chi^2=0.51$ for the same $k=2$, $\Delta$AIC $=0.51$), far better than static global
+    clock drift ($\chi^2/$dof $=839.29/1700=0.4937$, $\Delta\chi^2=+93.9$) and simple tired light
+    ($2580.33/1700=1.5178$, $\Delta\chi^2=+1834.9$). **However** the IR-field ansatz is phenomenological
+    ($\beta$ is a free saturation parameter), uses diagonal errors only, and in static space leaves
+    $d_A=d_c$ so its Tolman surface-brightness scaling is $(1+z)^{-2}/F^2$, not the observed $(1+z)^{-4}$;
+    simple tired light additionally predicts no $(1+z)$ light-curve time dilation. The Hubble diagram alone
+    therefore cannot distinguish the static optical-field parameterization from expansion; the Tolman and
+    time-dilation tests remain the discriminators, and the field is not derived from the Gflux primitives.
+21. **The hybrid EdS + Gflux time-deficit fit mimics $\Lambda$CDM on $\mu(z)$ but has an age problem and a
+    Tolman deviation (G15).** On Pantheon+ (1701 SNe, diagonal errors), matter-only EdS fails
+    ($\chi^2/$dof $=1413.52/1700=0.8315$, $H_0=67.47$); adding $\gamma z/(1+z)$ gives
+    $\gamma=+0.547$, $H_0=73.16$, $\chi^2/$dof $=746.61/1699=0.4394$ — only $\Delta\chi^2=+1.205$ above flat
+    $\Lambda$CDM ($745.40/1699=0.4387$) at the same $k=2$. But (i) the EdS geometry age is $9.662$ Gyr
+    ($8.910$ Gyr for the hybrid at $H_0=73.16$) versus $12.358$ Gyr for $\Lambda$CDM — the classic EdS age
+    problem unless the clock-rate drift also changes integrated cosmic time; (ii) the nonzero $\gamma$
+    multiplies the Tolman law by $F(z)^{-2}$ ($0.617$ at $z=1$, $0.537$ at $z=2$ for hybrid EdS;
+    $1.114$ / $1.156$ for $\Lambda$CDM$+\gamma$); (iii) adding $\gamma$ on top of $\Lambda$CDM gives
+    $\gamma=-0.105$ with $\Delta\chi^2=-0.338$, penalized by AIC ($+1.662$) and BIC ($+7.101$) as redundant
+    with $\Omega_\Lambda$. The Gflux time-deficit parameterization is therefore not required by the Hubble
+    diagram, and the hybrid EdS version is already strained by the age and Tolman tests.
+22. **A single scalar optical index reproduces the entire GR light sector, but its microscopic origin is still
+    an assumption (G17).** In isotropic Schwarzschild coordinates the index
+    $n_{\rm iso}(r)=(1+r_s/4r)^3/(1-r_s/4r)\approx1+r_s/r$ gives, through Fermat geodesics of $n^2\delta_{ij}$,
+    the exact GR deflection ($0.002002951$ vs GR $0.002002951$ at $b=1000\,r_s$; iso/Soldner $2.00295$,
+    time/iso $0.500049$), the exact logarithmic Shapiro delay (round-trip/GR $1.000124$ at $b=1000$, $1.000905$
+    at $b=100$; time-deficit $0.5001/0.5008$), the isotropic photon sphere $0.9330127\,r_s$ and
+    $b_{\rm crit}=2.5980762\,r_s$. A smooth finite-capacity core
+    $n_{\rm sat}=(1+x)^3/[\sqrt{(1-x)^2+(r_0x)^2}(1+(r_0x)^2)]$ ($x=r_s/4r$) keeps the weak-field coefficient
+    and shifts $b_{\rm crit}$ by $-1.4\times10^{-5}$ ($r_0=0.01$), $-0.139\%$ ($r_0=0.1$) and $-3.74\%$
+    ($r_0=0.5$), with finite $n(0)$. The optical-medium construction is therefore a complete *phenomenology* of
+    the light sector from one scalar field, but it assumes the functional form of $n(r)$ (the GR isotropic
+    index); G27 derives the weak-field coefficient $k=2$ from a discrete conductance graph only after choosing
+    the free edge-conductance exponent $q=2$, so the exact functional form is still a model input.
+23. **The Bullet Cluster lensing peaks cannot be moved to the galaxies by a local IR boost of the baryons
+    (G18).** In the 2D projected Plummer toy model, the baryonic convergence peaks at $-201.16/+149.71$ kpc
+    (on the gas, $198.8$–$200.3$ kpc from the galaxy peaks); the MOND-like boost
+    $\mu^{-1}=1/2+\sqrt{1/4+a_0/a_N}$ multiplies the peak convergence by 1.77–1.95 and the aperture lensing
+    mass ratio to $1.77/1.97$, but shifts the peaks only to $-198.00/+148.00$ kpc — still $\sim202$ kpc from the
+    galaxies and trapped on the gas. Only the CDM reference (collisionless halos at the galaxy peaks,
+    $M_{\rm DM}=5M_{\rm bar}$) aligns the peaks to $+0.65/-0.19$ kpc of the galaxies with
+    $M_{\rm lens}/M_{\rm bar}=5.77/4.59$. Caveats: the model uses smooth Plummer profiles, a fiducial
+    $\Sigma_{\rm crit}$, and a scalar-sum acceleration estimate for the IR boost (avoiding the artificial
+    vector-cancellation zero between the subclusters); it is a toy geometry, not a hydrodynamical simulation.
+24. **The BAO cosmic ruler rejects the EdS/hybrid time-deficit shape and preserves the $\Lambda$CDM preference
+    (G19).** On the 15-measurement representative BAO table ($z=0.15$–$2.33$, $r_d=147.09$ Mpc), flat
+    $\Lambda$CDM gives $\chi^2=272.25/15=18.15$ with fixed $r_d$ and $\chi^2=18.12/14=1.294$ with free
+    $r_d=134.50$ Mpc; EdS gives $1837.69/15=122.51$ and $325.85/14=23.275$ (free $r_d=116.25$ Mpc); the hybrid
+    EdS + Gflux model with the EdS spatial ruler has the identical free-$r_d$ shape to EdS ($325.85$) and
+    $\chi^2=2854.32$ fixed; rescaling $D_H\to D_H[1+\gamma z/(1+z)]$ improves free $\chi^2$ to $101.75/14=7.27$
+    but distorts $F_{\rm AP}=D_M/D_H$ by $-2.8/-10.1/-14.2\%$ at $z=0.5/1.5/2.3$ (vs $+14.9/+19.4/+18.5\%$ for
+    plain EdS), and BAO-fitted $\gamma$ ($+0.489$ or $-0.410$) still gives $\chi^2=98.95$ or $89.31$; the static
+    Gflux IR field gives $745.50/15=49.70$ fixed and $31.22/14=2.23$ free ($r_d=125.98$ Mpc), better than EdS
+    but worse than $\Lambda$CDM with AP error $+3.6/-5.9/-13.4\%$. The representative table is approximate
+    (not the released covariance) and the G15 $H_0=73$ makes fixed $r_d=147.09$ Mpc a calibration mismatch
+    absorbed by the free ruler; the shape failure is independent of that rescaling.
+25. **The Weak Equivalence Principle emerges from the local clock rate, with only an $O(h^2)$ lattice-dispersion
+    Eötvös artifact (G20).** On the discrete time-budget lattice
+    $\ddot\psi_i=\alpha_i^2[\Delta_h\psi_i/h^2-\mu^2\psi_i]$ with no force law, positive-frequency packets of
+    $\mu=1,2,4$ all fall at $a\approx-5.015\times10^{-7}$ m/s², matching $-\alpha\alpha'$, $-\nabla\ln\alpha$ and
+    $-\nabla\Phi$ to within 0.4 % (the common finite-width curvature average is $+0.34\%$). The Eötvös
+    parameter $\eta_{14}$ shrinks from $3.87\times10^{-2}$ ($h=1$) to $9.80\times10^{-3}$ ($h=0.5$),
+    $2.72\times10^{-3}$ ($h=0.25$) and $9.60\times10^{-4}$ ($h=0.125$) — scaling near $h^2$ (exponent 1.85) and
+    vanishing as $\mu h\to0$; finest $\eta_{12}=4.17\times10^{-4}$, $\eta_{24}=5.43\times10^{-4}$. Symplectic
+    velocity-Verlet conserves canonical energy to $8.3\times10^{-4}$ at $h=1$ down to $1.9\times10^{-7}$ at
+    $h=0.125$ and charge to $10^{-14}$; a massless traveling pulse propagates at $\sim1$ instead of falling.
+    Caveats: the lattice is a 1D weak-field toy ($r_0=1000\,r_s$, $\sigma=50$, $T=100$), the packet is
+    approximate positive-frequency, and the continuum-limit packet width effect is common but not zero; the
+    WEP result is a demonstration of the clock-rate mechanism, not a derivation of the Standard Model matter
+    couplings.
+26. **A dynamical information field with inertia can align the Bullet Cluster peaks with the galaxies, and
+    causal information delays/linearizes the two-branch probe (G21).** In the 1D G18 geometry, causal
+    relaxation $\tau=L/c=0.652$ Myr tracks the gas (offset $<0.75$ kpc; $\sim200$ kpc from galaxies); slow
+    relaxation $\tau=10/100/300$ Myr lags by $4.9/-6.8$ / $54.7/-57.5$ / $94.8/-98.4$ kpc from the gas;
+    a collisionless comoving information component with $I_{\rm init}=5\rho_{\rm bar}$ peaks at
+    $-398.71/+349.73$ kpc (within 1.3 kpc of the galaxies, $\sim200$ kpc from the gas) with
+    $M_{\rm lens}/M_{\rm bar}=5.440/4.875$. In the two-branch lattice toy ($L=4,c=1$), $t_{\rm share}=2L/c=8$,
+    $L/c=4$: the causal probe phase starts at $4.15\times10^{-4}$ ($t=2$), rises to $2.470$ ($t=7$) and
+    $16.283$ ($t=12$), while the instantaneous mean-field is already $4.000$ at $t=2$; the causal field is
+    linear in its source (residual $3.6\times10^{-14}$), whereas the instantaneous $|\psi_A+\psi_B|^2/2$ carries
+    a 50 % interference cross term at the probe. Caveats: the information field, its initial $5\rho_{\rm bar}$
+    normalization, and the relaxation/advection laws are postulates; the 1D Bullet model is kinematic, and the
+    microscopic toy uses static branch densities and a scalar causal wave equation rather than a full
+    quantum-gravity backreaction.
+27. **A two-phase information field with a condensate switch can pin the Bullet Cluster peaks to the galaxies
+    automatically, but the Solar-System safety depends on the transition sharpness (G22).** With
+    $\phi(a,T)=1/(1+(a/a_0)^p)\cdot1/(1+(T/T_c)^q)$ and $I=(1-\phi)I_{\rm norm}+\phi I_{\rm coh}$ on the G18
+    geometry, the hot central shock melts the gas ($\phi_{\rm gas}$ falls from 0.542 to 0.032 for the smooth
+    $p=1,q=2$ model and from 0.912 to $10^{-4}$ for the sharp $p=4,q=6$ model over
+    $T_{\rm shock}/T_c=0.5\to5$) while the cool outer galaxies remain coherent ($\phi_{\rm gal}\approx0.63$–$0.65$
+    smooth, $0.91$–$0.92$ sharp); without manual decoupling the lensing peaks lock onto the galaxies within
+    $+0.70/-0.11$ to $+0.64/+1.32$ kpc (smooth) and $-0.26/+0.39$ kpc (sharp), $\sim200$ kpc from the gas, with
+    $M_{\rm lens}/M_{\rm bar}=4.28/3.87$–$4.37/3.98$ (smooth) and $5.19/4.60$–$5.41/4.95$ (sharp). At 1 AU
+    around 1 $M_\odot$, $\phi=2.02\times10^{-8}$ (smooth) / $1.68\times10^{-31}$ (sharp); at 30 AU,
+    $\phi=1.82\times10^{-5}$ (smooth) — **not** $<10^{-6}$, the same relative-safety tension as G13 — while
+    sharp $p=4$ gives $1.10\times10^{-19}$. On the radial galaxy toy ($r_{50}=5.10$ kpc), smooth $p=1$ spreads
+    the transition over 21.05 kpc (max curvature 1.25 km/s/kpc²), whereas sharp $p=4$ turns on over 4.15 kpc
+    with a $6\times$ larger curvature kink (7.56 km/s/kpc²); both flatten to $\sim160$–$178$ km/s. Caveats: the
+    smoothed acceleration field $a(x)=GM_{\rm tot}|x|/(|x|^2+R_c^2)^{3/2}$ ($R_c=400$ kpc) and $R_c$, $T_c$,
+    the shock profile and the $5\rho_{\rm bar}$ coherent normalization are model inputs; the Bullet model is
+    1D/kinematic and the phase switch is phenomenological, not derived from the Gflux primitives.
+28. **A single smooth monotonic dynamic law $(p(\rho),q(R))$ resolves the G22 sharpness trade-off, provided the
+    Solar-System density proxy is the enclosed mean density (G23).** With
+    $p(\rho)=1+3x/(1+x)$, $x=(\rho/\rho_s)^\gamma$ ($\gamma=1$) and $q(R)=2+4y/(1+y)$, $y=R/50$ kpc, all three
+    choices $\rho_s=10^{-20}/10^{-18}/10^{-16}$ kg/m³ satisfy all three benchmarks simultaneously:
+    Solar System $p(1\text{ AU})=p(30\text{ AU})=4.0000$ and $\phi(30\text{ AU})=1.10\times10^{-19}<10^{-6}$;
+    galaxy radial toy (sweet spot $10^{-18}$) gives $p\in[1.000,1.208]$, transition width $21.05$ kpc,
+    $\max|d^2v/dr^2|=1.239$ km/s/kpc² (comparable to G22 $p=1$'s $1.248$ and far below $p=4$'s $7.564$) and
+    flat $160.56$–$172.02$ km/s; Bullet Cluster peaks lock to galaxies within $0.70$ kpc ($\sim200$ kpc from
+    gas), $p_{\rm gas}\approx1.00$–$1.17$, $p_{\rm gal}\approx1.00$–$1.07$, $q_{\rm gas}=5.20/5.00$,
+    $q_{\rm gal}=5.56/5.50$, $\phi_{\rm gas}(T_5)\approx3\times10^{-4}$ (clean melting),
+    $\phi_{\rm gal}\approx0.64$–$0.66$, and $M_{\rm lens}/M_{\rm bar}=4.354/3.923$. Both $p(\rho)$ and $q(R)$
+    are strictly monotonic (`True/True`). The clean separation works because the enclosed mean density
+    ($\bar\rho\sim10^{-9}$–$10^{-4}$ kg/m³ at 30–1 AU) is many orders above $\rho_s$, while galaxy/cluster
+    densities ($\lesssim10^{-19}$–$10^{-22}$ kg/m³) are near or below it; **caveat:** using the solar-wind
+    particle density ($\sim10^{-20}$ kg/m³) instead would return the G22 smooth residual, and the exponents,
+    $\rho_s$, $R_0$ and the density proxies remain phenomenological inputs.
+29. **The G23 dynamic law improves the real SPARC median fit and stays smooth, with $\rho_s=10^{-18}$ kg/m³
+    statistically tied with $10^{-16}$ (G24).** On the G13 SPARC sample (171 galaxies with $\ge5$ valid points;
+    no retuning), G13 baseline gives median/mean $\chi^2/$dof $11.3499/37.4976$, G22 sharp $p=4$ gives
+    $11.3542/37.0128$, and G23 dynamic ($\rho_s=10^{-18}$) gives $9.3787/38.8175$; median fractional RMS is
+    $0.1840/0.1810/0.1645$. G23 beats G22 sharp in $99/171$ ($0.5789$) and matches/beats G13 in $98/171$
+    ($0.5731$), with transition-window curvature medians $13.548/14.289/13.159$ (sharp $p=4$ has the largest
+    kink). Inside galaxies $p(\rho)\in[1.000000,3.5629]$ (inner median $1.0096$ vs outer $1.0002$;
+    $q_{\rm system}\in[2.085,4.737]$). Sweeping $\rho_s=10^{-20}/10^{-18}/10^{-16}$ gives median
+    $\chi^2/$dof $9.7441/9.3787/9.3736$ and $p_{\max}=3.9949/3.5629/1.1661$: $10^{-20}$ lets dense cores
+    saturate $p\to4$ and is worse, while $10^{-18}$ matches $10^{-16}$ to 0.005 in median $\chi^2/$dof
+    without that saturation — so $\rho_s=10^{-18}$ remains the preferred sweet spot. Caveats: the mean
+    $\chi^2/$dof is slightly higher than baseline (38.82 vs 37.50), the absolute $\chi^2$ level is high
+    (fixed $\Upsilon$, diagonal errors), and the density proxy, transition-window definition and exponent-law
+    parameters remain model inputs.
+30. **The G24 SPARC mean increase is driven by a handful of massive bulge galaxies with dense inner cores, not
+    by a broad failure (G25).** On the same 171 galaxies, G23 regresses in 73 galaxies ($+1881.6$ summed
+    $\Delta\chi^2$) and improves in 98 ($-1655.9$), net $+225.7$ (mean $+1.32$). The top 15 regressions sum
+    $+1569.8$ (83.4 % of all positive $\Delta$), led by UGC02953 ($\Delta=368.60$, $\chi^2_{23}=538.22$,
+    $p_{\rm inner}=3.044$, $\phi_{\rm inner}=0$), UGC06787 ($\Delta=214.15$, $p_{\rm inner}=3.563$), and
+    UGC02487 ($\Delta=158.66$). Twelve of the top 15 have their worst residual at $r<0.5R_{\rm out}$, and 13/15
+    have $\phi_{\rm inner}<0.5$: the density-running $p(\rho)$ shuts off the IR boost too early in dense cores.
+    The bulge bucket (32 galaxies) worsens in mean $57.25\to88.56$ while bulge-less (139) improves
+    $32.95\to27.37$; $p_{\rm inner}\ge1.5$ (18) worsens $56.05\to103.39$; massive $V_{\max}\ge180$ (47) worsens
+    $66.04\to73.43$ while dwarfs $V_{\max}<100$ (83) improve $30.13\to27.65$. Tiny error bars amplify a few
+    points (3/15 top regressions tiny-error-bar dominated; 5/15 single-point $\chi^2$ share $>20\%$), while
+    outer-disk mismatch contributes only 1/15. Trimming just the worst 2 galaxies by G23 $\chi^2$ reverses the
+    mean ordering (G23 33.660 vs G13 35.445); trimming the worst 10% by $\Delta\chi^2$ gives G23 22.652 vs G13
+    31.770. The mean increase is therefore localized, not a failure of the median improvement; the bucket and
+    cause thresholds are diagnostic conventions, not derived physics.
+31. **No smooth screening proxy in the A–D family resolves the Solar-System/dense-bulge tension while clearing
+    the SPARC bulge regression (G26).** Comparing 9 proxies with fixed $q(R)$ and $\phi(a,T)$: A/B/D
+    (density thresholds and acceleration ratio) screen the Solar System ($\phi(30\,\rm AU)\lesssim10^{-17}$,
+    $p_{30}\gtrsim3.5$) and maintain the G23 median improvement (SPARC median $\approx9.374$–$9.379$) and
+    Bullet lock (offset $0.68$–$0.70$ kpc, $\phi_{\rm gas}\approx2.9\times10^{-4}$), but the bulge mean stays
+    $88.4$–$88.6$ vs G13 $57.25$ and the dense-core outliers stay at $\chi^2\approx538/399/411$
+    (UGC02953/67/2487). Raising $\rho_s$ to $10^{-14}$ collapses $p_{\rm inner}$ to $\sim1.0$ but does not
+    help, because the $p=1$ limit still gives $\phi=1/(1+a/a_0)$ and suppresses the IR boost at high
+    acceleration. The compactness proxy C drives $p\to4$ in both bulges and (for $10^{-10}$/$10^{-9}$)
+    screens the Solar System, but it *confuses* the scales: $p_{\rm bulge}\approx3.9$–4.0 exceeds
+    $p_{30}=3.30/1.74/1.10$, and its bulge mean remains $71.8$ vs $57.25$; $\Phi_s/c^2=10^{-8}$ also fails the
+    Solar System ($\phi(30\,\rm AU)=6.42\times10^{-6}$). Best $p$ separation is achieved by B at
+    $\rho_s=10^{-14}$/$10^{-15}$ (delta $p=2.999/2.994$) and D at $a_s/a_0\ge10^3$ (delta $2.534$–$2.905$),
+    while C inverts $p$ (delta $-0.69$ to $-2.41$). Solar pass 8/9, SPARC overall pass 2/9 (C_phi_1e-9,
+    C_phi_1e-8), bulge cleared 0/9, Bullet 9/9, strict S/G/B 0/9. The remaining bulge regression is therefore
+    intrinsic to the shared $\phi(a)$ suppression at $a\gg a_0$, not to the choice of screening proxy; the
+    proxy definitions and the 0.05/2 kpc pass thresholds remain model conventions.
+32. **A G13-matched inner cutoff in $\phi(a)$ resolves the bulge tension while keeping Solar and Bullet
+    screening (G26b).** The direct comparison shows the G23/G26 factor $\phi=[1+x^p]^{-1}$ removes 67 % of
+    the G13 boost excess at $a/a_0=2$ (`1.12197` vs `1.36603`), 91 % at $10$ and 97 % at $30$ (`1.00101` vs
+    `1.03229`). Replacing the inner asymptote by the smooth cutoff
+    $\phi=[1+(x/10)^3]^{-1}$ (with the same $q(R)$ and Bullet temperature factor) gives
+    $\phi(30\,\rm AU)=6.04\times10^{-12}$, SPARC median/mean `11.3499/37.3611` (vs G13
+    `11.34991/37.49756`), bulge `31.75/56.74` (clears G13 `32.134/57.247`), bulge-less `9.36/32.90`,
+    UGC02953/67/2487 `171.2/184.7/252.4`, Bullet offset `1.29 kpc`, $\phi_{\rm gas}(T_5)=4.49\times10^{-4}$,
+    $M_{\rm lens}/M_{\rm bar}=5.56/4.98$; it passes strict S/G_overall/G_bulge/B. The literal RAR expression
+    $\phi_{\rm RAR}=[1-e^{-\sqrt{x}}]^{-1}-1$ fails catastrophically (median `141.77`, mean `1054.33`, because
+    $\phi>1$ at $x<1$); exact G13 matching (`X=100,s=4`) reproduces G13 (`57.25`) with no median gain;
+    power-law softened shapes ($\alpha=0.50/0.75$) pass Solar/overall/Bullet but leave bulge means
+    `68.57/78.00` above `57.25`. Caveat: the cutoff parameters $X=10,s=3$ are a global model choice (not
+    per-galaxy tuning), and the shape is phenomenological rather than derived from the flux primitives.
+33. **A discrete conductance graph yields the weak-field optical coefficient $k=2$ only after fixing a free
+    conductance exponent, and saturation does not derive the G26b cutoff (G27).** On a cubic graph with
+    $G_{ij}=G_0(\alpha_i\alpha_j)^q$ and $\alpha_i=\sqrt{1-2U_i}$, discrete Laplacian plane-wave dispersion gives
+    $k_{\rm fit}=2.005326/2.004700/2.004543$ for $h=0.2/0.1/0.05$ and $q=2$ (intercept
+    $1.0004161/1.0001035/1.0000253$, fit RMS $3.27\times10^{-7}$, anisotropy
+    $2.78\times10^{-4}/6.95\times10^{-5}/1.74\times10^{-5}\propto h^2$). However $q=1,2,4$ gives
+    $k_{\rm fit}=1.00171/2.00454/4.01359$, so $k_{\rm fit}\approx q$ and $q=2$ is a free input, not derived
+    from graph topology; the exact $n_{\rm iso}$ strong-field form is also not recovered. Saturating conductance
+    $S=[1+(x/g_c)^s]^{-1}$ matches G26b's $[1+(x/10)^3]^{-1}$ exactly only when $(g_c/a_0,s)=(10,3)$ are put
+    in by hand; the graph propagation-speed ratio $\sqrt S$ at that point has RMS $7.392\times10^{-2}$ against
+    G26b, and a free speed-shape fit gives $X_{\rm eff}=7.4149$, $s_{\rm eff}=4.1014$, RMS
+    $8.495\times10^{-3}$ — a different effective exponent (half the conductance power law). Thus the G26b
+    cutoff parameters remain phenomenological; the graph result is a conditional derivation of the
+    weak-field coefficient only. Caveats: local plane-wave dispersion is evaluated on a homogeneous patch
+    (not a full nonlinear graph simulation), the potential is a weak-field proxy, and $G_0,C,k_0$ are
+    lattice conventions.
+34. **The time-dependent discrete wave/Poisson solver is causal and stable, but produces no G26b-like cutoff
+    or Bullet-scale retardation offset (G28).** On the radial finite-volume chain the damped leapfrog
+    ($\gamma=0.1$, $T=200$) relaxes to the direct static discrete Poisson solution (max difference
+    $2.8\times10^{-5}$) and matches $U=1/r$ with relative L2 $7.84\times10^{-3}\to2.33\times10^{-3}\to
+    1.12\times10^{-3}$ for $h=0.4\to0.2\to0.1$. In a 3D cubic lattice ($51^3$, CFL $0.5$) the switched-on
+    source front propagates with mean speed `0.95750` (axis) and `0.95208` (diagonal), anisotropy
+    $5.68\times10^{-3}$. For a moving source, the steady comoving profile has zero peak lag at $\gamma=0$
+    and a damped lag scaling as $\gamma v$: at $v/c=10^{-2}$ the lag is `-0.0319` ($\gamma=0.5$) /
+    `-0.0638` ($\gamma=1.0$) for $\sigma=0.8$ (4–8 % of source width), increasing to `-0.311`/`-0.567` at
+    $v/c=0.1$. Graininess/no-cutoff: the linear translation-invariant PDE has no acceleration scale, so it
+    cannot produce the G26b $\phi(a)$ cutoff or the $\sim200$ kpc Bullet offset; finite propagation gives
+    only standard retardation and damping gives viscous lag. Caveats: radial reduction uses spherical
+    finite-volume weights, moving-source measurement is the steady DFT profile on a periodic 1D chain
+    (not a nonlinear 3D moving-source simulation), and the damping $\gamma$ and source width are inputs;
+    the linear solver also does not produce $O((v/c)^5)$ radiation reaction (G32).

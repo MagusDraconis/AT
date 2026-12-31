@@ -1,0 +1,4 @@
+model,peak_left_x_kpc,peak_right_x_kpc,gas_left_x_kpc,gas_right_x_kpc,galaxy_left_x_kpc,galaxy_right_x_kpc,peak_left_minus_gas,peak_right_minus_gas,peak_left_minus_galaxy,peak_right_minus_galaxy,peak_left_kappa,peak_right_kappa,peak_left_over_bar,peak_right_over_bar,M_lens_over_M_bar_left,M_lens_over_M_bar_right
+baryonic_newtonian,-201.158,149.715,-200.0,150.0,-400.0,350.0,-1.158,-0.285,198.842,-200.285,0.69599,0.78513,1.00000,1.00000,1.00000,1.00000
+gflux_ir_mond,-198.000,148.000,-200.0,150.0,-400.0,350.0,2.000,-2.000,202.000,-202.000,1.23502,1.53409,1.77448,1.95393,1.77031,1.97179
+cdm_reference,-399.350,349.809,-200.0,150.0,-400.0,350.0,-199.350,199.809,0.650,-0.191,6.45650,5.69667,9.27672,7.25571,5.77279,4.59413
